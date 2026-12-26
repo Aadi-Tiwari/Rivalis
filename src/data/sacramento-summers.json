@@ -1,0 +1,775 @@
+{
+ "place": "Sacramento, California",
+ "latitude": 38.58,
+ "source": "Open-Meteo Historical Weather API (CC BY 4.0), weekly means",
+ "summers": {
+  "2020": [
+   {
+    "dayOfYear": 125,
+    "tMax": 29.6,
+    "tMean": 20.4,
+    "et0": 6.37,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 132,
+    "tMax": 26.8,
+    "tMean": 18.7,
+    "et0": 4.81,
+    "rain": 6.0
+   },
+   {
+    "dayOfYear": 139,
+    "tMax": 25.2,
+    "tMean": 18.2,
+    "et0": 4.84,
+    "rain": 15.5
+   },
+   {
+    "dayOfYear": 146,
+    "tMax": 35.8,
+    "tMean": 25.7,
+    "et0": 7.11,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 153,
+    "tMax": 33.4,
+    "tMean": 24.7,
+    "et0": 6.37,
+    "rain": 3.4
+   },
+   {
+    "dayOfYear": 160,
+    "tMax": 30.9,
+    "tMean": 22.5,
+    "et0": 7.12,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 167,
+    "tMax": 30.5,
+    "tMean": 22.6,
+    "et0": 6.52,
+    "rain": 0.7
+   },
+   {
+    "dayOfYear": 174,
+    "tMax": 37.4,
+    "tMean": 25.4,
+    "et0": 7.39,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 181,
+    "tMax": 34.0,
+    "tMean": 23.9,
+    "et0": 7.42,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 188,
+    "tMax": 36.3,
+    "tMean": 25.7,
+    "et0": 7.24,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 195,
+    "tMax": 37.4,
+    "tMean": 26.4,
+    "et0": 7.58,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 202,
+    "tMax": 33.9,
+    "tMean": 23.3,
+    "et0": 6.99,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 209,
+    "tMax": 37.0,
+    "tMean": 24.8,
+    "et0": 7.34,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 216,
+    "tMax": 35.6,
+    "tMean": 24.4,
+    "et0": 6.85,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 223,
+    "tMax": 36.7,
+    "tMean": 25.9,
+    "et0": 6.84,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 230,
+    "tMax": 42.7,
+    "tMean": 33.5,
+    "et0": 7.42,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 237,
+    "tMax": 37.3,
+    "tMean": 26.7,
+    "et0": 6.51,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 244,
+    "tMax": 35.8,
+    "tMean": 23.8,
+    "et0": 5.93,
+    "rain": 0.0
+   }
+  ],
+  "2021": [
+   {
+    "dayOfYear": 124,
+    "tMax": 31.7,
+    "tMean": 22.2,
+    "et0": 7.09,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 131,
+    "tMax": 33.3,
+    "tMean": 23.4,
+    "et0": 7.95,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 138,
+    "tMax": 26.5,
+    "tMean": 18.1,
+    "et0": 6.27,
+    "rain": 1.2
+   },
+   {
+    "dayOfYear": 145,
+    "tMax": 30.6,
+    "tMean": 21.3,
+    "et0": 6.58,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 152,
+    "tMax": 37.2,
+    "tMean": 24.5,
+    "et0": 7.45,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 159,
+    "tMax": 29.4,
+    "tMean": 20.5,
+    "et0": 7.06,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 166,
+    "tMax": 37.6,
+    "tMean": 27.4,
+    "et0": 7.67,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 173,
+    "tMax": 34.4,
+    "tMean": 24.4,
+    "et0": 7.72,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 180,
+    "tMax": 36.3,
+    "tMean": 24.5,
+    "et0": 7.43,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 187,
+    "tMax": 37.8,
+    "tMean": 25.2,
+    "et0": 7.41,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 194,
+    "tMax": 36.2,
+    "tMean": 24.5,
+    "et0": 7.49,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 201,
+    "tMax": 38.0,
+    "tMean": 26.2,
+    "et0": 7.72,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 208,
+    "tMax": 38.1,
+    "tMean": 26.7,
+    "et0": 7.47,
+    "rain": 0.1
+   },
+   {
+    "dayOfYear": 215,
+    "tMax": 36.8,
+    "tMean": 24.7,
+    "et0": 7.09,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 222,
+    "tMax": 38.1,
+    "tMean": 26.2,
+    "et0": 7.3,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 229,
+    "tMax": 38.2,
+    "tMean": 25.8,
+    "et0": 6.91,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 236,
+    "tMax": 33.5,
+    "tMean": 22.9,
+    "et0": 5.94,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 243,
+    "tMax": 35.7,
+    "tMean": 24.5,
+    "et0": 6.1,
+    "rain": 0.0
+   }
+  ],
+  "2022": [
+   {
+    "dayOfYear": 124,
+    "tMax": 27.6,
+    "tMean": 19.1,
+    "et0": 5.8,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 131,
+    "tMax": 23.8,
+    "tMean": 15.8,
+    "et0": 5.31,
+    "rain": 4.6
+   },
+   {
+    "dayOfYear": 138,
+    "tMax": 33.2,
+    "tMean": 23.7,
+    "et0": 8.02,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 145,
+    "tMax": 33.3,
+    "tMean": 23.9,
+    "et0": 6.86,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 152,
+    "tMax": 31.0,
+    "tMean": 22.4,
+    "et0": 6.92,
+    "rain": 1.6
+   },
+   {
+    "dayOfYear": 159,
+    "tMax": 35.0,
+    "tMean": 25.6,
+    "et0": 6.55,
+    "rain": 15.6
+   },
+   {
+    "dayOfYear": 166,
+    "tMax": 30.3,
+    "tMean": 22.3,
+    "et0": 7.31,
+    "rain": 14.4
+   },
+   {
+    "dayOfYear": 173,
+    "tMax": 37.8,
+    "tMean": 27.7,
+    "et0": 8.25,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 180,
+    "tMax": 34.9,
+    "tMean": 23.6,
+    "et0": 7.43,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 187,
+    "tMax": 31.5,
+    "tMean": 22.7,
+    "et0": 6.57,
+    "rain": 0.6
+   },
+   {
+    "dayOfYear": 194,
+    "tMax": 38.2,
+    "tMean": 26.5,
+    "et0": 7.55,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 201,
+    "tMax": 38.8,
+    "tMean": 26.6,
+    "et0": 8.0,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 208,
+    "tMax": 36.2,
+    "tMean": 23.7,
+    "et0": 6.79,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 215,
+    "tMax": 35.5,
+    "tMean": 26.0,
+    "et0": 6.59,
+    "rain": 1.4
+   },
+   {
+    "dayOfYear": 222,
+    "tMax": 35.1,
+    "tMean": 24.4,
+    "et0": 6.73,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 229,
+    "tMax": 40.9,
+    "tMean": 28.5,
+    "et0": 6.73,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 236,
+    "tMax": 36.4,
+    "tMean": 24.8,
+    "et0": 6.38,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 243,
+    "tMax": 38.3,
+    "tMean": 26.1,
+    "et0": 6.11,
+    "rain": 0.0
+   }
+  ],
+  "2023": [
+   {
+    "dayOfYear": 124,
+    "tMax": 17.8,
+    "tMean": 12.9,
+    "et0": 2.96,
+    "rain": 30.8
+   },
+   {
+    "dayOfYear": 131,
+    "tMax": 26.4,
+    "tMean": 17.9,
+    "et0": 5.14,
+    "rain": 0.9
+   },
+   {
+    "dayOfYear": 138,
+    "tMax": 32.1,
+    "tMean": 21.8,
+    "et0": 6.23,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 145,
+    "tMax": 27.2,
+    "tMean": 18.6,
+    "et0": 5.65,
+    "rain": 0.5
+   },
+   {
+    "dayOfYear": 152,
+    "tMax": 29.4,
+    "tMean": 20.3,
+    "et0": 6.07,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 159,
+    "tMax": 27.9,
+    "tMean": 19.9,
+    "et0": 5.58,
+    "rain": 0.2
+   },
+   {
+    "dayOfYear": 166,
+    "tMax": 30.8,
+    "tMean": 21.4,
+    "et0": 6.41,
+    "rain": 0.6
+   },
+   {
+    "dayOfYear": 173,
+    "tMax": 27.9,
+    "tMean": 19.3,
+    "et0": 6.15,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 180,
+    "tMax": 37.2,
+    "tMean": 25.9,
+    "et0": 7.06,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 187,
+    "tMax": 32.0,
+    "tMean": 21.5,
+    "et0": 6.86,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 194,
+    "tMax": 38.7,
+    "tMean": 27.1,
+    "et0": 7.08,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 201,
+    "tMax": 40.0,
+    "tMean": 28.1,
+    "et0": 7.62,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 208,
+    "tMax": 36.4,
+    "tMean": 25.3,
+    "et0": 7.38,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 215,
+    "tMax": 35.7,
+    "tMean": 24.8,
+    "et0": 6.88,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 222,
+    "tMax": 35.2,
+    "tMean": 25.1,
+    "et0": 6.66,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 229,
+    "tMax": 38.7,
+    "tMean": 28.2,
+    "et0": 6.43,
+    "rain": 0.2
+   },
+   {
+    "dayOfYear": 236,
+    "tMax": 34.9,
+    "tMean": 25.7,
+    "et0": 5.81,
+    "rain": 5.1
+   },
+   {
+    "dayOfYear": 243,
+    "tMax": 32.5,
+    "tMean": 24.0,
+    "et0": 5.23,
+    "rain": 4.6
+   }
+  ],
+  "2024": [
+   {
+    "dayOfYear": 125,
+    "tMax": 22.9,
+    "tMean": 16.1,
+    "et0": 5.01,
+    "rain": 23.2
+   },
+   {
+    "dayOfYear": 132,
+    "tMax": 31.0,
+    "tMean": 21.4,
+    "et0": 6.72,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 139,
+    "tMax": 29.7,
+    "tMean": 19.8,
+    "et0": 6.2,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 146,
+    "tMax": 28.6,
+    "tMean": 19.7,
+    "et0": 6.05,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 153,
+    "tMax": 34.0,
+    "tMean": 24.2,
+    "et0": 7.13,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 160,
+    "tMax": 35.8,
+    "tMean": 25.1,
+    "et0": 7.09,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 167,
+    "tMax": 33.6,
+    "tMean": 23.9,
+    "et0": 7.65,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 174,
+    "tMax": 36.5,
+    "tMean": 25.5,
+    "et0": 7.65,
+    "rain": 0.2
+   },
+   {
+    "dayOfYear": 181,
+    "tMax": 38.0,
+    "tMean": 27.9,
+    "et0": 7.81,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 188,
+    "tMax": 42.8,
+    "tMean": 30.0,
+    "et0": 7.94,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 195,
+    "tMax": 40.1,
+    "tMean": 28.1,
+    "et0": 7.5,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 202,
+    "tMax": 40.2,
+    "tMean": 28.8,
+    "et0": 7.46,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 209,
+    "tMax": 35.4,
+    "tMean": 25.1,
+    "et0": 7.33,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 216,
+    "tMax": 38.8,
+    "tMean": 27.3,
+    "et0": 6.87,
+    "rain": 0.3
+   },
+   {
+    "dayOfYear": 223,
+    "tMax": 36.5,
+    "tMean": 24.8,
+    "et0": 6.87,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 230,
+    "tMax": 33.9,
+    "tMean": 24.6,
+    "et0": 6.35,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 237,
+    "tMax": 30.7,
+    "tMean": 22.3,
+    "et0": 5.18,
+    "rain": 8.4
+   },
+   {
+    "dayOfYear": 244,
+    "tMax": 36.4,
+    "tMean": 24.9,
+    "et0": 5.99,
+    "rain": 0.0
+   }
+  ],
+  "2025": [
+   {
+    "dayOfYear": 124,
+    "tMax": 28.9,
+    "tMean": 20.5,
+    "et0": 6.56,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 131,
+    "tMax": 28.7,
+    "tMean": 21.0,
+    "et0": 5.75,
+    "rain": 3.2
+   },
+   {
+    "dayOfYear": 138,
+    "tMax": 31.2,
+    "tMean": 23.3,
+    "et0": 6.67,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 145,
+    "tMax": 30.0,
+    "tMean": 20.6,
+    "et0": 6.43,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 152,
+    "tMax": 36.2,
+    "tMean": 25.0,
+    "et0": 6.93,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 159,
+    "tMax": 33.0,
+    "tMean": 22.1,
+    "et0": 6.59,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 166,
+    "tMax": 34.2,
+    "tMean": 23.4,
+    "et0": 6.97,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 173,
+    "tMax": 32.2,
+    "tMean": 22.9,
+    "et0": 7.15,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 180,
+    "tMax": 37.4,
+    "tMean": 26.5,
+    "et0": 7.28,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 187,
+    "tMax": 33.6,
+    "tMean": 23.6,
+    "et0": 6.95,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 194,
+    "tMax": 36.4,
+    "tMean": 25.5,
+    "et0": 7.09,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 201,
+    "tMax": 32.4,
+    "tMean": 22.0,
+    "et0": 6.29,
+    "rain": 4.0
+   },
+   {
+    "dayOfYear": 208,
+    "tMax": 32.5,
+    "tMean": 22.4,
+    "et0": 6.27,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 215,
+    "tMax": 35.2,
+    "tMean": 24.6,
+    "et0": 6.51,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 222,
+    "tMax": 37.5,
+    "tMean": 26.8,
+    "et0": 6.52,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 229,
+    "tMax": 34.3,
+    "tMean": 24.4,
+    "et0": 6.11,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 236,
+    "tMax": 38.0,
+    "tMean": 27.4,
+    "et0": 6.24,
+    "rain": 0.0
+   },
+   {
+    "dayOfYear": 243,
+    "tMax": 38.7,
+    "tMean": 28.0,
+    "et0": 5.85,
+    "rain": 0.1
+   }
+  ]
+ }
+}

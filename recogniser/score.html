@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>How well does the plant finder do?</title>
+<style>
+  body { font: 15px/1.45 system-ui; margin: 24px; color: #17301f; }
+  figure { display: inline-block; margin: 0 16px 24px 0; vertical-align: top; width: 620px; }
+  .shot { position: relative; }
+  .shot img { width: 100%; display: block; }
+  .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shot b { position: absolute; transform: translate(-50%, -50%); padding: 0 5px; border-radius: 8px; font-size: 11px; color: #fff; white-space: nowrap; }
+  td, th { padding: 2px 12px 2px 0; text-align: left; }
+</style>
+<h1>How well does the plant finder do?</h1>
+<pre id="sum">Working…</pre>
+<div id="shots"></div>
+<script type="module" src="./score.ts"></script>

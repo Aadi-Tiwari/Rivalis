@@ -1,0 +1,4766 @@
+[
+ {
+  "name": "boreham",
+  "use": "tune",
+  "title": "Raised vegetable bed at Boreham, Essex, England.jpg",
+  "author": "Acabashi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raised_vegetable_bed_at_Boreham,_Essex,_England.jpg",
+  "size": [
+   3,
+   2.4
+  ],
+  "corners": [
+   [
+    0.12,
+    0.2
+   ],
+   [
+    0.63,
+    0.19
+   ],
+   [
+    0.995,
+    0.7
+   ],
+   [
+    0.235,
+    0.93
+   ]
+  ],
+  "groups": [
+   {
+    "what": "back row, large pale green heads",
+    "look": "tall pale green",
+    "sure": "likely",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.11,
+       0.07
+      ],
+      [
+       0.3,
+       0.08
+      ],
+      [
+       0.62,
+       0.11
+      ],
+      [
+       0.61,
+       0.2
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.13,
+       0.22
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "dark red leaves behind the middle row",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.62,
+       0.17
+      ],
+      [
+       0.72,
+       0.25
+      ],
+      [
+       0.72,
+       0.3
+      ],
+      [
+       0.15,
+       0.39
+      ],
+      [
+       0.155,
+       0.3
+      ],
+      [
+       0.2,
+       0.28
+      ],
+      [
+       0.35,
+       0.3
+      ],
+      [
+       0.5,
+       0.26
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "fine frilly green row",
+    "look": "frilly green",
+    "sure": "likely",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.12,
+       0.23
+      ],
+      [
+       0.2,
+       0.2
+      ],
+      [
+       0.5,
+       0.2
+      ],
+      [
+       0.54,
+       0.25
+      ],
+      [
+       0.35,
+       0.3
+      ],
+      [
+       0.2,
+       0.27
+      ],
+      [
+       0.125,
+       0.33
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "middle row, upright pale green",
+    "look": "tall pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.18,
+       0.34
+      ],
+      [
+       0.73,
+       0.28
+      ],
+      [
+       0.76,
+       0.36
+      ],
+      [
+       0.6,
+       0.42
+      ],
+      [
+       0.36,
+       0.43
+      ],
+      [
+       0.37,
+       0.56
+      ],
+      [
+       0.27,
+       0.56
+      ],
+      [
+       0.26,
+       0.46
+      ],
+      [
+       0.2,
+       0.47
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "dark red leaves in front of it",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.41,
+       0.43
+      ],
+      [
+       0.5,
+       0.43
+      ],
+      [
+       0.72,
+       0.38
+      ],
+      [
+       0.8,
+       0.38
+      ],
+      [
+       0.82,
+       0.44
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.41,
+       0.52
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "frilly green row, partly in shade",
+    "look": "frilly green",
+    "sure": "likely",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.22,
+       0.55
+      ],
+      [
+       0.47,
+       0.5
+      ],
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.7,
+       0.45
+      ],
+      [
+       0.76,
+       0.42
+      ],
+      [
+       0.88,
+       0.48
+      ],
+      [
+       0.89,
+       0.56
+      ],
+      [
+       0.5,
+       0.63
+      ],
+      [
+       0.35,
+       0.7
+      ],
+      [
+       0.22,
+       0.69
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "front row, round smooth leaves on stalks",
+    "look": "round green",
+    "sure": "likely",
+    "kinds": [
+     "radish",
+     "turnip"
+    ],
+    "areas": [
+     [
+      [
+       0.19,
+       0.8
+      ],
+      [
+       0.3,
+       0.72
+      ],
+      [
+       0.45,
+       0.66
+      ],
+      [
+       0.7,
+       0.62
+      ],
+      [
+       0.85,
+       0.6
+      ],
+      [
+       0.92,
+       0.56
+      ],
+      [
+       0.99,
+       0.62
+      ],
+      [
+       0.99,
+       0.71
+      ],
+      [
+       0.8,
+       0.78
+      ],
+      [
+       0.5,
+       0.88
+      ],
+      [
+       0.5,
+       0.97
+      ],
+      [
+       0.25,
+       0.94
+      ]
+     ]
+    ],
+    "exact": [
+     "radish",
+     "turnip"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "vaugenot-squares",
+  "use": "tune",
+  "title": "Jardin en carrés.jpg",
+  "author": "Marc Vaugenot",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s.jpg",
+  "size": [
+   1.2,
+   1.2
+  ],
+  "corners": [
+   [
+    -0.02,
+    0.62
+   ],
+   [
+    0.45,
+    0.27
+   ],
+   [
+    0.955,
+    0.48
+   ],
+   [
+    0.5,
+    1.2
+   ]
+  ],
+  "groups": [
+   {
+    "what": "courgette plant",
+    "look": "big lobed leaves",
+    "sure": "sure",
+    "kinds": [
+     "zucchini",
+     "squash"
+    ],
+    "areas": [
+     [
+      [
+       0.28,
+       0.15
+      ],
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.65,
+       0.2
+      ],
+      [
+       0.64,
+       0.5
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.28,
+       0.45
+      ]
+     ]
+    ],
+    "exact": [
+     "zucchini"
+    ]
+   },
+   {
+    "what": "young pepper",
+    "look": "small upright",
+    "sure": "sure",
+    "kinds": [
+     "pepper"
+    ],
+    "areas": [
+     [
+      [
+       0.05,
+       0.35
+      ],
+      [
+       0.25,
+       0.35
+      ],
+      [
+       0.25,
+       0.5
+      ],
+      [
+       0.17,
+       0.63
+      ],
+      [
+       0.1,
+       0.63
+      ]
+     ]
+    ],
+    "exact": [
+     "pepper"
+    ]
+   },
+   {
+    "what": "borage, blue flowers",
+    "look": "big hairy leaves",
+    "sure": "other",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.55,
+       0.55
+      ],
+      [
+       0.66,
+       0.3
+      ],
+      [
+       0.7,
+       0.18
+      ],
+      [
+       0.8,
+       0.25
+      ],
+      [
+       0.85,
+       0.5
+      ],
+      [
+       0.93,
+       0.65
+      ],
+      [
+       0.9,
+       0.78
+      ],
+      [
+       0.75,
+       0.84
+      ],
+      [
+       0.57,
+       0.73
+      ]
+     ]
+    ],
+    "exact": [
+     "borage"
+    ]
+   },
+   {
+    "what": "purple leaves, beet or chard",
+    "look": "purple",
+    "sure": "likely",
+    "kinds": [
+     "beet",
+     "chard"
+    ],
+    "areas": [
+     [
+      [
+       0.8,
+       0.36
+      ],
+      [
+       0.93,
+       0.4
+      ],
+      [
+       0.93,
+       0.55
+      ],
+      [
+       0.84,
+       0.53
+      ]
+     ]
+    ],
+    "exact": [
+     "beet",
+     "chard"
+    ]
+   },
+   {
+    "what": "scattered seedlings",
+    "look": "seedlings",
+    "sure": "unsure",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.45,
+       0.8
+      ],
+      [
+       0.8,
+       0.85
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       0.3,
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "prieur-seedlings",
+  "use": "tune",
+  "title": "Confinement 2020 - un des carrés de jardin.jpg",
+  "author": "Benoît Prieur",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Confinement_2020_-_un_des_carr%C3%A9s_de_jardin.jpg",
+  "size": [
+   1.2,
+   1.5
+  ],
+  "corners": [
+   [
+    0.28,
+    0.03
+   ],
+   [
+    0.95,
+    0.03
+   ],
+   [
+    0.95,
+    0.95
+   ],
+   [
+    0.28,
+    0.95
+   ]
+  ],
+  "groups": [
+   {
+    "what": "melon, cucumber and courgette seedlings",
+    "look": "gourd seedlings",
+    "sure": "sure",
+    "kinds": [
+     "cucumber",
+     "melon",
+     "squash",
+     "zucchini",
+     "watermelon"
+    ],
+    "areas": [
+     [
+      [
+       0.33,
+       0.08
+      ],
+      [
+       0.43,
+       0.08
+      ],
+      [
+       0.43,
+       0.21
+      ],
+      [
+       0.33,
+       0.21
+      ]
+     ],
+     [
+      [
+       0.48,
+       0.09
+      ],
+      [
+       0.59,
+       0.09
+      ],
+      [
+       0.59,
+       0.21
+      ],
+      [
+       0.48,
+       0.21
+      ]
+     ],
+     [
+      [
+       0.68,
+       0.07
+      ],
+      [
+       0.78,
+       0.07
+      ],
+      [
+       0.78,
+       0.2
+      ],
+      [
+       0.68,
+       0.2
+      ]
+     ],
+     [
+      [
+       0.81,
+       0.03
+      ],
+      [
+       0.93,
+       0.03
+      ],
+      [
+       0.93,
+       0.19
+      ],
+      [
+       0.81,
+       0.19
+      ]
+     ],
+     [
+      [
+       0.3,
+       0.29
+      ],
+      [
+       0.43,
+       0.29
+      ],
+      [
+       0.43,
+       0.44
+      ],
+      [
+       0.3,
+       0.44
+      ]
+     ],
+     [
+      [
+       0.52,
+       0.34
+      ],
+      [
+       0.59,
+       0.34
+      ],
+      [
+       0.59,
+       0.4
+      ],
+      [
+       0.52,
+       0.4
+      ]
+     ],
+     [
+      [
+       0.69,
+       0.33
+      ],
+      [
+       0.76,
+       0.33
+      ],
+      [
+       0.76,
+       0.42
+      ],
+      [
+       0.69,
+       0.42
+      ]
+     ],
+     [
+      [
+       0.84,
+       0.33
+      ],
+      [
+       0.91,
+       0.33
+      ],
+      [
+       0.91,
+       0.41
+      ],
+      [
+       0.84,
+       0.41
+      ]
+     ],
+     [
+      [
+       0.35,
+       0.58
+      ],
+      [
+       0.42,
+       0.58
+      ],
+      [
+       0.42,
+       0.67
+      ],
+      [
+       0.35,
+       0.67
+      ]
+     ],
+     [
+      [
+       0.67,
+       0.55
+      ],
+      [
+       0.74,
+       0.55
+      ],
+      [
+       0.74,
+       0.69
+      ],
+      [
+       0.67,
+       0.69
+      ]
+     ],
+     [
+      [
+       0.53,
+       0.74
+      ],
+      [
+       0.58,
+       0.74
+      ],
+      [
+       0.58,
+       0.85
+      ],
+      [
+       0.53,
+       0.85
+      ]
+     ],
+     [
+      [
+       0.67,
+       0.78
+      ],
+      [
+       0.74,
+       0.78
+      ],
+      [
+       0.74,
+       0.87
+      ],
+      [
+       0.67,
+       0.87
+      ]
+     ]
+    ],
+    "exact": [
+     "melon",
+     "cucumber",
+     "zucchini"
+    ]
+   },
+   {
+    "what": "tomato",
+    "look": "divided leaves",
+    "sure": "sure",
+    "kinds": [
+     "tomato"
+    ],
+    "areas": [
+     [
+      [
+       0.22,
+       0.69
+      ],
+      [
+       0.47,
+       0.69
+      ],
+      [
+       0.47,
+       0.98
+      ],
+      [
+       0.25,
+       0.98
+      ]
+     ]
+    ],
+    "exact": [
+     "tomato"
+    ]
+   },
+   {
+    "what": "basil seedlings",
+    "look": "tiny seedlings",
+    "sure": "sure",
+    "kinds": [
+     "basil"
+    ],
+    "areas": [
+     [
+      [
+       0.8,
+       0.72
+      ],
+      [
+       0.93,
+       0.72
+      ],
+      [
+       0.93,
+       0.94
+      ],
+      [
+       0.8,
+       0.94
+      ]
+     ]
+    ],
+    "exact": [
+     "basil"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "allotment-beet",
+  "use": "tune",
+  "title": "- panoramio (4029).jpg",
+  "author": "vitaminimus",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:-_panoramio_(4029).jpg",
+  "size": [
+   4,
+   5
+  ],
+  "corners": [
+   [
+    0.12,
+    0.22
+   ],
+   [
+    0.93,
+    0.22
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "groups": [
+   {
+    "what": "beetroot rows",
+    "look": "red and green",
+    "sure": "sure",
+    "kinds": [
+     "beet",
+     "chard"
+    ],
+    "areas": [
+     [
+      [
+       0.51,
+       0.32
+      ],
+      [
+       0.72,
+       0.32
+      ],
+      [
+       0.93,
+       0.5
+      ],
+      [
+       1,
+       0.6
+      ],
+      [
+       1,
+       0.76
+      ],
+      [
+       0.68,
+       0.85
+      ],
+      [
+       0.54,
+       0.68
+      ],
+      [
+       0.53,
+       0.55
+      ]
+     ]
+    ],
+    "exact": [
+     "beet"
+    ]
+   },
+   {
+    "what": "feathery green row",
+    "look": "feathery",
+    "sure": "likely",
+    "kinds": [
+     "carrot"
+    ],
+    "areas": [
+     [
+      [
+       0.35,
+       0.32
+      ],
+      [
+       0.5,
+       0.32
+      ],
+      [
+       0.52,
+       0.55
+      ],
+      [
+       0.45,
+       0.58
+      ],
+      [
+       0.34,
+       0.5
+      ]
+     ]
+    ],
+    "exact": [
+     "carrot",
+     "dill",
+     "fennel"
+    ]
+   },
+   {
+    "what": "creeping plants with angled leaves",
+    "look": "broad green",
+    "sure": "likely",
+    "kinds": [
+     "cucumber",
+     "melon"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.2,
+       0.66
+      ],
+      [
+       0.4,
+       0.68
+      ],
+      [
+       0.47,
+       0.78
+      ],
+      [
+       0.5,
+       0.97
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "cucumber",
+     "melon"
+    ]
+   },
+   {
+    "what": "bushes with white flowers",
+    "look": "dull green bush",
+    "sure": "likely",
+    "kinds": [
+     "potato"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.36,
+       0.4
+      ],
+      [
+       0.27,
+       0.58
+      ],
+      [
+       0,
+       0.7
+      ]
+     ]
+    ],
+    "exact": [
+     "potato"
+    ]
+   },
+   {
+    "what": "blue-purple cabbage",
+    "look": "blue purple",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.47,
+       0.72
+      ],
+      [
+       0.65,
+       0.72
+      ],
+      [
+       0.66,
+       0.92
+      ],
+      [
+       0.57,
+       1
+      ],
+      [
+       0.5,
+       0.97
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "young pale cabbages",
+    "look": "pale green",
+    "sure": "likely",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.73,
+       0.8
+      ],
+      [
+       1,
+       0.76
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0.73,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "dill in flower",
+    "look": "yellow heads",
+    "sure": "unsure",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.45,
+       0.2
+      ],
+      [
+       0.58,
+       0.24
+      ],
+      [
+       0.58,
+       0.33
+      ],
+      [
+       0.45,
+       0.33
+      ]
+     ]
+    ],
+    "exact": [
+     "dill",
+     "fennel"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ceifar",
+  "use": "tune",
+  "title": "CEIFAR Garden.jpg",
+  "author": "AlmostBrazilian",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CEIFAR_Garden.jpg",
+  "size": [
+   6,
+   8
+  ],
+  "corners": [
+   [
+    0.33,
+    0.14
+   ],
+   [
+    0.98,
+    0.2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0.85
+   ]
+  ],
+  "groups": [
+   {
+    "what": "boxes of frilly lettuce",
+    "look": "frilly pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.02,
+       0.8
+      ],
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.43,
+       0.63
+      ],
+      [
+       0.2,
+       0.87
+      ]
+     ],
+     [
+      [
+       0.35,
+       0.58
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.72,
+       0.35
+      ],
+      [
+       0.72,
+       0.4
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.42,
+       0.6
+      ]
+     ],
+     [
+      [
+       0.53,
+       1
+      ],
+      [
+       0.65,
+       0.78
+      ],
+      [
+       0.72,
+       0.6
+      ],
+      [
+       0.8,
+       0.55
+      ],
+      [
+       0.92,
+       0.6
+      ],
+      [
+       0.85,
+       0.78
+      ],
+      [
+       0.8,
+       1
+      ]
+     ],
+     [
+      [
+       0.09,
+       0.5
+      ],
+      [
+       0.25,
+       0.4
+      ],
+      [
+       0.36,
+       0.4
+      ],
+      [
+       0.2,
+       0.52
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "small plants on the ground",
+    "look": "small pale green",
+    "sure": "likely",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.4,
+       0.9
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       0.75,
+       0.47
+      ],
+      [
+       0.78,
+       0.5
+      ],
+      [
+       0.65,
+       0.75
+      ],
+      [
+       0.46,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "dense low herb",
+    "look": "fine dark green",
+    "sure": "unsure",
+    "kinds": [
+     "parsley"
+    ],
+    "areas": [
+     [
+      [
+       0.8,
+       0.42
+      ],
+      [
+       0.87,
+       0.28
+      ],
+      [
+       0.95,
+       0.28
+      ],
+      [
+       0.96,
+       0.42
+      ],
+      [
+       0.94,
+       0.55
+      ],
+      [
+       0.8,
+       0.54
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "thin upright rows",
+    "look": "thin blades",
+    "sure": "likely",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.5,
+       0.35
+      ],
+      [
+       0.52,
+       0.28
+      ],
+      [
+       0.65,
+       0.24
+      ],
+      [
+       0.66,
+       0.28
+      ],
+      [
+       0.57,
+       0.35
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "cabbage family rows",
+    "look": "blue green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.2,
+       0.22
+      ],
+      [
+       0.35,
+       0.23
+      ],
+      [
+       0.35,
+       0.28
+      ],
+      [
+       0.2,
+       0.29
+      ],
+      [
+       0,
+       0.33
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "latte",
+  "use": "tune",
+  "title": "Flore et jardins au Fort la Latte (Plévenon, 22) - 007.jpg",
+  "author": "Thérèse Gaigé",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flore_et_jardins_au_Fort_la_Latte_(Pl%C3%A9venon,_22)_-_007.jpg",
+  "size": [
+   4,
+   5
+  ],
+  "corners": [
+   [
+    0.1,
+    0.35
+   ],
+   [
+    0.85,
+    0.35
+   ],
+   [
+    0.68,
+    0.97
+   ],
+   [
+    0.2,
+    0.97
+   ]
+  ],
+  "groups": [
+   {
+    "what": "dark red lettuces",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.23,
+       0.75
+      ],
+      [
+       0.3,
+       0.72
+      ],
+      [
+       0.44,
+       0.73
+      ],
+      [
+       0.58,
+       0.77
+      ],
+      [
+       0.65,
+       0.85
+      ],
+      [
+       0.6,
+       0.95
+      ],
+      [
+       0.46,
+       0.95
+      ],
+      [
+       0.3,
+       0.86
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "finely cut leaves, maybe curly endive",
+    "look": "frilly green",
+    "sure": "unsure",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.36,
+       0.66
+      ],
+      [
+       0.45,
+       0.58
+      ],
+      [
+       0.55,
+       0.56
+      ],
+      [
+       0.72,
+       0.65
+      ],
+      [
+       0.72,
+       0.75
+      ],
+      [
+       0.63,
+       0.84
+      ],
+      [
+       0.5,
+       0.77
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "wide pale yellow-green leaves",
+    "look": "broad pale",
+    "sure": "unsure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.4,
+       0.42
+      ],
+      [
+       0.5,
+       0.46
+      ],
+      [
+       0.65,
+       0.5
+      ],
+      [
+       0.81,
+       0.55
+      ],
+      [
+       0.78,
+       0.66
+      ],
+      [
+       0.67,
+       0.6
+      ],
+      [
+       0.5,
+       0.53
+      ],
+      [
+       0.4,
+       0.54
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "peas on sticks",
+    "look": "climbing",
+    "sure": "sure",
+    "kinds": [
+     "peas"
+    ],
+    "areas": [
+     [
+      [
+       0.1,
+       0.3
+      ],
+      [
+       0.38,
+       0.3
+      ],
+      [
+       0.42,
+       0.5
+      ],
+      [
+       0.3,
+       0.66
+      ],
+      [
+       0.1,
+       0.7
+      ]
+     ]
+    ],
+    "exact": [
+     "peas"
+    ]
+   },
+   {
+    "what": "bushes with white flowers",
+    "look": "dark green bush",
+    "sure": "likely",
+    "kinds": [
+     "potato"
+    ],
+    "areas": [
+     [
+      [
+       0.36,
+       0.33
+      ],
+      [
+       0.6,
+       0.32
+      ],
+      [
+       0.6,
+       0.41
+      ],
+      [
+       0.42,
+       0.43
+      ]
+     ]
+    ],
+    "exact": [
+     "potato"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "noyo-chard",
+  "use": "tune",
+  "title": "Gardens at Noyo Harbor Inn - August 2022 - Sarah Stierch 04.jpg",
+  "author": "Missvain",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gardens_at_Noyo_Harbor_Inn_-_August_2022_-_Sarah_Stierch_04.jpg",
+  "size": [
+   1.2,
+   1.2
+  ],
+  "corners": [
+   [
+    0,
+    0.1
+   ],
+   [
+    0.72,
+    0.1
+   ],
+   [
+    0.95,
+    0.97
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "groups": [
+   {
+    "what": "red stalked chard",
+    "look": "crinkled with red stalks",
+    "sure": "sure",
+    "kinds": [
+     "beet",
+     "chard"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.7,
+       0.05
+      ],
+      [
+       0.72,
+       0.5
+      ],
+      [
+       0.95,
+       0.52
+      ],
+      [
+       0.8,
+       0.68
+      ],
+      [
+       0.68,
+       0.74
+      ],
+      [
+       0.33,
+       0.8
+      ],
+      [
+       0.25,
+       0.62
+      ],
+      [
+       0,
+       0.6
+      ]
+     ]
+    ],
+    "exact": [
+     "chard"
+    ]
+   },
+   {
+    "what": "marigolds in flower",
+    "look": "orange flowers",
+    "sure": "sure",
+    "kinds": [
+     "marigold"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.8
+      ],
+      [
+       0.1,
+       0.68
+      ],
+      [
+       0.34,
+       0.7
+      ],
+      [
+       0.35,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       0.5,
+       0.8
+      ],
+      [
+       0.56,
+       0.75
+      ],
+      [
+       0.65,
+       0.74
+      ],
+      [
+       0.72,
+       0.7
+      ],
+      [
+       0.83,
+       0.87
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       0.5,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "marigold"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "disabled-access",
+  "use": "tune",
+  "title": "Raised vegetable beds for disabled access - geograph.org.uk - 1411061.jpg",
+  "author": "David Hawgood",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raised_vegetable_beds_for_disabled_access_-_geograph.org.uk_-_1411061.jpg",
+  "size": [
+   1.5,
+   5
+  ],
+  "corners": [
+   [
+    0.22,
+    0.42
+   ],
+   [
+    0.55,
+    0.42
+   ],
+   [
+    0.83,
+    0.97
+   ],
+   [
+    0.42,
+    0.97
+   ]
+  ],
+  "groups": [
+   {
+    "what": "courgette or pumpkin row",
+    "look": "big leaves",
+    "sure": "sure",
+    "kinds": [
+     "zucchini",
+     "squash"
+    ],
+    "areas": [
+     [
+      [
+       0.2,
+       0.43
+      ],
+      [
+       0.4,
+       0.43
+      ],
+      [
+       0.6,
+       0.55
+      ],
+      [
+       0.85,
+       0.8
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       0.45,
+       0.97
+      ],
+      [
+       0.25,
+       0.72
+      ]
+     ]
+    ],
+    "exact": [
+     "zucchini",
+     "squash"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "beauregard",
+  "use": "tune",
+  "title": "Saint-Jean-de-Beauregard 2011 35.jpg",
+  "author": "Lionel Allorge",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint-Jean-de-Beauregard_2011_35.jpg",
+  "size": [
+   6,
+   5
+  ],
+  "corners": [
+   [
+    0.1,
+    0.47
+   ],
+   [
+    0.8,
+    0.47
+   ],
+   [
+    0.95,
+    0.78
+   ],
+   [
+    0.07,
+    0.77
+   ]
+  ],
+  "groups": [
+   {
+    "what": "leeks",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.08,
+       0.5
+      ],
+      [
+       0.2,
+       0.48
+      ],
+      [
+       0.23,
+       0.65
+      ],
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.06,
+       0.74
+      ]
+     ]
+    ],
+    "exact": [
+     "leek"
+    ]
+   },
+   {
+    "what": "cabbage rows",
+    "look": "blue green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.24,
+       0.55
+      ],
+      [
+       0.32,
+       0.55
+      ],
+      [
+       0.36,
+       0.68
+      ],
+      [
+       0.36,
+       0.81
+      ],
+      [
+       0.28,
+       0.79
+      ]
+     ],
+     [
+      [
+       0.34,
+       0.5
+      ],
+      [
+       0.4,
+       0.5
+      ],
+      [
+       0.48,
+       0.65
+      ],
+      [
+       0.5,
+       0.8
+      ],
+      [
+       0.41,
+       0.8
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "rows of long smooth leaves, chicory or lettuce or spinach",
+    "look": "upright mid green",
+    "sure": "unsure",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.42,
+       0.51
+      ],
+      [
+       0.5,
+       0.51
+      ],
+      [
+       0.65,
+       0.73
+      ],
+      [
+       0.6,
+       0.78
+      ],
+      [
+       0.5,
+       0.72
+      ]
+     ],
+     [
+      [
+       0.55,
+       0.51
+      ],
+      [
+       0.77,
+       0.5
+      ],
+      [
+       0.93,
+       0.68
+      ],
+      [
+       0.93,
+       0.74
+      ],
+      [
+       0.85,
+       0.8
+      ],
+      [
+       0.7,
+       0.72
+      ],
+      [
+       0.6,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "osu-square-foot",
+  "use": "tune",
+  "title": "Raised bed (30827889786).jpg",
+  "author": "Oregon State University",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raised_bed_(30827889786).jpg",
+  "size": [
+   1.2,
+   1.2
+  ],
+  "corners": [
+   [
+    0.115,
+    0.635
+   ],
+   [
+    0.535,
+    0.417
+   ],
+   [
+    0.93,
+    0.65
+   ],
+   [
+    0.389,
+    1.176
+   ]
+  ],
+  "groups": [
+   {
+    "what": "bunching onions",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.15,
+       0.55
+      ],
+      [
+       0.35,
+       0.5
+      ],
+      [
+       0.42,
+       0.65
+      ],
+      [
+       0.6,
+       0.95
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.27,
+       1
+      ],
+      [
+       0.2,
+       0.8
+      ]
+     ]
+    ],
+    "exact": [
+     "springonion",
+     "onion"
+    ]
+   },
+   {
+    "what": "peas on a net",
+    "look": "climbing",
+    "sure": "sure",
+    "kinds": [
+     "peas"
+    ],
+    "areas": [
+     [
+      [
+       0.4,
+       0.1
+      ],
+      [
+       0.55,
+       0.08
+      ],
+      [
+       0.68,
+       0.2
+      ],
+      [
+       0.68,
+       0.5
+      ],
+      [
+       0.6,
+       0.47
+      ],
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.4,
+       0.4
+      ]
+     ]
+    ],
+    "exact": [
+     "peas"
+    ]
+   },
+   {
+    "what": "crinkled dark leaves",
+    "look": "low crinkled",
+    "sure": "likely",
+    "kinds": [
+     "spinach"
+    ],
+    "areas": [
+     [
+      [
+       0.36,
+       0.46
+      ],
+      [
+       0.45,
+       0.42
+      ],
+      [
+       0.55,
+       0.47
+      ],
+      [
+       0.62,
+       0.5
+      ],
+      [
+       0.62,
+       0.62
+      ],
+      [
+       0.55,
+       0.62
+      ],
+      [
+       0.43,
+       0.57
+      ],
+      [
+       0.37,
+       0.5
+      ]
+     ]
+    ],
+    "exact": [
+     "spinach"
+    ]
+   },
+   {
+    "what": "young kale",
+    "look": "blue green, cut edges",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.4,
+       0.6
+      ],
+      [
+       0.48,
+       0.55
+      ],
+      [
+       0.56,
+       0.64
+      ],
+      [
+       0.55,
+       0.73
+      ],
+      [
+       0.47,
+       0.75
+      ],
+      [
+       0.4,
+       0.68
+      ]
+     ]
+    ],
+    "exact": [
+     "kale"
+    ]
+   },
+   {
+    "what": "tomato",
+    "look": "divided leaves",
+    "sure": "sure",
+    "kinds": [
+     "tomato"
+    ],
+    "areas": [
+     [
+      [
+       0.73,
+       0.4
+      ],
+      [
+       0.9,
+       0.4
+      ],
+      [
+       0.89,
+       0.6
+      ],
+      [
+       0.8,
+       0.69
+      ],
+      [
+       0.76,
+       0.6
+      ]
+     ]
+    ],
+    "exact": [
+     "tomato"
+    ]
+   },
+   {
+    "what": "two small lettuces",
+    "look": "small pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.19,
+       0.59
+      ],
+      [
+       0.26,
+       0.59
+      ],
+      [
+       0.26,
+       0.67
+      ],
+      [
+       0.19,
+       0.66
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "nasturtium",
+    "look": "round leaves",
+    "sure": "other",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.51,
+       0.71
+      ],
+      [
+       0.64,
+       0.72
+      ],
+      [
+       0.64,
+       0.87
+      ],
+      [
+       0.52,
+       0.92
+      ]
+     ]
+    ],
+    "exact": [
+     "nasturtium"
+    ]
+   },
+   {
+    "what": "feathery seedlings",
+    "look": "feathery",
+    "sure": "unsure",
+    "kinds": [
+     "carrot"
+    ],
+    "areas": [
+     [
+      [
+       0.25,
+       0.52
+      ],
+      [
+       0.32,
+       0.52
+      ],
+      [
+       0.32,
+       0.6
+      ],
+      [
+       0.25,
+       0.6
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corvallis-hoops",
+  "use": "test",
+  "title": "Square-foot-garden.JPG",
+  "author": "Thomask0",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Square-foot-garden.JPG",
+  "size": [
+   1.2,
+   2.4
+  ],
+  "corners": [
+   [
+    0,
+    0.125
+   ],
+   [
+    0.37,
+    0.085
+   ],
+   [
+    1.21,
+    0.485
+   ],
+   [
+    0.4,
+    0.92
+   ]
+  ],
+  "groups": [
+   {
+    "what": "onion bunches",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.11,
+       0.18
+      ],
+      [
+       0.25,
+       0.18
+      ],
+      [
+       0.25,
+       0.37
+      ],
+      [
+       0.15,
+       0.37
+      ]
+     ],
+     [
+      [
+       0.21,
+       0.3
+      ],
+      [
+       0.55,
+       0.3
+      ],
+      [
+       0.5,
+       0.6
+      ],
+      [
+       0.28,
+       0.61
+      ],
+      [
+       0.22,
+       0.53
+      ]
+     ]
+    ],
+    "exact": [
+     "onion",
+     "springonion"
+    ]
+   },
+   {
+    "what": "young broccoli or cabbage",
+    "look": "blue green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.49,
+       0.56
+      ],
+      [
+       0.7,
+       0.56
+      ],
+      [
+       0.7,
+       0.7
+      ],
+      [
+       0.55,
+       0.83
+      ],
+      [
+       0.49,
+       0.75
+      ]
+     ],
+     [
+      [
+       0.2,
+       0.35
+      ],
+      [
+       0.31,
+       0.35
+      ],
+      [
+       0.31,
+       0.42
+      ],
+      [
+       0.2,
+       0.42
+      ]
+     ]
+    ],
+    "exact": [
+     "broccoli",
+     "cabbage"
+    ]
+   },
+   {
+    "what": "green lettuce",
+    "look": "frilly pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.46,
+       0.18
+      ],
+      [
+       0.59,
+       0.18
+      ],
+      [
+       0.59,
+       0.28
+      ],
+      [
+       0.47,
+       0.28
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "bronze lettuce",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.33,
+       0.16
+      ],
+      [
+       0.45,
+       0.16
+      ],
+      [
+       0.45,
+       0.28
+      ],
+      [
+       0.34,
+       0.28
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "thin upright rows at the back",
+    "look": "thin blades",
+    "sure": "likely",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.04,
+       0.11
+      ],
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.47,
+       0.16
+      ],
+      [
+       0.32,
+       0.16
+      ],
+      [
+       0.3,
+       0.25
+      ],
+      [
+       0.27,
+       0.25
+      ],
+      [
+       0.25,
+       0.18
+      ],
+      [
+       0.1,
+       0.18
+      ]
+     ]
+    ],
+    "exact": [
+     "onion",
+     "springonion",
+     "garlic",
+     "leek"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "arnaud-leeks",
+  "use": "test",
+  "title": "Jardin en carrés 007.jpg",
+  "author": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s_007.jpg",
+  "size": [
+   1.2,
+   1.2
+  ],
+  "corners": [
+   [
+    0.335,
+    0.125
+   ],
+   [
+    0.83,
+    0.215
+   ],
+   [
+    0.795,
+    0.84
+   ],
+   [
+    0.07,
+    0.61
+   ]
+  ],
+  "groups": [
+   {
+    "what": "green lettuces",
+    "look": "pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.29,
+       0.14
+      ],
+      [
+       0.46,
+       0.14
+      ],
+      [
+       0.47,
+       0.25
+      ],
+      [
+       0.3,
+       0.23
+      ]
+     ],
+     [
+      [
+       0.2,
+       0.33
+      ],
+      [
+       0.27,
+       0.33
+      ],
+      [
+       0.31,
+       0.39
+      ],
+      [
+       0.52,
+       0.33
+      ],
+      [
+       0.52,
+       0.42
+      ],
+      [
+       0.42,
+       0.55
+      ],
+      [
+       0.2,
+       0.62
+      ]
+     ],
+     [
+      [
+       0.53,
+       0.19
+      ],
+      [
+       0.63,
+       0.19
+      ],
+      [
+       0.61,
+       0.3
+      ],
+      [
+       0.54,
+       0.28
+      ]
+     ],
+     [
+      [
+       0.4,
+       0.53
+      ],
+      [
+       0.62,
+       0.53
+      ],
+      [
+       0.62,
+       0.6
+      ],
+      [
+       0.4,
+       0.65
+      ]
+     ],
+     [
+      [
+       0.66,
+       0.42
+      ],
+      [
+       0.76,
+       0.42
+      ],
+      [
+       0.76,
+       0.58
+      ],
+      [
+       0.66,
+       0.56
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "red lettuces",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.31,
+       0.24
+      ],
+      [
+       0.4,
+       0.24
+      ],
+      [
+       0.5,
+       0.27
+      ],
+      [
+       0.67,
+       0.29
+      ],
+      [
+       0.67,
+       0.36
+      ],
+      [
+       0.5,
+       0.38
+      ],
+      [
+       0.31,
+       0.31
+      ]
+     ],
+     [
+      [
+       0.72,
+       0.32
+      ],
+      [
+       0.79,
+       0.32
+      ],
+      [
+       0.79,
+       0.38
+      ],
+      [
+       0.72,
+       0.38
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "leeks",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.22,
+       0.25
+      ],
+      [
+       0.3,
+       0.25
+      ],
+      [
+       0.31,
+       0.33
+      ],
+      [
+       0.3,
+       0.47
+      ],
+      [
+       0.27,
+       0.47
+      ]
+     ],
+     [
+      [
+       0.42,
+       0.28
+      ],
+      [
+       0.47,
+       0.28
+      ],
+      [
+       0.46,
+       0.52
+      ],
+      [
+       0.43,
+       0.52
+      ]
+     ],
+     [
+      [
+       0.68,
+       0.2
+      ],
+      [
+       0.73,
+       0.19
+      ],
+      [
+       0.7,
+       0.4
+      ],
+      [
+       0.63,
+       0.49
+      ]
+     ]
+    ],
+    "exact": [
+     "leek"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "arnaud-lettuce-kale",
+  "use": "test",
+  "title": "Jardin en carrés 018.jpg",
+  "author": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s_018.jpg",
+  "size": [
+   2.4,
+   2.4
+  ],
+  "corners": [
+   [
+    0.69,
+    0.54
+   ],
+   [
+    0.945,
+    0.58
+   ],
+   [
+    0.85,
+    0.8
+   ],
+   [
+    0.395,
+    0.67
+   ]
+  ],
+  "groups": [
+   {
+    "what": "rows of green lettuce",
+    "look": "frilly pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.42,
+       0.62
+      ],
+      [
+       0.5,
+       0.62
+      ],
+      [
+       0.7,
+       0.65
+      ],
+      [
+       0.87,
+       0.7
+      ],
+      [
+       0.86,
+       0.77
+      ],
+      [
+       0.6,
+       0.73
+      ],
+      [
+       0.43,
+       0.68
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "leeks",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.65,
+       0.56
+      ],
+      [
+       0.72,
+       0.57
+      ],
+      [
+       0.9,
+       0.6
+      ],
+      [
+       0.89,
+       0.68
+      ],
+      [
+       0.76,
+       0.66
+      ],
+      [
+       0.66,
+       0.62
+      ]
+     ]
+    ],
+    "exact": [
+     "leek"
+    ]
+   },
+   {
+    "what": "purple ornamental kale",
+    "look": "purple",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.69,
+       0.53
+      ],
+      [
+       0.92,
+       0.56
+      ],
+      [
+       0.92,
+       0.61
+      ],
+      [
+       0.7,
+       0.57
+      ]
+     ]
+    ],
+    "exact": [
+     "kale"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "arnaud-chard",
+  "use": "test",
+  "title": "Jardin en carrés 009.jpg",
+  "author": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s_009.jpg",
+  "size": [
+   2,
+   1.2
+  ],
+  "corners": [
+   [
+    0.08,
+    0.3
+   ],
+   [
+    0.88,
+    0.3
+   ],
+   [
+    1,
+    0.78
+   ],
+   [
+    0,
+    0.82
+   ]
+  ],
+  "groups": [
+   {
+    "what": "rainbow chard",
+    "look": "dark with red stalks",
+    "sure": "sure",
+    "kinds": [
+     "beet",
+     "chard"
+    ],
+    "areas": [
+     [
+      [
+       0.1,
+       0.2
+      ],
+      [
+       0.36,
+       0.25
+      ],
+      [
+       0.4,
+       0.5
+      ],
+      [
+       0.3,
+       0.7
+      ],
+      [
+       0.13,
+       0.65
+      ]
+     ],
+     [
+      [
+       0.7,
+       0.35
+      ],
+      [
+       0.86,
+       0.3
+      ],
+      [
+       0.87,
+       0.6
+      ],
+      [
+       0.78,
+       0.78
+      ],
+      [
+       0.7,
+       0.7
+      ]
+     ]
+    ],
+    "exact": [
+     "chard"
+    ]
+   },
+   {
+    "what": "green chard",
+    "look": "crinkled green",
+    "sure": "sure",
+    "kinds": [
+     "beet",
+     "chard"
+    ],
+    "areas": [
+     [
+      [
+       0.28,
+       0.62
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.65,
+       0.35
+      ],
+      [
+       0.68,
+       0.6
+      ],
+      [
+       0.6,
+       0.82
+      ],
+      [
+       0.28,
+       0.8
+      ]
+     ]
+    ],
+    "exact": [
+     "chard"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "arnaud-hedge",
+  "use": "test",
+  "title": "Jardin en carrés 019.jpg",
+  "author": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s_019.jpg",
+  "size": [
+   4,
+   6
+  ],
+  "corners": [
+   [
+    0.21,
+    0.6
+   ],
+   [
+    0.6,
+    0.33
+   ],
+   [
+    0.88,
+    0.5
+   ],
+   [
+    0.45,
+    0.87
+   ]
+  ],
+  "groups": [
+   {
+    "what": "cabbage family block",
+    "look": "blue green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.43,
+       0.4
+      ],
+      [
+       0.6,
+       0.33
+      ],
+      [
+       0.87,
+       0.42
+      ],
+      [
+       0.87,
+       0.5
+      ],
+      [
+       0.73,
+       0.58
+      ],
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.44,
+       0.46
+      ]
+     ],
+     [
+      [
+       0.3,
+       0.7
+      ],
+      [
+       0.36,
+       0.7
+      ],
+      [
+       0.45,
+       0.86
+      ],
+      [
+       0.35,
+       0.83
+      ]
+     ]
+    ]
+   },
+   {
+    "what": "leek or onion rows",
+    "look": "thin blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.28,
+       0.52
+      ],
+      [
+       0.34,
+       0.55
+      ],
+      [
+       0.48,
+       0.6
+      ],
+      [
+       0.6,
+       0.52
+      ],
+      [
+       0.68,
+       0.57
+      ],
+      [
+       0.68,
+       0.62
+      ],
+      [
+       0.55,
+       0.75
+      ],
+      [
+       0.4,
+       0.66
+      ],
+      [
+       0.28,
+       0.6
+      ]
+     ]
+    ],
+    "exact": [
+     "leek",
+     "onion"
+    ]
+   },
+   {
+    "what": "young beans",
+    "look": "broad green",
+    "sure": "likely",
+    "kinds": [
+     "beans",
+     "runnerbean"
+    ],
+    "areas": [
+     [
+      [
+       0.25,
+       0.6
+      ],
+      [
+       0.38,
+       0.64
+      ],
+      [
+       0.52,
+       0.71
+      ],
+      [
+       0.52,
+       0.79
+      ],
+      [
+       0.4,
+       0.73
+      ],
+      [
+       0.25,
+       0.68
+      ]
+     ]
+    ],
+    "exact": [
+     "beans"
+    ]
+   },
+   {
+    "what": "young chard or spinach among them",
+    "look": "pale leaves",
+    "sure": "likely",
+    "kinds": [
+     "beet",
+     "chard",
+     "spinach"
+    ],
+    "areas": [
+     [
+      [
+       0.35,
+       0.48
+      ],
+      [
+       0.48,
+       0.49
+      ],
+      [
+       0.48,
+       0.6
+      ],
+      [
+       0.36,
+       0.56
+      ]
+     ]
+    ],
+    "exact": [
+     "chard",
+     "spinach",
+     "beet"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "srl-basil",
+  "use": "test",
+  "title": "Raised bed.jpg",
+  "author": "Srl",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raised_bed.jpg",
+  "size": [
+   3,
+   1.2
+  ],
+  "corners": [
+   [
+    0.3,
+    0.42
+   ],
+   [
+    0.98,
+    0.3
+   ],
+   [
+    1,
+    0.72
+   ],
+   [
+    0.05,
+    0.95
+   ]
+  ],
+  "groups": [
+   {
+    "what": "green basil",
+    "look": "bright green bush",
+    "sure": "sure",
+    "kinds": [
+     "basil"
+    ],
+    "areas": [
+     [
+      [
+       0.5,
+       0.36
+      ],
+      [
+       0.65,
+       0.3
+      ],
+      [
+       0.95,
+       0.32
+      ],
+      [
+       0.93,
+       0.5
+      ],
+      [
+       0.7,
+       0.55
+      ],
+      [
+       0.53,
+       0.45
+      ]
+     ],
+     [
+      [
+       0.03,
+       0.7
+      ],
+      [
+       0.12,
+       0.6
+      ],
+      [
+       0.25,
+       0.6
+      ],
+      [
+       0.25,
+       0.75
+      ],
+      [
+       0.05,
+       0.87
+      ]
+     ]
+    ],
+    "exact": [
+     "basil"
+    ]
+   },
+   {
+    "what": "dark flowered basil",
+    "look": "dark green bush",
+    "sure": "sure",
+    "kinds": [
+     "basil"
+    ],
+    "areas": [
+     [
+      [
+       0.25,
+       0.5
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.52,
+       0.65
+      ],
+      [
+       0.3,
+       0.72
+      ]
+     ]
+    ],
+    "exact": [
+     "basil"
+    ]
+   },
+   {
+    "what": "green lettuce",
+    "look": "frilly pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.3,
+       0.7
+      ],
+      [
+       0.48,
+       0.68
+      ],
+      [
+       0.5,
+       0.9
+      ],
+      [
+       0.33,
+       0.95
+      ]
+     ],
+     [
+      [
+       0.92,
+       0.5
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       1,
+       0.7
+      ],
+      [
+       0.93,
+       0.65
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "red lettuce",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.5,
+       0.55
+      ],
+      [
+       0.65,
+       0.53
+      ],
+      [
+       0.69,
+       0.7
+      ],
+      [
+       0.68,
+       0.88
+      ],
+      [
+       0.5,
+       0.9
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "garlic chives",
+    "look": "thin blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.45,
+       0.9
+      ],
+      [
+       0.6,
+       0.9
+      ],
+      [
+       0.65,
+       1
+      ],
+      [
+       0.45,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "garlicchives"
+    ]
+   },
+   {
+    "what": "small marigolds",
+    "look": "orange flowers",
+    "sure": "sure",
+    "kinds": [
+     "marigold"
+    ],
+    "areas": [
+     [
+      [
+       0.03,
+       0.55
+      ],
+      [
+       0.25,
+       0.5
+      ],
+      [
+       0.3,
+       0.5
+      ],
+      [
+       0.2,
+       0.6
+      ],
+      [
+       0.05,
+       0.65
+      ]
+     ]
+    ],
+    "exact": [
+     "marigold"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "torgau",
+  "use": "test",
+  "title": "Torgau, Landesgartenschau 2022, Gemüsebeet.jpg",
+  "author": "Dguendel",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Torgau,_Landesgartenschau_2022,_Gem%C3%BCsebeet.jpg",
+  "size": [
+   2,
+   1.5
+  ],
+  "corners": [
+   [
+    0.02,
+    0.02
+   ],
+   [
+    0.98,
+    0.02
+   ],
+   [
+    1,
+    0.98
+   ],
+   [
+    0,
+    0.98
+   ]
+  ],
+  "groups": [
+   {
+    "what": "green lettuces",
+    "look": "pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.4,
+       0.05
+      ],
+      [
+       0.76,
+       0.02
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       0.88,
+       0.18
+      ],
+      [
+       0.92,
+       0.4
+      ],
+      [
+       0.99,
+       0.62
+      ],
+      [
+       0.99,
+       0.95
+      ],
+      [
+       0.65,
+       0.9
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.46,
+       0.3
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "green kohlrabi or cabbage",
+    "look": "blue green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.14,
+       0.33
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.25,
+       0.08
+      ],
+      [
+       0.4,
+       0.03
+      ],
+      [
+       0.42,
+       0.25
+      ],
+      [
+       0.51,
+       0.48
+      ],
+      [
+       0.49,
+       0.8
+      ],
+      [
+       0.4,
+       1
+      ],
+      [
+       0.16,
+       1
+      ],
+      [
+       0.2,
+       0.7
+      ],
+      [
+       0.13,
+       0.55
+      ]
+     ]
+    ],
+    "exact": [
+     "kohlrabi",
+     "cabbage"
+    ]
+   },
+   {
+    "what": "purple kohlrabi or cabbage",
+    "look": "purple",
+    "sure": "likely",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0,
+       0.65
+      ],
+      [
+       0.06,
+       0.35
+      ],
+      [
+       0.1,
+       0.05
+      ],
+      [
+       0.2,
+       0.05
+      ],
+      [
+       0.24,
+       0.3
+      ],
+      [
+       0.15,
+       0.45
+      ],
+      [
+       0.13,
+       0.7
+      ],
+      [
+       0.19,
+       0.9
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "kohlrabi",
+     "cabbage"
+    ]
+   },
+   {
+    "what": "clump with rounded divided leaves",
+    "look": "divided leaves",
+    "sure": "unsure",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.8,
+       0.05
+      ],
+      [
+       1,
+       0.04
+      ],
+      [
+       1,
+       0.27
+      ],
+      [
+       0.85,
+       0.27
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "paris-squares",
+  "use": "test",
+  "title": "Nature Capitale, Paris 24 May 2010 009.jpg",
+  "author": "patrick janicek",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nature_Capitale,_Paris_24_May_2010_009.jpg",
+  "size": [
+   3,
+   4
+  ],
+  "corners": [
+   [
+    0.28,
+    0.2
+   ],
+   [
+    0.7,
+    0.2
+   ],
+   [
+    1.02,
+    1
+   ],
+   [
+    -0.02,
+    1
+   ]
+  ],
+  "groups": [
+   {
+    "what": "leeks",
+    "look": "long blades",
+    "sure": "sure",
+    "kinds": [
+     "onion",
+     "garlic",
+     "leek",
+     "springonion",
+     "chives",
+     "garlicchives"
+    ],
+    "areas": [
+     [
+      [
+       0.1,
+       0.38
+      ],
+      [
+       0.17,
+       0.35
+      ],
+      [
+       0.18,
+       0.55
+      ],
+      [
+       0.26,
+       0.68
+      ],
+      [
+       0.25,
+       0.95
+      ],
+      [
+       0.15,
+       0.95
+      ]
+     ],
+     [
+      [
+       0.29,
+       0.42
+      ],
+      [
+       0.34,
+       0.42
+      ],
+      [
+       0.32,
+       0.65
+      ],
+      [
+       0.29,
+       0.65
+      ]
+     ],
+     [
+      [
+       0.6,
+       0.3
+      ],
+      [
+       0.66,
+       0.3
+      ],
+      [
+       0.68,
+       0.55
+      ],
+      [
+       0.64,
+       0.67
+      ],
+      [
+       0.62,
+       0.67
+      ]
+     ],
+     [
+      [
+       0.68,
+       0.4
+      ],
+      [
+       0.78,
+       0.5
+      ],
+      [
+       0.8,
+       0.95
+      ],
+      [
+       0.69,
+       0.95
+      ]
+     ],
+     [
+      [
+       0.9,
+       0.6
+      ],
+      [
+       1,
+       0.6
+      ],
+      [
+       0.97,
+       0.95
+      ],
+      [
+       0.89,
+       0.9
+      ]
+     ]
+    ],
+    "exact": [
+     "leek"
+    ]
+   },
+   {
+    "what": "frilly green lettuces",
+    "look": "frilly pale green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.28,
+       0.7
+      ],
+      [
+       0.42,
+       0.7
+      ],
+      [
+       0.42,
+       0.87
+      ],
+      [
+       0.28,
+       0.87
+      ]
+     ],
+     [
+      [
+       0.48,
+       0.42
+      ],
+      [
+       0.59,
+       0.42
+      ],
+      [
+       0.62,
+       0.55
+      ],
+      [
+       0.61,
+       0.68
+      ],
+      [
+       0.49,
+       0.68
+      ]
+     ],
+     [
+      [
+       0.8,
+       0.56
+      ],
+      [
+       0.89,
+       0.56
+      ],
+      [
+       0.89,
+       0.69
+      ],
+      [
+       0.8,
+       0.69
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "smooth green lettuces",
+    "look": "smooth green",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.35,
+       0.45
+      ],
+      [
+       0.44,
+       0.45
+      ],
+      [
+       0.44,
+       0.53
+      ],
+      [
+       0.35,
+       0.53
+      ]
+     ],
+     [
+      [
+       0.32,
+       0.56
+      ],
+      [
+       0.41,
+       0.56
+      ],
+      [
+       0.41,
+       0.67
+      ],
+      [
+       0.32,
+       0.67
+      ]
+     ],
+     [
+      [
+       0.18,
+       0.45
+      ],
+      [
+       0.28,
+       0.45
+      ],
+      [
+       0.28,
+       0.53
+      ],
+      [
+       0.18,
+       0.53
+      ]
+     ],
+     [
+      [
+       0.36,
+       0.23
+      ],
+      [
+       0.43,
+       0.23
+      ],
+      [
+       0.43,
+       0.44
+      ],
+      [
+       0.35,
+       0.44
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   },
+   {
+    "what": "red lettuces",
+    "look": "dark red",
+    "sure": "sure",
+    "kinds": [
+     "lettuce"
+    ],
+    "areas": [
+     [
+      [
+       0.53,
+       0.68
+      ],
+      [
+       0.68,
+       0.7
+      ],
+      [
+       0.67,
+       0.87
+      ],
+      [
+       0.54,
+       0.85
+      ]
+     ],
+     [
+      [
+       0.79,
+       0.7
+      ],
+      [
+       0.87,
+       0.71
+      ],
+      [
+       0.87,
+       0.84
+      ],
+      [
+       0.79,
+       0.84
+      ]
+     ]
+    ],
+    "exact": [
+     "lettuce"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "coudraie",
+  "use": "test",
+  "title": "Ploubalay - Coudraie 15.jpg",
+  "author": "Pymouss",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ploubalay_-_Coudraie_15.jpg",
+  "size": [
+   4,
+   4
+  ],
+  "corners": [
+   [
+    0.28,
+    0.7
+   ],
+   [
+    0.7,
+    0.45
+   ],
+   [
+    1.12,
+    0.62
+   ],
+   [
+    0.75,
+    1.28
+   ]
+  ],
+  "groups": [
+   {
+    "what": "red cabbages",
+    "look": "blue purple",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.5,
+       0.56
+      ],
+      [
+       0.53,
+       0.54
+      ],
+      [
+       0.6,
+       0.62
+      ],
+      [
+       0.55,
+       0.66
+      ]
+     ],
+     [
+      [
+       0.6,
+       0.66
+      ],
+      [
+       0.7,
+       0.65
+      ],
+      [
+       0.71,
+       0.85
+      ],
+      [
+       0.62,
+       0.93
+      ],
+      [
+       0.51,
+       0.88
+      ],
+      [
+       0.52,
+       0.82
+      ]
+     ],
+     [
+      [
+       0.84,
+       0.9
+      ],
+      [
+       0.9,
+       0.73
+      ],
+      [
+       1,
+       0.7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0.8,
+       1
+      ]
+     ],
+     [
+      [
+       0.78,
+       0.56
+      ],
+      [
+       0.87,
+       0.55
+      ],
+      [
+       0.86,
+       0.65
+      ],
+      [
+       0.79,
+       0.66
+      ]
+     ]
+    ],
+    "exact": [
+     "cabbage"
+    ]
+   },
+   {
+    "what": "savoy cabbages",
+    "look": "crinkled green",
+    "sure": "sure",
+    "kinds": [
+     "cabbage",
+     "broccoli",
+     "cauliflower",
+     "kale",
+     "sprouts",
+     "kohlrabi"
+    ],
+    "areas": [
+     [
+      [
+       0.65,
+       0.6
+      ],
+      [
+       0.75,
+       0.6
+      ],
+      [
+       0.75,
+       0.68
+      ],
+      [
+       0.65,
+       0.67
+      ]
+     ],
+     [
+      [
+       0.79,
+       0.64
+      ],
+      [
+       0.92,
+       0.6
+      ],
+      [
+       0.9,
+       0.72
+      ],
+      [
+       0.85,
+       0.9
+      ],
+      [
+       0.75,
+       0.9
+      ],
+      [
+       0.7,
+       0.85
+      ],
+      [
+       0.78,
+       0.75
+      ]
+     ],
+     [
+      [
+       0.62,
+       0.9
+      ],
+      [
+       0.75,
+       0.9
+      ],
+      [
+       0.74,
+       1
+      ],
+      [
+       0.62,
+       1
+      ]
+     ]
+    ],
+    "exact": [
+     "cabbage"
+    ]
+   },
+   {
+    "what": "white begonias",
+    "look": "white flowers",
+    "sure": "other",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.27,
+       0.7
+      ],
+      [
+       0.45,
+       0.6
+      ],
+      [
+       0.61,
+       0.68
+      ],
+      [
+       0.55,
+       0.75
+      ],
+      [
+       0.48,
+       0.89
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ],
+     [
+      [
+       0.62,
+       0.5
+      ],
+      [
+       0.7,
+       0.46
+      ],
+      [
+       0.82,
+       0.5
+      ],
+      [
+       0.79,
+       0.6
+      ],
+      [
+       0.68,
+       0.57
+      ]
+     ]
+    ],
+    "exact": [
+     "begonia"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "arnaud-heuchera",
+  "use": "test",
+  "title": "Jardin en carrés 013.jpg",
+  "author": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardin_en_carr%C3%A9s_013.jpg",
+  "size": [
+   1.2,
+   1.2
+  ],
+  "corners": [
+   [
+    0.35,
+    0.44
+   ],
+   [
+    0.5,
+    0.28
+   ],
+   [
+    0.935,
+    0.54
+   ],
+   [
+    0.555,
+    0.84
+   ]
+  ],
+  "groups": [
+   {
+    "what": "coral bells and hostas, ornamental",
+    "look": "purple and lime",
+    "sure": "other",
+    "kinds": [],
+    "areas": [
+     [
+      [
+       0.35,
+       0.44
+      ],
+      [
+       0.5,
+       0.28
+      ],
+      [
+       0.935,
+       0.54
+      ],
+      [
+       0.555,
+       0.84
+      ]
+     ]
+    ],
+    "exact": [
+     "heuchera",
+     "hosta"
+    ]
+   }
+  ]
+ }
+]

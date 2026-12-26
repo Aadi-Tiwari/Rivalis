@@ -1,0 +1,16 @@
+kind,type,name,also
+lettuce,lettuce-cos,Romaine lettuce,Cos lettuce
+lettuce,lettuce-frilly,Frilly green lettuce,
+lettuce,lettuce-red,Red leaf lettuce,
+lettuce,lettuce-head,Butterhead lettuce,
+lettuce,lettuce-oak,Oak leaf lettuce,
+cabbage,cabbage-green,Green cabbage,
+cabbage,cabbage-red,Red cabbage,
+kale,kale-curly,Curly kale,
+kale,kale-black,Lacinato kale,Cavolo nero
+kale,kale-flat,Flat-leaf kale,
+parsley,parsley-flat,Italian parsley,Flat-leaf parsley
+parsley,parsley-curly,Curly parsley,
+basil,basil-green,Green basil,
+basil,basil-purple,Purple basil,
+kale,kale-ornamental,Ornamental kale,

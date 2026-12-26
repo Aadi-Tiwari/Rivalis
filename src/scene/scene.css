@@ -1,0 +1,12 @@
+/* The line over the garden that says what you are looking at, and takes you back. */
+.scene .viewing { display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); }
+.scene .viewing b { margin-left: -5px; }
+.scene .viewing button { margin: 0 -8px 0 0; padding: 4px 10px; border: 0; border-radius: 7px; background: #fff; color: var(--ink); font-size: 0.86rem; font-weight: 650; }
+.scene .viewing button:only-child { margin-left: -8px; }
+.scene .viewing button:hover { background: var(--leaf-pale); }
+.scene .hint { animation: hint 9s both; pointer-events: none; }
+@keyframes hint { 0%, 12% { opacity: 0; } 17%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 900px) { .scene .viewing { top: 196px; } .scene .hint { font-size: 0.8rem; white-space: normal; text-align: center; width: max-content; } }
+
+/* On the front page the wheel and a swipe belong to the page. */
+.hero .scene > div:first-child, .hero .scene > div:first-child * { touch-action: pan-y !important; }

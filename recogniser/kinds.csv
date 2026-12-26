@@ -1,0 +1,331 @@
+kind,name,also,like,usual,searches
+tomato,Tomato,,tomato,1,51737
+pepper,Pepper,,pepper,1,48514
+eggplant,Eggplant,Aubergine,eggplant,1,63190
+potato,Potato,,potato,1,53858
+tomatillo,Tomatillo,,tomato,0.4,Physalis philadelphica|Physalis ixocarpa
+groundcherry,Ground cherry,,tomato,0.4,Physalis peruviana|Physalis pruinosa
+lettuce,Lettuce,,lettuce,1,122976
+endive,Endive,,lettuce,1,Cichorium endivia
+chicory,Chicory,,lettuce,1,~Cichorium intybus|Cichorium intybus
+lambslettuce,Mache,"Lamb's lettuce, corn salad",lettuce,1,Valerianella locusta
+rocket,Arugula,Rocket,lettuce,1,Eruca vesicaria|Eruca sativa|Diplotaxis tenuifolia
+sorrel,Sorrel,,spinach,0.4,Rumex acetosa|Rumex sanguineus
+purslane,Purslane,,spinach,0.4,Portulaca oleracea
+watercress,Watercress,,lettuce,0.4,Nasturtium officinale
+spinach,Spinach,,spinach,1,84092
+nzspinach,New Zealand spinach,,spinach,0.4,Tetragonia tetragonoides
+malabar,Malabar spinach,,spinach,0.4,Basella alba
+amaranth,Amaranth,,spinach,0.4,Amaranthus caudatus|Amaranthus cruentus|Amaranthus tricolor
+orach,Orach,,spinach,0.4,Atriplex hortensis
+quinoa,Quinoa,,spinach,0.4,Chenopodium quinoa
+cabbage,Cabbage,,cabbage,1,Brassica oleracea capitata|+Brassica oleracea
+kale,Kale,,kale,1,Brassica oleracea var. sabellica|Brassica oleracea var. palmifolia|Brassica oleracea var. viridis
+broccoli,Broccoli,,broccoli,1,Brassica oleracea var. italica
+cauliflower,Cauliflower,,cauliflower,1,Brassica oleracea var. botrytis
+sprouts,Brussels sprouts,,cabbage,1,Brassica oleracea var. gemmifera
+kohlrabi,Kohlrabi,,turnip,1,Brassica oleracea var. gongylodes
+pakchoi,Bok choy,Pak choi,cabbage,1,Brassica rapa subsp. chinensis|Brassica rapa var. chinensis
+napa,Napa cabbage,Chinese cabbage,cabbage,1,Brassica rapa subsp. pekinensis|Brassica rapa var. pekinensis
+mustard,Mustard greens,,kale,0.4,~Brassica juncea|Brassica juncea
+turnip,Turnip,,turnip,1,Brassica rapa rapa|+Brassica rapa
+fieldmustard,Field mustard,,turnip,0.1,~Brassica rapa|Brassica nigra|Sinapis arvensis
+beet,Beet,Beetroot,beet,1,Beta vulgaris vulgaris|+Beta vulgaris
+seabeet,Sea beet,,beet,0.4,Beta vulgaris maritima
+chard,Chard,,chard,1,Beta vulgaris cicla
+radish,Radish,,radish,1,Raphanus raphanistrum sativus|Raphanus sativus|+Raphanus raphanistrum
+wildradish,Wild radish,,radish,0.1,~Raphanus raphanistrum|Raphanus raphanistrum
+carrot,Carrot,,carrot,1,123454|+76610
+wildcarrot,Wild carrot,,carrot,0.1,~76610|76610
+parsnip,Parsnip,,carrot,1,~Pastinaca sativa|Pastinaca sativa
+celery,Celery,,celery,1,Apium graveolens dulce|~58788|58788
+parsley,Parsley,,parsley,1,~78465|78465
+fennel,Fennel,,carrot,1,~Foeniculum vulgare|Foeniculum vulgare
+dill,Dill,,carrot,1,Anethum graveolens
+coriander,Cilantro,Coriander,parsley,1,Coriandrum sativum
+lovage,Lovage,,celery,0.4,Levisticum officinale
+onion,Onion,,onion,1,48592
+springonion,Green onion,"Spring onion, scallion",onion,1,Allium fistulosum
+leek,Leek,,onion,1,Allium ampeloprasum|Allium porrum
+chives,Chives,,onion,1,Allium schoenoprasum
+garlicchives,Garlic chives,,onion,0.4,Allium tuberosum
+garlic,Garlic,,garlic,1,75363
+asparagus,Asparagus,,celery,0.4,Asparagus officinalis
+artichoke,Artichoke,,cabbage,0.4,Cynara cardunculus
+rhubarb,Rhubarb,,chard,1,Rheum rhabarbarum|Rheum × hybridum|Rheum
+horseradish,Horseradish,,radish,0.4,Armoracia rusticana
+sunchoke,Jerusalem artichoke,,sunflower,0.4,Helianthus tuberosus
+corn,Corn,"Maize, sweetcorn",corn,1,48448
+beans,Beans,,beans,1,122850
+runnerbean,Runner beans,,beans,1,Phaseolus coccineus
+broadbean,Fava beans,Broad beans,beans,1,Vicia faba
+peas,Peas,,peas,1,54522
+sweetpea,Sweet pea,,peas,1,Lathyrus odoratus
+soybean,Soybean,,beans,0.4,Glycine max
+peanut,Peanut,,beans,0.4,Arachis hypogaea
+okra,Okra,,eggplant,0.4,Abelmoschus esculentus
+cucumber,Cucumber,,cucumber,1,54919
+melon,Melon,,melon,1,76538
+watermelon,Watermelon,,watermelon,1,70054
+squash,Pumpkin or squash,,squash,1,Cucurbita maxima|Cucurbita moschata
+zucchini,Zucchini,Courgette,zucchini,1,+Cucurbita pepo
+bittermelon,Bitter melon,,cucumber,0.4,Momordica charantia
+luffa,Luffa,,cucumber,0.4,Luffa aegyptiaca|Luffa cylindrica
+gourd,Bottle gourd,,squash,0.4,Lagenaria siceraria
+chayote,Chayote,,cucumber,0.4,Sicyos edulis
+sweetpotato,Sweet potato,,sweetpotato,0.4,62941
+cassava,Cassava,,sweetpotato,0.1,Manihot esculenta
+taro,Taro,,sweetpotato,0.1,Colocasia esculenta
+ginger,Ginger,,corn,0.4,Zingiber officinale
+turmeric,Turmeric,,corn,0.4,Curcuma longa
+hops,Hops,,beans,0.4,Humulus lupulus
+basil,Basil,,basil,1,61398
+shiso,Shiso,,basil,0.4,Perilla frutescens
+mint,Mint,,mint,1,~54570|54570
+lemonbalm,Lemon balm,,mint,1,Melissa officinalis
+oregano,Oregano,,mint,1,Origanum vulgare|Origanum majorana
+thyme,Thyme,,lavender,1,Thymus vulgaris|Thymus
+rosemary,Rosemary,,lavender,1,Salvia rosmarinus
+sage,Sage,,lavender,1,Salvia officinalis
+lavender,Lavender,,lavender,1,61905
+bay,Bay laurel,,blueberry,0.1,Laurus nobilis
+lemongrass,Lemongrass,,grass,0.4,Cymbopogon citratus
+borage,Borage,,sunflower,1,Borago officinalis
+chamomile,Chamomile,,marigold,1,Matricaria chamomilla
+catnip,Catnip,,mint,0.4,Nepeta cataria
+catmint,Catmint,,lavender,0.4,Nepeta × faassenii|Nepeta racemosa|Nepeta
+comfrey,Comfrey,,chard,0.4,Symphytum officinale|Symphytum
+feverfew,Feverfew,,marigold,0.4,Tanacetum parthenium
+hyssop,Hyssop,,lavender,0.4,Hyssopus officinalis|Agastache foeniculum
+yarrow,Yarrow,,marigold,0.4,Achillea millefolium
+wormwood,Wormwood,,lavender,0.4,Artemisia absinthium
+tansy,Tansy,,marigold,0.4,Tanacetum vulgare
+calendula,Calendula,,marigold,1,Calendula officinalis
+nasturtium,Nasturtium,,marigold,1,Tropaeolum majus
+strawberry,Strawberry,,strawberry,1,55366|Fragaria
+blueberry,Blueberry,,blueberry,0.4,52740
+raspberry,Raspberry,,blueberry,0.4,Rubus idaeus
+blackberry,Blackberry,,blueberry,0.4,Rubus fruticosus|Rubus armeniacus
+currant,Currants,,blueberry,0.4,Ribes rubrum|Ribes nigrum
+gooseberry,Gooseberry,,blueberry,0.4,Ribes uva-crispa
+grape,Grape vine,,beans,0.4,Vitis vinifera
+fig,Fig,,blueberry,0.1,Ficus carica
+apple,Apple tree,,blueberry,0.1,Malus domestica
+pear,Pear tree,,blueberry,0.1,Pyrus communis
+peach,Peach tree,,blueberry,0.1,Prunus persica
+cherry,Cherry tree,,blueberry,0.1,Prunus avium|Prunus cerasus
+plum,Plum tree,,blueberry,0.1,Prunus domestica|Prunus cerasifera
+citrus,Citrus,,blueberry,0.1,Citrus limon|Citrus × limon|Citrus × aurantium|Citrus
+pomegranate,Pomegranate,,blueberry,0.1,Punica granatum
+olive,Olive tree,,lavender,0.1,Olea europaea
+kiwi,Kiwi,,beans,0.1,Actinidia deliciosa|Actinidia chinensis
+passionflower,Passionflower,,beans,0.1,Passiflora caerulea|Passiflora edulis
+banana,Banana,,corn,0.1,Musa acuminata|Musa × paradisiaca|Musa
+papaya,Papaya,,squash,0.1,Carica papaya
+mango,Mango,,blueberry,0.1,Mangifera indica
+avocado,Avocado,,blueberry,0.1,Persea americana
+pineapple,Pineapple,,corn,0.1,Ananas comosus
+elderberry,Elderberry,,blueberry,0.1,Sambucus nigra|Sambucus canadensis
+mulberry,Mulberry,,blueberry,0.1,Morus alba|Morus nigra
+persimmon,Persimmon,,blueberry,0.1,Diospyros kaki
+loquat,Loquat,,blueberry,0.1,Eriobotrya japonica
+quince,Quince,,blueberry,0.1,Cydonia oblonga
+sunflower,Sunflower,,sunflower,1,57983
+marigold,Marigold,,marigold,1,72389
+zinnia,Zinnia,,marigold,1,Zinnia elegans|Zinnia
+cosmos,Cosmos,,marigold,1,Cosmos bipinnatus|Cosmos sulphureus
+dahlia,Dahlia,,marigold,1,Dahlia pinnata|Dahlia
+rose,Rose,,blueberry,0.4,Rosa × hybrida|Rosa chinensis|Rosa
+tulip,Tulip,,onion,0.4,Tulipa gesneriana|Tulipa
+daffodil,Daffodil,,onion,0.4,Narcissus pseudonarcissus|Narcissus
+hyacinth,Hyacinth,,onion,0.4,Hyacinthus orientalis
+grapehyacinth,Grape hyacinth,,onion,0.4,Muscari armeniacum|Muscari
+crocus,Crocus,,onion,0.4,Crocus vernus|Crocus
+snowdrop,Snowdrop,,onion,0.4,Galanthus nivalis
+iris,Iris,,corn,0.4,Iris × germanica|Iris germanica|Iris
+lily,Lily,,corn,0.4,Lilium lancifolium|Lilium longiflorum|Lilium candidum
+daylily,Daylily,,corn,0.4,Hemerocallis fulva|Hemerocallis
+gladiolus,Gladiolus,,corn,0.4,Gladiolus × gandavensis|Gladiolus
+peony,Peony,,potato,0.4,Paeonia lactiflora|Paeonia
+poppy,Poppy,,marigold,0.4,Papaver rhoeas|Papaver orientale|Papaver somniferum
+californiapoppy,California poppy,,marigold,0.4,Eschscholzia californica
+snapdragon,Snapdragon,,basil,1,Antirrhinum majus
+petunia,Petunia,,marigold,1,Petunia × atkinsiana|Petunia
+pelargonium,Geranium,,marigold,1,Pelargonium × hortorum|Pelargonium
+cranesbill,Cranesbill,,strawberry,0.4,Geranium sanguineum|Geranium pratense|Geranium macrorrhizum
+impatiens,Impatiens,Busy Lizzie,basil,1,Impatiens walleriana|Impatiens hawkeri
+begonia,Begonia,,basil,1,Begonia cucullata|Begonia
+pansy,Pansy,,marigold,1,Viola × wittrockiana|Viola tricolor
+violet,Violet,,strawberry,0.4,Viola odorata|Viola sororia
+primrose,Primrose,,lettuce,0.4,Primula vulgaris|Primula × polyantha|Primula veris
+cyclamen,Cyclamen,,strawberry,0.4,Cyclamen persicum|Cyclamen hederifolium
+aster,Aster,,marigold,0.4,Symphyotrichum novae-angliae|Symphyotrichum novi-belgii|Callistephus chinensis
+chrysanthemum,Chrysanthemum,,marigold,1,Chrysanthemum × morifolium|Chrysanthemum
+blackeyedsusan,Black-eyed Susan,,sunflower,0.4,Rudbeckia hirta|Rudbeckia fulgida
+coneflower,Coneflower,,sunflower,0.4,Echinacea purpurea
+shastadaisy,Oxeye daisy,,marigold,0.4,Leucanthemum × superbum|Leucanthemum vulgare
+gazania,Gazania,,marigold,0.4,Gazania rigens
+gerbera,Gerbera,,marigold,0.4,Gerbera jamesonii
+hibiscus,Hibiscus,,blueberry,0.1,Hibiscus rosa-sinensis
+roseofsharon,Rose of Sharon,,blueberry,0.1,Hibiscus syriacus
+hollyhock,Hollyhock,,squash,0.4,Alcea rosea
+foxglove,Foxglove,,chard,0.4,Digitalis purpurea
+delphinium,Delphinium,,parsley,0.4,Delphinium elatum|Delphinium|Consolida ajacis
+lupin,Lupine,,beans,0.4,Lupinus polyphyllus
+columbine,Columbine,,parsley,0.4,Aquilegia vulgaris|Aquilegia canadensis
+bleedingheart,Bleeding heart,,parsley,0.4,Lamprocapnos spectabilis
+hosta,Hosta,,cabbage,0.4,Hosta ventricosa|Hosta
+astilbe,Astilbe,,fern,0.4,Astilbe × arendsii|Astilbe
+heuchera,Coral bells,,lettuce,0.4,Heuchera sanguinea|Heuchera americana|Heuchera
+phlox,Phlox,,basil,0.4,Phlox paniculata
+creepingphlox,Creeping phlox,,clover,0.4,Phlox subulata
+verbena,Verbena,,lavender,0.4,Verbena bonariensis|Glandularia × hybrida|Glandularia canadensis
+lantana,Lantana,,mint,0.4,Lantana camara
+salvia,Salvia,,lavender,1,Salvia splendens|Salvia nemorosa|Salvia farinacea
+beebalm,Bee balm,,mint,0.4,Monarda didyma|Monarda fistulosa
+coreopsis,Coreopsis,,marigold,0.4,Coreopsis tinctoria|Coreopsis lanceolata|Coreopsis
+gaillardia,Blanket flower,,marigold,0.4,Gaillardia pulchella|Gaillardia aristata
+stonecrop,Stonecrop,,cabbage,0.4,Hylotelephium spectabile|Hylotelephium telephium
+lowsedum,Low sedum,,clover,0.4,Sedum acre|Sedum album|Phedimus spurius
+houseleek,Hens and chicks,Houseleek,cabbage,0.4,Sempervivum tectorum|Sempervivum
+agapanthus,Agapanthus,,onion,0.4,Agapanthus praecox|Agapanthus
+canna,Canna,,corn,0.4,Canna indica|Canna × hybrida
+callalily,Calla lily,,chard,0.4,Zantedeschia aethiopica
+alyssum,Sweet alyssum,,clover,1,Lobularia maritima
+lobelia,Lobelia,,clover,1,Lobelia erinus
+ageratum,Ageratum,Floss flower,mint,1,Ageratum houstonianum|Ageratum
+celosia,Celosia,,basil,0.4,Celosia argentea|Celosia
+coleus,Coleus,,basil,0.4,Coleus scutellarioides
+dustymiller,Dusty miller,,lavender,0.4,Jacobaea maritima
+dianthus,Pinks and carnations,,lavender,1,Dianthus barbatus|Dianthus caryophyllus|Dianthus plumarius
+forgetmenot,Forget-me-not,,mint,0.4,Myosotis sylvatica|Myosotis
+morningglory,Morning glory,,beans,0.4,Ipomoea purpurea|Ipomoea tricolor|Ipomoea indica
+fouroclock,Four o'clock flower,,basil,0.4,Mirabilis jalapa
+nigella,Love-in-a-mist,,carrot,0.4,Nigella damascena
+cornflower,Cornflower,,lavender,0.4,Centaurea cyanus|Centaurea montana
+mossrose,Moss rose,,clover,0.4,Portulaca grandiflora
+penstemon,Penstemon,,lavender,0.4,Penstemon digitalis|Penstemon
+redhotpoker,Red hot poker,,onion,0.4,Kniphofia uvaria|Kniphofia
+crocosmia,Crocosmia,,corn,0.4,Crocosmia
+anemone,Japanese anemone,,strawberry,0.4,Eriocapitella hupehensis|Eriocapitella × hybrida|Eriocapitella japonica
+hellebore,Hellebore,,strawberry,0.4,Helleborus orientalis|Helleborus niger|Helleborus
+bergenia,Bergenia,,cabbage,0.4,Bergenia crassifolia|Bergenia
+lambsear,Lamb's ear,,lettuce,0.4,Stachys byzantina
+russiansage,Russian sage,,lavender,0.4,Salvia yangii|Perovskia atriplicifolia
+ajuga,Ajuga,Bugle,mint,0.4,Ajuga reptans
+periwinkle,Periwinkle,,clover,0.4,Vinca minor|Vinca major|Catharanthus roseus
+lilyofthevalley,Lily of the valley,,onion,0.4,Convallaria majalis
+fuchsia,Fuchsia,,blueberry,0.4,Fuchsia magellanica|Fuchsia
+amaryllis,Amaryllis,,onion,0.4,Hippeastrum
+birdofparadise,Bird of paradise,,corn,0.1,Strelitzia reginae
+cleome,Spider flower,,tomato,0.4,Cleome houtteana|Tarenaya hassleriana
+hydrangea,Hydrangea,,blueberry,0.4,Hydrangea macrophylla|Hydrangea paniculata|Hydrangea arborescens
+lilac,Lilac,,blueberry,0.1,Syringa vulgaris
+rhododendron,Rhododendron and azalea,,blueberry,0.1,Rhododendron ponticum|Rhododendron indicum|Rhododendron
+camellia,Camellia,,blueberry,0.1,Camellia japonica|Camellia sasanqua
+gardenia,Gardenia,,blueberry,0.1,Gardenia jasminoides
+forsythia,Forsythia,,blueberry,0.1,Forsythia × intermedia|Forsythia
+boxwood,Boxwood,,blueberry,0.1,Buxus sempervirens|Buxus
+privet,Privet,,blueberry,0.1,Ligustrum vulgare|Ligustrum lucidum|Ligustrum japonicum
+holly,Holly,,blueberry,0.1,Ilex aquifolium|Ilex cornuta
+barberry,Barberry,,blueberry,0.1,Berberis thunbergii|Berberis vulgaris
+butterflybush,Butterfly bush,,lavender,0.1,Buddleja davidii
+weigela,Weigela,,blueberry,0.1,Weigela florida|Weigela
+spirea,Spirea,,blueberry,0.1,Spiraea japonica|Spiraea × vanhouttei|Spiraea
+viburnum,Viburnum,,blueberry,0.1,Viburnum opulus|Viburnum tinus
+mockorange,Mock orange,,blueberry,0.1,Philadelphus coronarius|Philadelphus
+oleander,Oleander,,lavender,0.1,Nerium oleander
+juniper,Juniper,,lavender,0.1,Juniperus communis|Juniperus chinensis|Juniperus
+yew,Yew,,lavender,0.1,Taxus baccata|Taxus
+nandina,Heavenly bamboo,,blueberry,0.1,Nandina domestica
+euonymus,Euonymus,,blueberry,0.1,Euonymus fortunei|Euonymus japonicus|Euonymus alatus
+heather,Heather,,lavender,0.4,Calluna vulgaris|Erica carnea
+cotoneaster,Cotoneaster,,blueberry,0.1,Cotoneaster horizontalis|Cotoneaster
+firethorn,Firethorn,,blueberry,0.1,Pyracantha coccinea|Pyracantha
+magnolia,Magnolia,,blueberry,0.1,Magnolia grandiflora|Magnolia × soulangeana
+japanesemaple,Japanese maple,,blueberry,0.1,Acer palmatum
+crapemyrtle,Crape myrtle,,blueberry,0.1,Lagerstroemia indica
+yucca,Yucca,,corn,0.1,Yucca filamentosa|Yucca gloriosa|Yucca
+agave,Agave,,onion,0.1,Agave americana|Agave
+bamboo,Bamboo,,corn,0.1,Phyllostachys aurea|Phyllostachys
+pampasgrass,Pampas grass,,grass,0.1,Cortaderia selloana
+ornamentalgrass,Ornamental grass,,grass,0.4,Pennisetum setaceum|Pennisetum alopecuroides|Miscanthus sinensis
+hebe,Hebe,,lavender,0.4,Veronica speciosa|Veronica × franciscana|Hebe
+clematis,Clematis,,beans,0.4,Clematis × jackmanii|Clematis viticella|Clematis montana|Clematis terniflora
+wisteria,Wisteria,,beans,0.1,Wisteria sinensis|Wisteria floribunda|Wisteria
+honeysuckle,Honeysuckle,,beans,0.1,Lonicera japonica|Lonicera periclymenum
+ivy,Ivy,,clover,0.1,Hedera helix
+jasmine,Jasmine,,beans,0.1,Trachelospermum jasminoides|Jasminum officinale|Jasminum polyanthum
+bougainvillea,Bougainvillea,,beans,0.1,Bougainvillea glabra|Bougainvillea spectabilis|Bougainvillea
+virginiacreeper,Virginia creeper,,beans,0.1,Parthenocissus quinquefolia|Parthenocissus tricuspidata
+trumpetvine,Trumpet vine,,beans,0.1,Campsis radicans
+monstera,Monstera,Swiss cheese plant,squash,0.1,Monstera deliciosa
+pothos,Pothos,,sweetpotato,0.1,Epipremnum aureum
+philodendron,Philodendron,,sweetpotato,0.1,Philodendron hederaceum|Thaumatophyllum bipinnatifidum|Philodendron
+snakeplant,Snake plant,,onion,0.1,Sansevieria trifasciata
+spiderplant,Spider plant,,grass,0.1,Chlorophytum comosum
+peacelily,Peace lily,,spinach,0.1,Spathiphyllum wallisii|Spathiphyllum
+rubberplant,Rubber plant,,blueberry,0.1,Ficus elastica|Ficus lyrata
+zzplant,ZZ plant,,fern,0.1,Zamioculcas zamiifolia
+dracaena,Dracaena,,corn,0.1,Dracaena fragrans|Dracaena reflexa|Cordyline fruticosa
+jadeplant,Jade plant,,blueberry,0.1,Crassula ovata
+aloe,Aloe,,onion,0.1,Aloe vera|Aloe arborescens|Aloe
+cactus,Cactus,,cucumber,0.1,Opuntia ficus-indica|Mammillaria|Echinopsis|Ferocactus
+christmascactus,Christmas cactus,,clover,0.1,Schlumbergera truncata|Schlumbergera
+orchid,Moth orchid,,spinach,0.1,Phalaenopsis amabilis|Phalaenopsis
+anthurium,Anthurium,,sweetpotato,0.1,Anthurium andraeanum|Anthurium
+dieffenbachia,Dumb cane,,chard,0.1,Dieffenbachia seguine|Dieffenbachia
+croton,Croton,,blueberry,0.1,Codiaeum variegatum
+tradescantia,Wandering dude,,mint,0.1,Tradescantia zebrina|Tradescantia pallida|Tradescantia fluminensis
+africanviolet,African violet,,strawberry,0.1,Streptocarpus ionanthus|Saintpaulia ionantha
+hoya,Wax plant,,beans,0.1,Hoya carnosa|Hoya
+schefflera,Umbrella plant,,blueberry,0.1,Heptapleurum arboricola|Heptapleurum actinophyllum|Schefflera
+houseplantpalm,Palm,,corn,0.1,Dypsis lutescens|Chamaedorea elegans|Chamaerops humilis
+poinsettia,Poinsettia,,basil,0.1,Euphorbia pulcherrima
+echeveria,Echeveria,,cabbage,0.1,Echeveria elegans|Echeveria
+kalanchoe,Kalanchoe,,blueberry,0.1,Kalanchoe blossfeldiana|Kalanchoe
+caladium,Caladium,,sweetpotato,0.1,Caladium bicolor|Caladium
+calathea,Prayer plant,,spinach,0.1,Maranta leuconeura|Goeppertia
+clover,White clover,,clover,0.4,51876
+redclover,Red clover,,clover,0.1,Trifolium pratense
+grass,Grass,,grass,0.4,~47434|47434
+moss,Moss,,clover,0.1,Bryopsida
+fern,Fern,,fern,0.1,121943
+dandelion,Dandelion,,lettuce,0.4,Taraxacum officinale
+chickweed,Chickweed,,clover,0.4,Stellaria media|Cerastium fontanum
+bindweed,Bindweed,,sweetpotato,0.4,Convolvulus arvensis|Calystegia sepium
+crabgrass,Crabgrass,,grass,0.4,Digitaria sanguinalis|Digitaria ischaemum
+foxtail,Foxtail grass,,grass,0.1,Setaria viridis|Setaria pumila|Setaria faberi
+nettle,Nettle,,mint,0.4,Urtica dioica
+thistle,Thistle,,lettuce,0.4,Cirsium arvense|Cirsium vulgare
+broadplantain,Broadleaf plantain,,spinach,0.1,Plantago major
+ribwort,Ribwort plantain,,spinach,0.1,Plantago lanceolata
+dock,Dock,,chard,0.1,Rumex obtusifolius|Rumex crispus
+woodsorrel,Wood sorrel,,clover,0.1,Oxalis corniculata|Oxalis stricta|Oxalis pes-caprae
+groundivy,Ground ivy,,mint,0.1,Glechoma hederacea
+spurge,Spotted spurge,,clover,0.1,Euphorbia maculata|Euphorbia prostrata
+fathen,Lamb's quarters,Fat hen,spinach,0.4,Chenopodium album
+pigweed,Pigweed,,spinach,0.4,Amaranthus retroflexus|Amaranthus palmeri|Amaranthus hybridus
+shepherdspurse,Shepherd's purse,,lettuce,0.4,Capsella bursa-pastoris
+groundsel,Groundsel,,lettuce,0.4,Senecio vulgaris
+sowthistle,Sow thistle,,lettuce,0.4,Sonchus oleraceus|Sonchus asper
+horsetail,Horsetail,,fern,0.1,Equisetum arvense
+cleavers,Cleavers,,clover,0.1,Galium aparine
+henbit,Henbit and dead-nettle,,mint,0.1,Lamium purpureum|Lamium amplexicaule
+mallow,Mallow,,squash,0.1,Malva neglecta|Malva sylvestris|Malva parviflora
+nutsedge,Nutsedge,,grass,0.1,Cyperus esculentus|Cyperus rotundus
+poisonivy,Poison ivy,,beans,0.1,Toxicodendron radicans
+mugwort,Mugwort,,carrot,0.1,Artemisia vulgaris
+burdock,Burdock,,squash,0.1,Arctium minus|Arctium lappa
+knotweed,Japanese knotweed,,beans,0.1,Reynoutria japonica
+pokeweed,Pokeweed,,eggplant,0.1,Phytolacca americana
+speedwell,Speedwell,,clover,0.1,Veronica persica|Veronica filiformis
+buttercup,Buttercup,,parsley,0.1,Ranunculus repens|Ranunculus acris
+daisy,English daisy,Lawn daisy,clover,0.1,Bellis perennis
+nightshade,Black nightshade,,pepper,0.1,Solanum nigrum|Solanum americanum
+galinsoga,Gallant soldier,,basil,0.1,Galinsoga quadriradiata|Galinsoga parviflora
+horseweed,Horseweed,,grass,0.1,Erigeron canadensis
+ragweed,Ragweed,,carrot,0.1,Ambrosia artemisiifolia
+garlicmustard,Garlic mustard,,mint,0.1,Alliaria petiolata
+pricklylettuce,Prickly lettuce,,lettuce,0.1,Lactuca serriola
+vetch,Vetch,,peas,0.1,Vicia sativa|Vicia cracca

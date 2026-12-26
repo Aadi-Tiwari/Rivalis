@@ -1,0 +1,52 @@
+import type { SpeciesId } from './sim/types.ts'
+
+export type Secret = 'poke' | 'eye' | 'sleep' | 'rain' | 'dance'
+export const SECRETS: Record<Secret, string> = {
+  poke: 'Poked past the limit',
+  eye: 'Right in the eye',
+  sleep: 'Lights out',
+  rain: 'Rain dance',
+  dance: 'Root and stem',
+}
+
+/** What each plant says when it has been poked too many times. */
+export const FED_UP: Record<SpeciesId, string> = {
+  tomato: 'Fruit. I’m a fruit. Write that down.',
+  pepper: 'Careful. I have spicy cousins.',
+  eggplant: 'There is no egg. Stop checking.',
+  lettuce: 'Lettuce be.',
+  cabbage: 'I have layers. You are on my last one.',
+  kale: 'I was a garnish once. I remember.',
+  chard: 'I dressed up for this?',
+  spinach: 'Poke a cartoon sailor instead.',
+  carrot: 'Most of me is hiding from you.',
+  beet: 'You can’t beat me. Many have tried.',
+  radish: 'Three weeks old and already tired of you.',
+  onion: 'Keep going. You’ll be the one crying.',
+  beans: 'Fine, I’ll spill. It was the zucchini.',
+  peas: 'Give peas a chance.',
+  cucumber: 'I am trying to stay cool here.',
+  basil: 'Pinch me once more and I grow two heads.',
+  mint: 'Turn your back and I take the whole bed.',
+  squash: 'See you in October.',
+  zucchini: 'I grew an inch while you did that.',
+  watermelon: 'Knock knock. Yes, I’m ripe.',
+  strawberry: 'My seeds are on the outside. I hide nothing.',
+  fern: 'I am older than flowers. Show respect.',
+  corn: 'I’m all ears. You’re all fingers.',
+  potato: 'I have eyes everywhere. You just hit one.',
+  sweetpotato: 'Sweet has limits.',
+  broccoli: 'I’m a tiny tree. Trees don’t like poking.',
+  cauliflower: 'Try the broccoli. We look alike.',
+  celery: 'I’m stalking you now.',
+  garlic: 'I keep vampires away. You’re next.',
+  turnip: 'I turned up for this?',
+  melon: 'Stop knocking. Nobody’s home.',
+  blueberry: 'Now I’m blue.',
+  parsley: 'I’m not a decoration.',
+  lavender: 'I’m supposed to be calming. This is hard.',
+  sunflower: 'You’re standing in my light.',
+  marigold: 'I scare bugs. You’re a big one.',
+  clover: 'That used up your luck.',
+  grass: 'Get off my lawn. I am the lawn.',
+}
