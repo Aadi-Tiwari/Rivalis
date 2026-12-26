@@ -4,12 +4,13 @@ import water from './data/water-check.json'
 import sprinkled from './data/benchmark-sprinklers.json'
 import { Sources } from './Sources.tsx'
 import { AGENTS } from './sim/agents.ts'
+import { CAN, kilos } from './sim/everyday.ts'
 import { TROUBLES } from './sim/trouble.ts'
 import type { TroubleKind } from './sim/types.ts'
 import { Pick } from './ui/kit.tsx'
 import { useCount, useSeen } from './ui/moving.ts'
 
-type Metric = 'harvest' | 'litres' | 'alive'
+type Metric = 'harvest' | 'kilos' | 'litres' | 'alive'
 type Way = 'hand' | 'sprinklers'
 type Score = Record<Metric, number>
 
@@ -20,13 +21,12 @@ const RESULTS: Record<Way, Record<TroubleKind, { ours: Score; simple: Score }>> 
   sprinklers: Object.fromEntries(KINDS.map((k) => [k, { ours: sprinkled.kinds[k][AGENTS as 'rehearsed'], simple: sprinkled.kinds[k]['best simple'] }])) as never,
 }
 const RULE: Record<Way, string> = { hand: 'Best simple rule', sprinklers: 'A timer, same minutes for all' }
-const NAMES: Record<Metric, string> = { harvest: 'Harvest', litres: 'Water used', alive: 'Plants alive' }
-const say = (metric: Metric, v: number) => (metric === 'litres' ? `${Math.round(v).toLocaleString('en-US')} L` : `${Math.round(v * 100)}%`)
+const NAMES: Record<Metric, string> = { harvest: 'Harvest', kilos: 'Food', litres: 'Water used', alive: 'Plants alive' }
+const say = (metric: Metric, v: number) => (metric === 'kilos' ? kilos(v) : metric === 'litres' ? `${Math.round(v).toLocaleString('en-US')} L` : `${Math.round(v * 100)}%`)
+const average = (way: Way, who: 'ours' | 'simple', metric: Metric) => KINDS.reduce((t, k) => t + RESULTS[way][k][who][metric], 0) / KINDS.length
 /** How far the network is ahead of the simple rule over all troubles, in per cent. */
-const change = (way: Way, metric: Metric) => {
-  const total = (who: 'ours' | 'simple') => KINDS.reduce((t, k) => t + RESULTS[way][k][who][metric], 0)
-  return Math.round((total('ours') / total('simple') - 1) * 100)
-}
+const change = (way: Way, metric: Metric) => Math.round((average(way, 'ours', metric) / average(way, 'simple', metric) - 1) * 100)
+const cansLess = (way: Way) => Math.round((average(way, 'simple', 'litres') - average(way, 'ours', 'litres')) / CAN)
 
 function Bar({ metric, value, most }: { metric: Metric; value: number; most: number }) {
   const shown = useCount(value)
@@ -48,7 +48,7 @@ export function Proof() {
   const chart = useRef<HTMLDivElement>(null)
   const seen = useSeen(chart, '-20%')
   const results = RESULTS[way]
-  const most = metric === 'litres' ? Math.max(...KINDS.map((k) => results[k].simple.litres)) : 1
+  const most = metric === 'litres' || metric === 'kilos' ? Math.max(...KINDS.flatMap((k) => [results[k].simple[metric], results[k].ours[metric]])) : 1
   const [grew, used] = [change(way, 'harvest'), change(way, 'litres')]
   return (
     <section className="proof" id="proof">
@@ -62,9 +62,10 @@ export function Proof() {
               : ' With sprinklers nobody can water just one plant, so the network sets how long each one runs. The rule to beat is a timer that gives them all the same minutes.'}
           </p>
           <p className="headline"><strong>{grew}% more harvest</strong> with <strong>{-used}% less water</strong></p>
+          <p>In an average garden that is {kilos(average(way, 'ours', 'kilos'))} of food instead of {kilos(average(way, 'simple', 'kilos'))}, and {cansLess(way)} fewer watering cans over the summer.</p>
         </div>
         <div className="proof-picks">
-          <Pick label="What to compare" value={metric} onPick={setMetric} options={[['harvest', NAMES.harvest], ['litres', NAMES.litres], ['alive', NAMES.alive]]} />
+          <Pick label="What to compare" value={metric} onPick={setMetric} options={[['harvest', NAMES.harvest], ['kilos', NAMES.kilos], ['litres', NAMES.litres], ['alive', NAMES.alive]]} />
           <Pick label="How the garden is watered" value={way} onPick={setWay} options={[['hand', 'Watered by hand'], ['sprinklers', 'With sprinklers']]} />
           <p className="key"><span><i />Plants with the network</span><span><i />{RULE[way]}</span></p>
         </div>
@@ -76,7 +77,7 @@ export function Proof() {
                 <span className="pair-bars"><Bar metric={metric} value={results[k].ours[metric]} most={most} /><Bar metric={metric} value={results[k].simple[metric]} most={most} /></span>
               </button>
             ))}
-            <p>{metric === 'litres' ? 'Litres in one season. Shorter is better.' : metric === 'harvest' ? '100% is every plant full grown and healthy. Longer is better.' : 'Plants still alive at the end. Longer is better.'}</p>
+            <p>{metric === 'litres' ? 'Litres in one season. Shorter is better.' : metric === 'kilos' ? 'Kilos of food from an average garden. Longer is better.' : metric === 'harvest' ? '100% is every plant full grown and healthy. Longer is better.' : 'Plants still alive at the end. Longer is better.'}</p>
           </div>
           <figure aria-live="polite">
             <img key={kind} src={`/films/${kind}.webp`} alt="" />

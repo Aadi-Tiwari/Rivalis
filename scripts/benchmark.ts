@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'
+import { foodOn } from '../src/sim/everyday.ts'
 import { runSeason } from '../src/sim/season.ts'
 import { SPECIES } from '../src/sim/species.ts'
 import { coverBeds } from '../src/sim/sprinklers.ts'
@@ -69,7 +70,7 @@ function garden(rand: () => number): PlantSpec[] {
 const appetite = (plants: PlantSpec[]) => plants.reduce(
   (t, p) => t + Math.PI * SPECIES[p.species].maxRadius ** 2 * SPECIES[p.species].kcMid * 7.5 * 7, 0)
 
-type Row = { kind: TroubleKind; arm: string; alive: number; health: number; poured: number }[]
+type Row = { kind: TroubleKind; arm: string; alive: number; health: number; kilos: number; poured: number }[]
 
 function trial(seed: number): Row {
   const rand = random(seed)
@@ -88,6 +89,7 @@ function trial(seed: number): Row {
       kind, arm,
       alive: end.filter((p) => p.alive).length / end.length,
       health: end.reduce((t, p) => t + p.health * p.size, 0) / end.length,
+      kilos: foodOn(end),
       poured: weeks.reduce((t, w) => t + w.supply - w.saved, 0),
     }
   }))
@@ -106,13 +108,13 @@ if (!isMainThread) {
   })))
   const rows = parts.flat()
   console.log(`${gardens} gardens, ${((performance.now() - started) / 1000).toFixed(0)} s. Yield = health x size, averaged over plants.`)
-  const summary: Record<string, Record<string, { alive: number; harvest: number; litres: number }>> = {}
+  const summary: Record<string, Record<string, { alive: number; harvest: number; kilos: number; litres: number }>> = {}
   for (const kind of KINDS) {
     console.log(`\n${TROUBLES[kind].name}, ${Math.round(TROUBLES[kind].most * 0.6)}${TROUBLES[kind].unit}`)
-    const pick = (arm: string, key: 'alive' | 'health' | 'poured') => rows.map((r) => r.find((x) => x.kind === kind && x.arm === arm)![key])
+    const pick = (arm: string, key: 'alive' | 'health' | 'kilos' | 'poured') => rows.map((r) => r.find((x) => x.kind === kind && x.arm === arm)![key])
     const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length
     summary[kind] = Object.fromEntries(Object.keys(ARMS).map((arm) => [arm, {
-      alive: mean(pick(arm, 'alive')), harvest: mean(pick(arm, 'health')), litres: mean(pick(arm, 'poured')),
+      alive: mean(pick(arm, 'alive')), harvest: mean(pick(arm, 'health')), kilos: mean(pick(arm, 'kilos')), litres: mean(pick(arm, 'poured')),
     }]))
     for (const arm of Object.keys(ARMS)) {
       const versus = (other: string) => {

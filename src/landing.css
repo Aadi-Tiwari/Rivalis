@@ -270,6 +270,7 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
 .impact dt { opacity: 0.85; }
 .impact dd { font-size: 3rem; font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .impact dl p { max-width: 44ch; margin-left: auto; font-size: 0.95rem; opacity: 0.88; }
+.impact .country { max-width: 62ch; margin-top: 40px; font-size: 1.12rem; line-height: 1.55; }
 
 .estimate { max-width: 80ch; margin-top: 28px; color: var(--soft); }
 .estimate a { color: inherit; }
