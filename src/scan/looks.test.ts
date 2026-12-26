@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { colourWord, cutUp, describe as traitsOf, gather, lab, leafColour, measure, shaded, split, unlike, withEdges } from './looks.ts'
+import { colourWord, cutUp, describe as traitsOf, gather, lab, leafColour, measure, shaded, split, spreads, unlike, withEdges } from './looks.ts'
 
 const W = 160, H = 120
 const SOIL = [96, 72, 54], GREEN = [120, 170, 70], RED = [92, 30, 48]
@@ -84,5 +84,38 @@ describe('colourWord', () => {
     expect(colourWord(lab(92, 30, 48))).toBe('dark red')
     expect(colourWord(lab(170, 200, 90))).toBe('pale green')
     expect(colourWord(lab(45, 70, 35))).toBe('dark green')
+  })
+})
+
+describe('spreads', () => {
+  /** Leaves of one look (0), round ones, each with a hole in every fourth column and row where soil shows. */
+  const leaves = (plants: { x: number; y: number; r: number }[], look = () => 0) => Int16Array.from({ length: W * H }, (_, i) => {
+    const x = i % W, y = Math.floor(i / W), at = plants.findIndex((p) => Math.hypot(p.x - x, p.y - y) < p.r)
+    return at < 0 || x % 4 === 0 || y % 4 === 0 ? -1 : look()
+  })
+  const mark = (x: number, y: number, reach: number) => ({ x, y, reach, look: 0, most: 60, gap: 2 })
+
+  it('measures lacy leaves as wide as they reach, not as wide as the solid bit in the middle', () => {
+    const [{ wide, high }] = spreads(leaves([{ x: 60, y: 60, r: 24 }]), W, [mark(61, 61, 3)])
+    expect(wide).toBeGreaterThan(40)
+    expect(wide).toBeLessThan(52)
+    expect(Math.abs(high / wide - 1)).toBeLessThan(0.05)
+  })
+
+  it('leaves out a plant of the same look that nobody marked, on the other side of bare soil', () => {
+    const [{ wide }] = spreads(leaves([{ x: 40, y: 60, r: 16 }, { x: 90, y: 60, r: 16 }]), W, [mark(41, 61, 3)])
+    expect(wide).toBeLessThan(36)
+  })
+
+  it('shares out a closed row between the plants in it', () => {
+    const row = Int16Array.from({ length: W * H }, (_, i) => (Math.abs(Math.floor(i / W) - 60) < 12 ? 0 : -1))
+    const sizes = spreads(row, W, [20, 60, 100, 140].map((x) => mark(x, 60, 12)))
+    for (const { wide } of sizes) expect(Math.abs(wide - 41)).toBeLessThan(6)
+  })
+
+  it('stays quick on a photo that is one big plant', () => {
+    const began = performance.now()
+    spreads(new Int16Array(560 * 420), 560, [{ ...mark(280, 210, 40), most: 400 }])
+    expect(performance.now() - began).toBeLessThan(1000)
   })
 })

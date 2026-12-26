@@ -15,7 +15,7 @@ export function WhatIf({ place, troubles, onRemove }: { place: string; troubles:
           <Popover.Content className="panel edit explain" sideOffset={12} collisionPadding={16}>
             <h2>Which part is real?</h2>
             <dl>
-              <div><dt>Real</dt><dd>The weather in {place}: what was measured up to today, then the forecast for the next 16 days.</dd></div>
+              <div><dt>Real</dt><dd>The weather in {place}: the recorded weather up to today, then the forecast for the next 16 days.</dd></div>
               <div><dt>Typical</dt><dd>Past 16 days nobody knows, so it’s the average of the last five years there.</dd></div>
               <div><dt>Made up by you</dt><dd>The coloured strips on the timeline: {kinds}. They’re there to test the garden, not to predict anything.</dd></div>
             </dl>

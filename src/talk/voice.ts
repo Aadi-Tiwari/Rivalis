@@ -1,4 +1,5 @@
 import type { PreTrainedModel, PreTrainedTokenizer } from '@huggingface/transformers'
+import { hasGraphicsCard } from '../gpu.ts'
 import { madeUp } from './facts.ts'
 import { promptFor, type Line, type Speaker } from './prompt.ts'
 
@@ -11,11 +12,10 @@ const ELSEWHERE = 'onnx-community/Qwen3-1.7B-ONNX'
 interface Voice { tokenizer: PreTrainedTokenizer; model: PreTrainedModel; lib: typeof import('@huggingface/transformers') }
 let ready: Promise<Voice> | undefined
 
-export const canTalk = () => 'gpu' in navigator
-
 /** Loads the language model once. It runs on this device, so what you say to your plants stays here. */
 export function openVoice(onProgress?: (share: number) => void): Promise<Voice> {
   ready ??= (async () => {
+    if (!(await hasGraphicsCard())) throw new Error('No graphics card to run it on')
     const [lib, wasm, mjs, local] = await Promise.all([
       import('@huggingface/transformers'),
       import('onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url'),

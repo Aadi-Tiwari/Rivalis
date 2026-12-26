@@ -55,7 +55,7 @@ class Teacher(torch.nn.Module):
         place = self.place
         if x.shape[-2:] != (side, side):
             place = F.interpolate(place.view(1, side, side, WIDTH).permute(0, 3, 1, 2), size=x.shape[-2:], mode="bicubic", antialias=True).flatten(2).transpose(1, 2)
-        x = torch.cat([self.cls.expand(len(x), -1, -1), self.reg.expand(len(x), -1, -1), x.flatten(2).transpose(1, 2) + place], 1)
+        x = torch.cat([self.cls.expand(x.shape[0], -1, -1), self.reg.expand(x.shape[0], -1, -1), x.flatten(2).transpose(1, 2) + place], 1)
         for b in self.blocks:
             x = b(x)
         x = self.norm(x)

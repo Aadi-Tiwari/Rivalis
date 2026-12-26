@@ -218,7 +218,7 @@ export function Scene(props: SceneProps) {
         {plants.filter((p) => p !== rider).map((p) => (
           <Safe key={p.id}><Suspense fallback={null}>
             <Plant
-              plant={p} beds={beds} selected={p.id === selected} board={board} wind={weather.wind ?? 0}
+              plant={p} beds={beds} selected={p.id === selected} board={board} wind={weather.wind ?? 0} dry={dried.soil}
               asleep={props.asleep ?? false} dancing={props.dancing ?? false} locked={working}
               onSelect={() => props.onSelect(p.id)} onVisit={orbit && shot !== 'hero' ? () => visit(p.id) : undefined} onSay={(t) => props.onSay(p.id, t)} onSecret={props.onSecret}
               onMove={props.onMove && orbit ? ((to) => props.onMove!(p.id, to)) : undefined}
@@ -253,7 +253,7 @@ export function Scene(props: SceneProps) {
               >
                 <span>{names[p.id]}</span>
                 {wet && !caught && dryspot(p) ? <b data-state="short">No sprinkler here</b> : wet
-                  ? <b data-off={caught ? !caught.to[p.id] : undefined} data-state={waterNeed(p).state}>{caught?.to[p.id] ? `+${inLitres(caught.to[p.id])}` : `${inLitres(litres[p.id] ?? 0)}${waterNeed(p).state === 'short' ? `, ${waterNeed(p).text.toLowerCase()}` : ''}`}</b>
+                  ? <b data-off={caught ? !caught.to[p.id] : undefined} data-state={waterNeed(p).state}>{caught?.to[p.id] ? `+${inLitres(caught.to[p.id])}` : `${inLitres(litres[p.id] ?? 0)}${waterNeed(p).state === 'short' ? `, ${waterNeed(p).text.replace(/^S/, 's')}` : ''}`}</b>
                   : p.alive && p.health < 0.75 && <i><i style={{ width: `${Math.round(p.health * 100)}%` }} /></i>}
               </button>
             )}

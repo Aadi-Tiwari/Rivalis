@@ -73,7 +73,7 @@ export function saying(p: PlantState, w: WeatherWeek): string {
 export function waterReason(id: string, w: WeekResult, weather: WeatherWeek): string {
   if (weather.rain >= WET_WEEK) return 'It’s pouring, so the hose stays off.'
   const bid = w.bids[id]
-  if (!bid) return `Every plant gets the same ${litres(w.share)}.`
+  if (!bid) return Object.values(w.runs).some((l) => l > 0) ? `Every sprinkler runs the same time. ${litres(w.litres[id] ?? 0)} of it lands on me.` : `Every plant gets the same ${litres(w.share)}.`
   const got = w.litres[id]
   const pct = (h: number) => `${Math.round(Math.min(1, h) * 100)}%`
   if (got < 0.05) {

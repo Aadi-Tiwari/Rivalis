@@ -1,7 +1,9 @@
+import { SPECIES } from '../sim/species.ts'
 import { about, BARE, NETWORK, plantsIn, type Kind } from './kinds.ts'
-import { colourWord, cutUp, describe, gather, measure, settle, shaded, shapeWord, split, tidy, tint, unlike, withEdges, type Colour, type Patch, type Trait } from './looks.ts'
+import { colourWord, cutUp, describe, gather, measure, settle, shaded, shapeWord, split, spreads, tidy, tint, unlike, withEdges, type Clump, type Colour, type Patch, type Trait } from './looks.ts'
 import type { Ask, Told } from './looker.ts'
-import { groundOf, type Corners, type Lens, type Spot } from './perspective.ts'
+import { openCloser } from './closer.ts'
+import { groundOf, sizeUp, type Corners, type Lens, type Spot } from './perspective.ts'
 
 export interface Guess extends Kind { sure: number }
 
@@ -45,12 +47,15 @@ function open() {
   ready.catch(() => { ready = undefined })
   return ready
 }
-export const warmUp = () => { open().catch(() => {}) }
+export const warmUp = () => { open().catch(() => {}); openCloser().catch(() => {}) }
+
+/** The big network, if it is there within this many milliseconds. Otherwise the small one does the naming as well. */
+const closer = (patience: number) => Promise.race([openCloser(), new Promise<null>((done) => setTimeout(() => done(null), patience))]).catch(() => null)
 
 const brush = (side: number) => new OffscreenCanvas(side, side).getContext('2d', { willReadFrequently: true })!
 
 /** What the network makes of one square of the photo: how sure it is of each kind, and what it saw. */
-function look({ ask, side }: Net, paint: OffscreenCanvasRenderingContext2D, photo: HTMLImageElement, left: number, top: number, box: number): Promise<Look> {
+function look<T>({ ask, side }: { side: number; ask: (pixels: Uint8ClampedArray<ArrayBuffer>) => Promise<T> }, paint: OffscreenCanvasRenderingContext2D, photo: HTMLImageElement, left: number, top: number, box: number): Promise<T> {
   const [x, y] = [Math.max(0, Math.min(photo.naturalWidth - box, left)), Math.max(0, Math.min(photo.naturalHeight - box, top))]
   paint.drawImage(photo, x, y, box, box, 0, 0, side, side)
   return ask(paint.getImageData(0, 0, side, side).data)
@@ -87,17 +92,25 @@ export const SURE = 0.5
 /** What grows where this stem meets the soil. Best guess first. */
 export async function nameIt(photo: HTMLImageElement, spot: Spot): Promise<Guess[]> {
   const net = await open()
-  const paint = brush(net.side)
+  // Whoever taps a plant wants its name now.
+  const eye: { side: number; ask: (pixels: Uint8ClampedArray<ArrayBuffer>) => Promise<{ p: Float32Array }> } = (await closer(0)) ?? net
+  const paint = brush(eye.side)
   const [w, h] = [photo.naturalWidth, photo.naturalHeight]
   const looks = await Promise.all(LOOKS.map((share) => {
     const box = Math.min(share * Math.max(w, h), w, h)
     // The tap is at the foot of the plant, so most of the box goes above it.
-    return look(net, paint, photo, spot.u * w - box / 2, spot.v * h - box * 0.85, box)
+    return look(eye, paint, photo, spot.u * w - box / 2, spot.v * h - box * 0.85, box)
   }))
   return best(net.answers, vote(looks.map(({ p }) => ({ p, weight: 1 }))))
 }
 
-export interface Found extends Spot { /** Which of the groups it belongs to. */ group: number }
+export interface Found extends Spot {
+  /** Which of the groups it belongs to. */
+  group: number
+  /** Metres across and metres high, if the bed is as big as we guessed. No height when the photo is taken from above. */
+  wide: number
+  tall: number | null
+}
 /** Plants that look the same in the photo, and what they might be. */
 export interface Group {
   guesses: Guess[]
@@ -118,7 +131,7 @@ export const SETTINGS = {
   /** But never less than this share of the photo's longer side, or there is nothing left to see. */
   least: 0.13,
   /** Patches further apart than this look like different plants. */
-  apart: 0.65,
+  apart: 0.8,
   /** How much a different name sets two patches apart, next to their colour and shape. */
   names: 1,
   /** Like `apart`, for two looks that got the same name. */
@@ -133,17 +146,25 @@ export const SETTINGS = {
   scrap: 0.8,
   /** Two plants that look different may stand this much closer than two of a kind. */
   beside: 0.6,
+  /** Two zucchini never stand as close as two radishes: at least this many times half the width of a grown one, if it is sure what they are. */
+  space: 1.2,
+  /** This much soil may show between the leaves of one plant, in metres. */
+  gap: 0.02,
   /** A patch that has the colour of soil has to look this much like a plant to the network. */
   doubt: 0.15,
 }
 /** A closer and a wider look, next to the first one. */
 const ALSO = [0.62, 1.6]
+/** How long a scan waits for the big network, in milliseconds. */
+const PATIENCE = 25_000
+/** Leaves further to the side of a marker than this, in metres, are not its own. */
+const WIDEST = 0.5
 /** Two markers are never closer than this, in metres. Less than most plants need. */
 const ROOM = 0.17
 
 /**
  * Finds the plants in a bed, or in the whole photo if there are no corners. It first works out what looks alike, then
- * asks the network about every patch and lets the patches of one look vote. A look keeps its own name and its own doubt:
+ * asks the small network about every patch, and the big one what each look is. A look keeps its own name and its own doubt:
  * what the rest of the bed is has no say in it.
  */
 export async function findPlants(photo: HTMLImageElement, corners: Corners | null, most: number, onProgress: (share: number) => void, lens: Lens = {}): Promise<{ plants: Found[]; groups: Group[] }> {
@@ -187,7 +208,7 @@ export async function findPlants(photo: HTMLImageElement, corners: Corners | nul
     const far = gap.indexOf(Math.max(...gap))
     next = gap[far] > 0.5 ? far : -1
   }
-  const usual = (l: Look): Look => {
+  const usual = <T extends { p: Float32Array }>(l: T): T => {
     if (!corners) return l
     const p = l.p.map((v, i) => v * (kinds[i].usual ?? 1))
     const all = p.reduce((t, v) => t + v, 0)
@@ -243,22 +264,27 @@ export async function findPlants(photo: HTMLImageElement, corners: Corners | nul
   const clumpsOf = (part: number[]) => {
     const ids = new Set(wide(part))
     const mask = Uint8Array.from(owner, (o, i) => Number(ids.has(o) && (small.leaf[i] > 0 || patches[o].leafy > 0.75)))
-    return split(tidy(mask, width, height, 2), width, height, 2.6).flatMap(({ x, y, reach }) => {
+    const clean = tidy(mask, width, height, 2)
+    return split(clean, width, height, 2.6).flatMap(({ x, y, reach }) => {
       const foot = { u: x / width, v: Math.min(0.995, (y + 0.7 * reach) / height) }
       const at = ground.has(foot) ? foot : { u: x / width, v: y / height }
-      return ground.has(at) ? [{ ...at, reach }] : []
+      return ground.has(at) ? [{ ...at, x, y, reach }] : []
     })
   }
   let count = 0
+  const big = await closer(PATIENCE)
+  const bigPaint = big && brush(big.side)
   const named = (await Promise.all(groups.map(async (part) => {
-    // A closer and a wider look at its biggest patches.
+    // Its biggest patches again, closer and wider. The big network has not seen them yet, so it also looks the same way.
     const main = [...part].sort((x, y) => leaves(real[y]) - leaves(real[x])).slice(0, 5).map((i) => real[i])
-    const more = await Promise.all(main.flatMap((s) => ALSO.map(async (by) => {
+    const more = await Promise.all(main.flatMap((s) => (big ? [1, ...ALSO] : ALSO).map(async (by) => {
       const box = Math.min(s.box * by, w, h)
-      return { ...usual(await look(net, paint, photo, s.p.x / k - box / 2, s.p.y / k - box / 2, box)), weight: leaves(s) }
+      const [x, y] = [s.p.x / k - box / 2, s.p.y / k - box / 2]
+      const { p } = usual<{ p: Float32Array }>(await (big && bigPaint ? look(big, bigPaint, photo, x, y, box) : look(net, paint, photo, x, y, box)))
+      return { p, weight: leaves(s) }
     })))
     onProgress(0.8 + (0.2 * ++count) / groups.length)
-    const p = vote([...part.map((i) => ({ p: real[i].look.p, weight: leaves(real[i]) })), ...more])
+    const p = vote(big ? more : [...part.map((i) => ({ p: real[i].look.p, weight: leaves(real[i]) })), ...more])
     const words = [shapeWord({ busy: mean(part, (q) => q.busy), upright: mean(part, (q) => q.upright) }), colourWord(tone(part))]
     const guesses = best(kinds, p)
     return { part, clumps: clumpsOf(part), bare: bare >= 0 && p[bare] > 0.4, group: { guesses, sure: guesses[0].sure >= SURE, look: words.filter(Boolean).join(' ') } }
@@ -266,7 +292,7 @@ export async function findPlants(photo: HTMLImageElement, corners: Corners | nul
 
   // The markers people get to see. Biggest first, so a stray leaf in front of a big plant gives way to it.
   const shown = () => {
-    const kept: (Found & { reach: number })[] = []
+    const kept: (Spot & Clump & { group: number })[] = []
     const every = named.flatMap(({ clumps }, group) => clumps.map((c) => ({ ...c, group }))).sort((a, b) => b.reach - a.reach)
     for (const c of every) {
       const room = ROOM * ground.metre(c) * h
@@ -277,7 +303,7 @@ export async function findPlants(photo: HTMLImageElement, corners: Corners | nul
     const share = Math.min(1, most / kept.length)
     return named.flatMap((_, group) => {
       const mine = kept.filter((p) => p.group === group)
-      return mine.slice(0, Math.max(1, Math.floor(mine.length * share))).map(({ u, v }) => ({ u, v, group }))
+      return mine.slice(0, Math.max(1, Math.floor(mine.length * share)))
     })
   }
   // One marker it isn't sure of. If it has the colour of soil it is most likely a shadow. Right beside another look of the
@@ -301,5 +327,21 @@ export async function findPlants(photo: HTMLImageElement, corners: Corners | nul
     })
     if (g >= 0) { named[g].clumps = []; area[g] = [] }
   }
-  return { plants: shown().slice(0, most), groups: named.map((n) => n.group) }
+  // Nothing moves any more, so now one big plant with several markers keeps the first, its biggest.
+  const plants: ReturnType<typeof shown> = []
+  for (const p of shown()) {
+    const { guesses, sure } = named[p.group].group, room = sure ? SETTINGS.space * SPECIES[guesses[0].like].maxRadius * ground.metre(p) * h : 0
+    if (plants.length < most && plants.every((o) => o.group !== p.group || Math.hypot((o.u - p.u) * w, (o.v - p.v) * h * 1.5) > room)) plants.push(p)
+  }
+  // Measured last, so it has no say in what is found or what it is called.
+  const lookOf = new Map(area.flatMap((part, g) => wide(part).map((id) => [id, g] as const)))
+  const leafy = Int16Array.from(owner, (o, i) => (small.leaf[i] > 0 || patches[o]?.leafy > 0.75 ? lookOf.get(o) ?? -1 : -1))
+  const sizes = spreads(leafy, width, plants.map((p) => {
+    const metre = ground.metre(p) * height
+    return { ...p, look: p.group, most: WIDEST * metre, gap: SETTINGS.gap * metre }
+  }))
+  return {
+    plants: plants.map(({ u, v, group }, i) => ({ u, v, group, ...sizeUp(ground, { u, v }, sizes[i].wide / height, sizes[i].high / height) })),
+    groups: named.map((n) => n.group),
+  }
 }

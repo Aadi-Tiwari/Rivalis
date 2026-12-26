@@ -8,8 +8,8 @@ import { Pick } from './ui/kit.tsx'
 import { useCount, useSeen } from './ui/moving.ts'
 
 const KINDS = Object.keys(TROUBLES) as TroubleKind[]
-const OURS = `${AGENTS} + swaps` as 'rehearsed + swaps'
-const used = (arm: 'best simple' | 'rehearsed + swaps', kind: TroubleKind | 'all') =>
+const OURS = AGENTS as 'rehearsed'
+const used = (arm: 'best simple' | 'rehearsed', kind: TroubleKind | 'all') =>
   (kind === 'all' ? KINDS.reduce((t, k) => t + benchmark.kinds[k][arm].litres, 0) / KINDS.length : benchmark.kinds[kind][arm].litres)
 /** One drop is one big watering can. */
 const DROP = 10
@@ -33,7 +33,7 @@ export function Impact() {
     return () => clearTimeout(turn)
   }, [seen])
 
-  const [simple, ours] = [used('best simple', kind), used(OURS, kind)]
+  const [simple, ours] = [Math.round(used('best simple', kind)), Math.round(used(OURS, kind))]
   const drops = Math.round(simple / DROP)
   const spare = drops - Math.round(ours / DROP)
   const kept = drops - spare
@@ -52,14 +52,14 @@ export function Impact() {
           <h2>Up to half the water outdoors is wasted</h2>
           <p>
             Outdoor watering is more than 30% of what an American home uses, and as much as half of it is lost to wind, evaporation and runoff,
-            says the <a href="https://www.epa.gov/watersense/statistics-and-facts">US EPA</a>. Here is one simulated garden over one summer. Every drop is {DROP} litres, about one big watering can.
+            says the <a href="https://www.epa.gov/watersense/statistics-and-facts">US EPA</a>. Here is the average of {benchmark.gardens} simulated gardens over one summer. Every drop is {DROP} litres, about one big watering can.
           </p>
         </header>
         <div className="impact-picks">
           <Pick label="Who waters" value={smart ? 'network' : 'habit'} onPick={(v) => setSmart(v === 'network')} options={[['habit', 'Best simple habit'], ['network', 'Plants with the network']]} />
           <label>Summer <select value={kind} onChange={(e) => setKind(e.target.value as TroubleKind | 'all')}><option value="all">All kinds, on average</option>{KINDS.map((k) => <option key={k} value={k}>{TROUBLES[k].name}</option>)}</select></label>
         </div>
-        <div className="drops" ref={field} data-seen={seen} data-smart={smart} style={{ height: high, '--drop': `${size}px` } as CSSProperties} role="img" aria-label={`${Math.round(simple)} litres with a simple habit, ${Math.round(ours)} with the network`}>
+        <div className="drops" ref={field} data-seen={seen} data-smart={smart} style={{ height: high, '--drop': `${size}px` } as CSSProperties} role="img" aria-label={`${simple} litres with a simple habit, ${ours} with the network`}>
           {Array.from({ length: drops }, (_, i) => {
             const spared = i >= kept
             const k = i - kept
@@ -78,7 +78,7 @@ export function Impact() {
         <dl>
           <div><dt>Poured on the garden</dt><dd>{Math.round(poured).toLocaleString('en-US')} L</dd></div>
           <div><dt>Saved</dt><dd>{Math.round(saved).toLocaleString('en-US')} L</dd></div>
-          <p>{benchmark.gardens} simulated gardens, watered plant by plant. It has not been tried on a real garden yet.</p>
+          <p>Watered plant by plant. It has not been tried on a real garden yet.</p>
         </dl>
       </div>
     </section>

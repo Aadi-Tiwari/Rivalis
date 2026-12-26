@@ -61,8 +61,10 @@ describe('advice', () => {
     expect(ideasFor(situation({})).some((i) => i.kind === 'can')).toBe(true)
     expect(ideasFor(situation({ watering: { ...auto, control: 'manual' } })).some((i) => i.kind === 'can')).toBe(false)
   })
-  test('more water is only suggested when the tap runs dry', () => {
-    expect(ideasFor(situation({}, 'rehearsed')).some((i) => i.kind === 'supply')).toBe(true)
+  test('more water is only suggested when the tap runs dry, and never in a drought', () => {
+    const drought = [{ id: 'd', kind: 'drought' as const, fromWeek: 8, weeks: 10, strength: 0.4 }]
+    expect(ideasFor(situation({ weeklyWater: 100, troubles: [] }, 'rehearsed')).some((i) => i.kind === 'supply')).toBe(true)
+    expect(ideasFor(situation({ weeklyWater: 100, troubles: drought }, 'rehearsed')).some((i) => i.kind === 'supply')).toBe(false)
     expect(ideasFor(situation({ weeklyWater: 900, troubles: [] }, 'rehearsed')).some((i) => i.kind === 'supply')).toBe(false)
   })
   test('the gain it promises is what you get when you do it', () => {

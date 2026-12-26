@@ -235,6 +235,7 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
 .proof .wide { margin-top: 14px; overflow-x: auto; }
 .proof table { width: 100%; border-collapse: collapse; }
 .proof details > p { margin-top: 12px; color: var(--soft); }
+.proof details > p a { color: inherit; }
 .proof table th { text-align: left; font-weight: 650; }
 .proof thead th { padding-bottom: 8px; color: var(--soft); font-weight: 500; }
 .proof tbody tr { border-top: 1px solid #12301c2e; }

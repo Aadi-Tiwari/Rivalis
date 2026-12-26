@@ -49,8 +49,8 @@ export async function findRescue({ plants, config, hose, beds, canWait }: Plot &
     const waited = steps.some((s) => s.kind === 'later')
     const ideas = ideasFor({ layout: at.plants, beds, config: here, season: now, weather: troubledWeather(here), week: 0, year: canWait && !waited ? at.config.typical : undefined })
     let best: { idea: Idea; season: Season } | null = null
-    // Turning the tap up is the last resort, and no option at all in a drought.
-    const lastResort = config.troubles?.some((t) => t.kind === 'drought') ? [] : ideas.filter((i) => i.kind === 'supply' && i.change.weeklyWater! <= MOST_WATER * config.weeklyWater)
+    // Turning the tap up is the last resort. In a drought it is not among the ideas at all.
+    const lastResort = ideas.filter((i) => i.kind === 'supply' && i.change.weeklyWater! <= MOST_WATER * config.weeklyWater)
     for (const round of [ideas.filter((i) => i.kind !== 'supply'), lastResort]) {
       const seasons = await Promise.all(round.map((i) => run(withChange(at, i.change), quick)))
       for (const [i, season] of seasons.entries()) {

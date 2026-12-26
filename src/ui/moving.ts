@@ -11,7 +11,7 @@ export function useCount(value: number, ms = 700): number {
     const first = from.current
     let frame = 0
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / ms)
+      const t = Math.min(1, Math.max(0, now - start) / ms) // a frame can carry a time from just before the start
       from.current = first + (value - first) * (1 - (1 - t) ** 3)
       setShown(from.current)
       if (t < 1) frame = requestAnimationFrame(step)

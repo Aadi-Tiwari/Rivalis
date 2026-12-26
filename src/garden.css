@@ -44,7 +44,7 @@
 .modes { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; font-size: 0.9rem; }
 .modes > span { color: var(--soft); }
 .modes > div { display: flex; gap: 4px; }
-.modes button { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; justify-content: start; gap: 0 8px; height: 48px; padding: 0 14px; line-height: 1.2; text-align: left; border: 0; border-radius: 14px; background: none; font-weight: 600; transition: background-color 0.16s, color 0.16s; }
+.modes button { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; justify-content: start; gap: 0 8px; height: 48px; padding: 0 14px; line-height: 1.2; text-align: left; white-space: nowrap; border: 0; border-radius: 14px; background: none; font-weight: 600; transition: background-color 0.16s, color 0.16s; }
 .modes button:hover { background: rgb(255 255 255 / 0.6); }
 .modes b { font-variant-numeric: tabular-nums; color: var(--leaf); }
 .modes small { grid-column: 1 / -1; color: var(--soft); font-size: 0.76rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -336,6 +336,9 @@
   .dock button { width: 62px; }
   .bar { gap: 12px; }
 }
+@media (max-width: 1190px) {
+  .modes small > span, .actions .button span { display: none; }
+}
 @media (max-width: 1080px) and (min-width: 901px) {
   .bar .logo { display: none; }
   .bar { grid-template-columns: auto 1fr; }
@@ -397,4 +400,5 @@
 .thread p { width: fit-content; max-width: 92%; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: rgb(255 255 255 / 0.75); font-size: 0.95rem; line-height: 1.42; overflow-wrap: anywhere; }
 .thread [data-from='you'] { justify-self: end; border-radius: 14px 14px 4px 14px; background: var(--ink); color: #fff; }
 .thread .wait-talk { color: var(--soft); }
+.side .build { margin: 0.4rem 0 0; color: var(--soft); font-size: 0.86rem; }
 .side .guess { margin: 0.5rem 0 0; color: var(--soft); font-size: 0.8rem; line-height: 1.4; }

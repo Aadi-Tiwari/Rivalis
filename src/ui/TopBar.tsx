@@ -19,7 +19,7 @@ export type Mode = 'plants' | 'you' | 'same'
 const MODES: { id: Mode; name: string; more: string; what: string }[] = [
   { id: 'plants', name: 'Plants', more: ' decide', what: 'Every plant asks for the water it wants, once a week. Its neural network does the asking, and what’s in the tap gets shared out between them.' },
   { id: 'you', name: 'You', more: ' decide', what: 'You set how many litres each sprinkler and each plant gets. The plants stop asking. Your controls show up on the right.' },
-  { id: 'same', name: 'Same', more: ' for all', what: 'Everyone gets the same amount, like a hose on a timer. This is the one to beat.' },
+  { id: 'same', name: 'Same', more: ' for all', what: 'Every sprinkler runs the same time, like a hose on a timer. With a can, every plant gets the same. This is the one to beat.' },
 ]
 
 const harvest = (s: Season) => Math.round(harvestOf(s, SEASON))
@@ -68,7 +68,7 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
             <Popover.Content className="panel edit explain" sideOffset={14} collisionPadding={16}>
               <h2>Who runs the water?</h2>
               <dl>{MODES.map((m) => <div key={m.id}><dt>{m.name}{m.more}</dt><dd>{m.what}</dd></div>)}</dl>
-              <p>It’s the same garden, weather and tap each time. The number is the harvest after {SEASON} weeks: how big and how healthy every plant is. 100% means all of them are full grown and well. A plant counts as picked if it gets at least halfway there. Until you change a tap yourself, “You decide” does the same as “Same for all”.</p>
+              <p>It’s the same garden, weather and tap each time. The number is the harvest after {SEASON} weeks: how big and how healthy every plant is. 100% means all of them are full grown and well. A plant counts as picked if it gets at least halfway there. Until you change something yourself, “You decide” runs every sprinkler the same and carries no cans. In a garden without sprinklers, every plant gets the same can.</p>
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
@@ -78,7 +78,7 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
         <IconButton icon={Undo2} label="Undo" onClick={undo} disabled={!canUndo} />
         <IconButton icon={Redo2} label="Redo" onClick={redo} disabled={!canRedo} />
         <i />
-        <a href="#scan" className="button"><ScanLine size={18} /><span>Scan</span></a>
+        <a href="#scan" className="button" title="Scan"><ScanLine size={18} /><span>Scan</span></a>
         <LiveSetup garden={garden} climate={climate} />
         {CAN_SIGN_IN && <SignIn />}
         <DropdownMenu.Root>

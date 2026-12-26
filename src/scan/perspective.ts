@@ -117,6 +117,43 @@ export interface Ground {
   has: (spot: Spot) => boolean
   /** How long a metre is there, as a share of the photo's height. */
   metre: (spot: Spot) => number
+  /** The same for a metre straight up from the ground, and for a metre of ground away from the camera. */
+  rise: (spot: Spot) => number
+  back: (spot: Spot) => number
+  /** How much nearer to the camera something gets with every metre it is taller, as a share of how far away it stands. */
+  nearer: (spot: Spot) => number
+}
+
+type Way = [number, number, number]
+/** The ground as the camera sees it: right, down and forward, in metres. `up` points out of the soil. */
+function risen(at: (spot: Spot) => Way, up: Way, f: number, h: number) {
+  const row = (p: Way) => (p[1] / p[2]) * (f / h)
+  const step = 0.02
+  /** Away from the camera, but along the ground. */
+  const flat = up[2]
+  const off: Way = [-up[0] * flat, -up[1] * flat, 1 - up[2] * flat]
+  const long = size(off)
+  const by = (p: Way, way: Way, k: number): Way => [p[0] + way[0] * k, p[1] + way[1] * k, p[2] + way[2] * k]
+  return {
+    rise: (spot: Spot) => { const p = at(spot); return Math.abs(row(by(p, up, step)) - row(p)) / step },
+    back: (spot: Spot) => { const p = at(spot); return Math.abs(row(by(p, off, step / long)) - row(p)) / step },
+    nearer: (spot: Spot) => -up[2] / at(spot)[2],
+  }
+}
+
+/** How a plant measures up in metres, from how wide and how high its leaves look in the photo, as shares of the photo's height. */
+export function sizeUp(ground: Ground, foot: Spot, wide: number, high: number): { wide: number; tall: number | null } {
+  const across = wide / ground.metre(foot)
+  const [rise, back] = [ground.rise(foot), ground.back(foot)]
+  // Seen from straight above there is no telling how tall it is.
+  if (rise < 0.4 * ground.metre(foot)) return { wide: across, tall: null }
+  // A round plant looks as high as it is tall, plus some of its own depth behind it.
+  const left = high ** 2 - (across * back) ** 2
+  // If that depth is most of what we see, the height is a guess, and a bad one.
+  if (left < (high / 2) ** 2) return { wide: across, tall: null }
+  // The top of a tall plant is nearer to the camera than its foot, so it looks taller than it is.
+  const shown = Math.sqrt(left)
+  return { wide: across, tall: shown / (rise + shown * Math.max(0, ground.nearer(foot))) }
 }
 
 export function groundOf(corners: Corners | null, w: number, h: number, seen: Lens = {}): Ground {
@@ -125,12 +162,27 @@ export function groundOf(corners: Corners | null, w: number, h: number, seen: Le
     const [a, b] = [to(spot), to({ ...spot, u: spot.u + 0.02 })]
     return (0.02 * w) / h / Math.max(1e-6, Math.hypot(b.x - a.x, b.z - a.z))
   }
-  if (!corners) return { has: () => true, metre: across(flat) }
+  if (!corners) {
+    const f = ((seen.mm ?? USUAL) / FILM) * Math.hypot(w, h)
+    const ray = ({ u, v }: Spot): Way => [((u - 0.5) * w) / f, ((v - 0.5) * h) / f, 1]
+    const at = (spot: Spot): Way => { const r = ray(spot), k = STANDING / Math.max(0.2, r[1] * Math.cos(TILT) + Math.sin(TILT)); return [r[0] * k, r[1] * k, k] }
+    return { has: () => true, metre: across(flat), ...risen(at, [0, -Math.cos(TILT), -Math.sin(TILT)], f, h) }
+  }
   const bed = { x: 0, z: 0, ...measureBed(corners, w, h, seen) }
+  const mm = seen.mm && seen.mm >= 18 ? seen.mm : lensOf(corners, w, h)
+  const [wide, deep, corner] = sides(corners, w, h, mm)
+  const cross = [wide[1] * deep[2] - wide[2] * deep[1], wide[2] * deep[0] - wide[0] * deep[2], wide[0] * deep[1] - wide[1] * deep[0]]
+  // The camera is above the soil, so from it every corner lies down.
+  const away = -Math.sign(dot(cross, corner)) / size(cross)
+  const up = cross.map((c) => c * away) as Way
+  const metres = STANDING / Math.abs(dot(up, corner))
+  const place = photoToBed(corners, { x: 0.5, z: 0.5, width: 1, depth: 1 })
+  const at = (spot: Spot): Way => { const { x, z } = place(spot); return [0, 1, 2].map((i) => (corner[i] + x * wide[i] + z * deep[i]) * metres) as Way }
   const edges = corners.map((c, i) => [corners[(i + 3) % 4], c])
   return {
     // Leaves hang over the edge, so the outline gets a little slack.
     has: ({ u, v }) => edges.every(([a, b]) => ((b.u - a.u) * (v - a.v) - (b.v - a.v) * (u - a.u)) / Math.hypot(b.u - a.u, b.v - a.v) > -0.012),
     metre: across(photoToBed(corners, bed)),
+    ...risen(at, up, (mm / FILM) * Math.hypot(w, h), h),
   }
 }

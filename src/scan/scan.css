@@ -84,6 +84,8 @@
   .scan { height: auto; grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .picture { position: sticky; top: 8px; z-index: 1; }
   .picture .stage > img { max-height: 46svh; }
+  /* The steps scroll away under the photo, so a corner below it needs ground of its own. */
+  .picture:has([data-over='true']) { background: var(--sky); padding-bottom: calc(46svh * var(--below, 0)); }
   .steps { overflow: visible; }
   /* So many markers would hide a small photo, so there each is only its number. */
   .pinned[data-many='true'] { --wide: 24px; margin: -12px 0 0 -12px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--tone); }

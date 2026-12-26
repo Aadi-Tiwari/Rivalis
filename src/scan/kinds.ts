@@ -17,7 +17,7 @@ export interface Kind {
 
 interface About { answers: Kind[]; side: number }
 let loaded: Promise<About> | undefined
-export const NETWORK = '/namer/plants-2'
+export const NETWORK = '/namer/plants-3'
 /** The recogniser's name for soil, paths, wood and tools. */
 export const BARE = 'nothing'
 

@@ -10,7 +10,7 @@ const LINES = [
   { at: 0.15, title: 'They grow, and so do the bids', text: 'Bigger leaves lose more water, and taller plants start to shade the short ones.' },
   { at: 0.36, title: 'Then the water runs short', text: 'Now there is not enough for everyone, so every plant has to say what a litre is worth to it.' },
   { at: 0.68, title: 'The water goes where it saves the most', text: 'The network plays the rest of the summer forward a few ways, then pours the one that ends best.' },
-  { at: 0.9, title: 'The garden pulls through', text: 'All six make it to the harvest. Now it is your turn.' },
+  { at: 0.9, title: 'The garden pulls through', text: 'In this film all six make it to the harvest. Now it is your turn.' },
 ]
 
 const WEEKS = [

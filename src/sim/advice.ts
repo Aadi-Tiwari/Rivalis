@@ -5,6 +5,7 @@ import { SEASON, seasonEnd } from './season.ts'
 import { bestSpot } from './spot.ts'
 import { SPRINKLERS, reaches } from './sprinklers.ts'
 import { NO_SHELTER, THINGS } from './things.ts'
+import { isActive } from './trouble.ts'
 import type { GardenConfig, PlantSpec, PlantState, Position, Season, SpeciesId, Sprinkler, Thing, ThingKind, Watering, WeatherWeek } from './types.ts'
 
 /** What an idea would change about the garden. */
@@ -146,9 +147,10 @@ export function ideasFor({ layout, beds, config, season, weather, week, year }: 
       change: { plants: layout.map((o) => (o.id === p.id ? { ...o, ...to } : o)) },
     })
   }
-  // More water only helps when the tap runs dry, not when it just lands in the wrong place.
+  // More water only helps when the tap runs dry, not when it just lands in the wrong place. In a drought there is no more to have.
+  const drought = config.troubles?.some((t) => t.kind === 'drought' && ahead.some((_, k) => isActive(t, week + k)))
   const dryTap = ahead.filter((w) => w.saved < w.supply * 0.03).length
-  if (thirsty.length > layout.length / 3 && dryTap > ahead.length / 4) {
+  if (!drought && thirsty.length > layout.length / 3 && dryTap > ahead.length / 4) {
     ideas.push({ id: 'supply', kind: 'supply', helps: names(thirsty), change: { weeklyWater: Math.round((config.weeklyWater * 1.25) / 10) * 10 } })
   }
   if (thirsty.length && !things.some((t) => t.kind === 'barrel')) {

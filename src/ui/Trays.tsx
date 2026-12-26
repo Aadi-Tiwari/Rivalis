@@ -81,9 +81,9 @@ export function PlantTray({ garden, layout, tool, onTool, onBest, onNews }: Comm
           {tab === READY ? (
             <>
               {(Object.keys(MOODS) as MoodSet[]).map((m) => (
-                <Card key={m} wide name={MOODS[m].name} onPick={() => { plantMood(garden, m); onNews(`${MOODS[m].name} garden planted. Your old one is gone.`) }} picture={Object.keys(MOODS[m].plants).slice(0, 3).map((s) => <img key={s} src={thumbUrl(s as SpeciesId)} alt="" />)} />
+                <Card key={m} wide name={MOODS[m].name} onPick={() => { plantMood(garden, m); onNews(`${MOODS[m].name} garden planted. Undo brings your old one back.`) }} picture={Object.keys(MOODS[m].plants).slice(0, 3).map((s) => <img key={s} src={thumbUrl(s as SpeciesId)} alt="" />)} />
               ))}
-              <Card wide name="Surprise me" onPick={() => { plantMood(garden, 'surprise'); onNews('A surprise garden. Your old one is gone.') }} picture={<Dices size={38} strokeWidth={1.6} />} />
+              <Card wide name="Surprise me" onPick={() => { plantMood(garden, 'surprise'); onNews('A surprise garden. Undo brings your old one back.') }} picture={<Dices size={38} strokeWidth={1.6} />} />
             </>
           ) : GROUPS[tab].map((s) => (
             <Card

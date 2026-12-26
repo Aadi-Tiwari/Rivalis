@@ -24,7 +24,7 @@ export function SaveThem({ rescue, names, start, onSave }: { rescue: Rescue | nu
   if (!rescue) return (
     <section className="job">
       <h3>How to save them</h3>
-      <p>We tried drains, covers, shade, straw, moving plants and more water. None of it was enough. Try milder weather, or other plants.</p>
+      <p>We tried every fix that fits this weather. None of it was enough. Try milder weather, or other plants.</p>
     </section>
   )
   const { steps, before, after } = rescue

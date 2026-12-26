@@ -148,7 +148,7 @@ function Spray({ sprinkler: s, ran, wind, spin, drop }: {
         const born = turn - age * lasts * 1.7
         const a = s.kind === 'rotor' ? born + (i % 2) * Math.PI + (roll(i * 11 + shot) - 0.5) * 0.35 : roll(i * 13 + shot) * Math.PI * 2
         const place = (v: Vector3, when: number) => v.set(
-          Math.cos(a) * r * when - wind * when * when * 0.7,
+          Math.cos(a) * r * when + wind * when * when * 0.7,
           HEAD[s.kind] * (1 - when) + Math.sin(when * Math.PI) * (0.12 + r * 0.32) - drop * when,
           Math.sin(a) * r * when,
         )

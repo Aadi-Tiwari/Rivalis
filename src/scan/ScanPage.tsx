@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { today, type Place } from '../climate.ts'
 import { thumbUrl } from '../scene/models.ts'
 import { grow as loading } from '../growing.ts'
@@ -11,6 +11,7 @@ import { DEMO, updateGarden, useGarden } from '../store.ts'
 import { PlaceSearch } from '../ui/PlaceSearch.tsx'
 import { BedSize } from './BedSize.tsx'
 import { lensIn } from './exif.ts'
+import { grownFrom, sizeWords, type Measured } from './size.ts'
 import { LookCard, type Look } from './LookCard.tsx'
 import { about, inside, namesFor, PICK, plantsIn, typeOf, type Kind } from './kinds.ts'
 import { findPlants, nameIt, SURE, warmUp } from './namer.ts'
@@ -18,7 +19,7 @@ import { insideBed, measureBed, openGround, photoToBed, type Corners, type Lens,
 import { shrink, useCamera } from './useCamera.ts'
 
 /** A plant in the photo. What it is belongs to its look, so one tap names every plant that looks the same. */
-interface Tagged extends Spot { key: number; look: number; startSize: number }
+interface Tagged extends Spot { key: number; look: number; /** What somebody told us. Otherwise it is measured. */ told?: number; measured?: Measured }
 
 /** For anyone without a garden at hand. Both were photographed in June, so they play a summer instead of today’s weather. */
 const SAMPLES = [
@@ -124,7 +125,7 @@ export default function ScanPage() {
     try {
       const found = await findPlants(picture.current!, open ? null : corners, MAX_PLANTS, setLooking, lens)
       setLooks(found.groups.map((g, i) => ({ key: i + 1, guesses: g.guesses, sure: g.sure, look: g.look, kind: g.guesses[0], picked: false })))
-      setPlants(found.plants.map((f, i) => ({ u: f.u, v: f.v, key: i + 1, look: f.group + 1, startSize: 0.5 })))
+      setPlants(found.plants.map((f, i) => ({ u: f.u, v: f.v, key: i + 1, look: f.group + 1, measured: { wide: f.wide, tall: f.tall } })))
       if (!found.plants.length) setNote(open ? 'Couldn’t pick out any plants. Tap them yourself.' : 'Couldn’t pick out any plants. Check the corners, or tap them yourself.')
     } catch { setNote('The plant finder couldn’t start. Tap the plants yourself.') }
     setLooking(null)
@@ -154,7 +155,7 @@ export default function ScanPage() {
     const next = (all: { key: number }[]) => Math.max(0, ...all.map((p) => p.key)) + 1
     const key = next(plants), look = next(looks)
     const kind = looks.at(-1)?.kind ?? PICK.tomato
-    setPlants([...plants, { ...spot, key, look, startSize: plants.at(-1)?.startSize ?? 0.5 }])
+    setPlants([...plants, { ...spot, key, look, told: 0.5 }])
     setLooks([...looks, { key: look, guesses: null, sure: false, look: '', kind, picked: false }])
     setActive(key)
     setNote('')
@@ -174,20 +175,23 @@ export default function ScanPage() {
     setLooks([...looks, { ...from, key, picked: false, sure: false }])
     setPlants(plants.map((o) => (o === p ? { ...o, look: key } : o)))
   }
+  /** Everything was measured in a bed of the size we guessed. If the person says it is bigger, so are the plants. */
+  const scale = guessed && !open ? bed.width / guessed.width : 1
+  const sizesOf = (look: number) => plants.flatMap((p) => (p.look === look && p.measured ? [p.measured] : []))
   const summer = sample !== null && place.name === DEMO.place
   const grow = () => {
     const count: Partial<Record<SpeciesId, number>> = {}
     const named = plants.map((p) => {
       const at = shown.findIndex((l) => l.key === p.look)
       const { kind, look, sure, picked } = shown[at], { like } = kind
-      return { ...p, species: like, type: typeOf(kind, look), unsure: sure || picked ? undefined : true, called: called[at] === SPECIES[like].name ? undefined : called[at], id: `${like}-${(count[like] = (count[like] ?? 0) + 1)}` }
+      return { ...p, species: like, type: typeOf(kind, look), unsure: sure || picked ? undefined : true, called: called[at] === SPECIES[like].name ? undefined : called[at], ...(p.told === undefined && p.measured ? grownFrom(like, p.measured, sizesOf(p.look), scale) : { startSize: p.told ?? 0.5 }), id: `${like}-${(count[like] = (count[like] ?? 0) + 1)}` }
     })
     updateGarden({
       place: place.name, latitude: place.latitude, longitude: place.longitude,
       startedOn: summer ? null : today(), beds: [bed], photo, troubles: summer ? DEMO.troubles : [], pours: [], things: [], watering: { control: 'auto', byHand: true, sprinklers: [], cans: {} }, canMove: false,
       lawn: Math.round((LAWN_START * lawnArea([bed])) / lawnArea(BEDS) / 10) * 10,
       weeklyWater: weekly(bed.width, bed.depth),
-      plants: named.map((p) => ({ id: p.id, species: p.species, type: p.type, startSize: p.startSize, called: p.called, unsure: p.unsure, ...insideBeds(toBed(p), [bed]) })),
+      plants: named.map((p) => ({ id: p.id, species: p.species, type: p.type, startSize: p.startSize, ...('wide' in p && { wide: p.wide, tall: p.tall }), called: p.called, unsure: p.unsure, ...insideBeds(toBed(p), [bed]) })),
       spots: Object.fromEntries(named.map((p) => [p.id, { u: p.u, v: p.v }])),
     })
     location.hash = '#garden'
@@ -221,7 +225,7 @@ export default function ScanPage() {
 
   return (
     <main className="scan">
-      <div className="picture">
+      <div className="picture" style={{ '--below': open ? 0 : Math.max(0, ...corners.map((c) => c.v - 1)) } as CSSProperties}>
         <div className="stage" ref={stage} data-over={!open && corners.some((c) => c.v < 0 || c.v > 1)}>
           <img ref={picture} src={photo} alt="Your garden" />
           {looking !== null && <i className="sweep" />}
@@ -278,7 +282,7 @@ export default function ScanPage() {
                     key={l.key} look={l} name={called[i]} number={i + 1} names={names} photo={photo} shape={shape} spot={mine.find((p) => p === chosen) ?? mine[0]} count={mine.length} open={chosen?.look === l.key}
                     onOpen={() => setActive(chosen?.look === l.key ? null : mine[0].key)}
                     onPick={(kind) => changeLook(l.key, { kind, picked: true })}
-                    size={mine[0].startSize} onSize={(startSize) => setPlants(plants.map((p) => (p.look === l.key ? { ...p, startSize } : p)))}
+                    size={mine[0].told ?? null} measured={sizeWords(sizesOf(l.key), scale)} onSize={(told) => setPlants(plants.map((p) => (p.look === l.key ? { ...p, told: told ?? undefined } : p)))}
                     onApart={mine.length > 1 && chosen ? () => apart(chosen) : undefined}
                     onRemove={() => { setPlants(plants.filter((p) => p !== chosen)); setActive(null) }}
                   />

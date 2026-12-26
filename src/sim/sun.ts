@@ -28,7 +28,7 @@ export function sunAt(latitude: number, dayOfYear: number, solarHour: number): S
   }
 }
 
-export const heightOf = (p: PlantState) => SPECIES[p.species].maxHeight * Math.max(0.08, p.size)
+export const heightOf = (p: PlantState) => SPECIES[p.species].maxHeight * Math.max(0.08, p.size) * (p.tall ?? 1)
 export const radiusOf = (p: PlantState) => SPECIES[p.species].maxRadius * Math.max(0.15, p.size)
 
 /** Fraction of direct light that `blocker` removes from `target` for one sun position. */

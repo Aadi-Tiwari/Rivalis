@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { hasGraphicsCard } from '../gpu.ts'
 import type { Line, Speaker } from '../talk/prompt.ts'
-import { canTalk, getReady, openVoice, reply } from '../talk/voice.ts'
+import { getReady, openVoice, reply } from '../talk/voice.ts'
 
 const IDEAS = ['How are you feeling?', 'Should I water you today?', 'Who needs help most?', 'Tell me a secret']
 /** Conversations stay with their plant until the page closes. */
@@ -16,6 +17,8 @@ export function Ask({ id, speaker, plain, onSay }: { id: string; speaker: Speake
   const [writing, setWriting] = useState('')
   const thread = useRef<HTMLDivElement>(null)
   const here = useRef(true)
+  const [canTalk, setCanTalk] = useState(false)
+  useEffect(() => { void hasGraphicsCard().then(setCanTalk) }, [])
   useEffect(() => { here.current = true; return () => { here.current = false } }, [])
   useEffect(() => { thread.current?.scrollTo({ top: thread.current.scrollHeight }) }, [talk, writing, state])
 
@@ -30,7 +33,7 @@ export function Ask({ id, speaker, plain, onSay }: { id: string; speaker: Speake
       await openVoice(setLoaded)
       setState('thinking')
       answer = (await reply(speaker, asked, setWriting)) || plain
-    } catch (e) { console.warn('The voice could not run, so the plant used its plain sentence.', e) }
+    } catch (e) { console.warn('The voice could not run, so the plant used its plain sentence.', e); answer = `I can’t find my voice on this device right now. What I can tell you: ${plain}` }
     const all: Line[] = [...asked, { from: 'plant', text: answer }]
     memory.set(id, all)
     if (!here.current) return
@@ -41,7 +44,7 @@ export function Ask({ id, speaker, plain, onSay }: { id: string; speaker: Speake
   }
   const send = (e: FormEvent) => { e.preventDefault(); void ask(question) }
 
-  if (!canTalk()) return null
+  if (!canTalk) return null
   return (
     <section className="talk">
       {(talk.length > 0 || state !== 'idle') && (

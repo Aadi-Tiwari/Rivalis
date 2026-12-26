@@ -29,7 +29,7 @@ export function SignIn() {
 
   return (
     <>
-      <button type="button" className="button" popoverTarget="account"><CircleUserRound size={18} /><span>{email ? 'Saved' : 'Sign in'}</span></button>
+      <button type="button" className="button" title={email ? 'Your account' : 'Sign in'} popoverTarget="account"><CircleUserRound size={18} /><span>{email ? 'Saved' : 'Sign in'}</span></button>
       <div id="account" popover="auto" className="panel setup">
         {email ? (
           <>

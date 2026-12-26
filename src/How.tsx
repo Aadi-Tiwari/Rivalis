@@ -3,7 +3,7 @@ import { useState } from 'react'
 const STEPS = [
   ['photo', 'Take a photo', 'The app finds your plants and works out where each one stands. No garden? Open ours and play with that.'],
   ['garden', 'Every plant gets its own AI', 'It looks at its soil, its sun, its neighbours and the real weather where you live, and plays the coming months forward.'],
-  ['todo', 'You get a short list of what to do', 'Who needs water, who is in danger and on which day, and what fixes it. Every tip was tried in a simulation before you see it.'],
+  ['todo', 'You get a short list of what to do', 'Who needs water, who is in danger and on which day, and what fixes it. Every job on the list was tried in the simulation first.'],
 ] as const
 
 /** The whole project in three steps, with pictures of the real app. */

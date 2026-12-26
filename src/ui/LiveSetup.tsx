@@ -17,7 +17,7 @@ export function LiveSetup({ garden, climate: { fetched, note } }: { garden: Gard
 
   return (
     <>
-      <button type="button" className="button" popoverTarget="live"><Radio size={18} /><span>{garden.startedOn ? garden.place.split(',')[0] : 'Go live'}</span></button>
+      <button type="button" className="button" title="Go live" popoverTarget="live"><Radio size={18} /><span>{garden.startedOn ? garden.place.split(',')[0] : 'Go live'}</span></button>
       <div id="live" popover="auto" className="panel setup">
         <h2>Follow a real garden</h2>
         <p>Uses the real weather where you live: what already happened, the next 16 days, then a typical year.</p>

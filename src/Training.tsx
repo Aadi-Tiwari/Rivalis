@@ -18,8 +18,8 @@ const count = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} million` : n.t
 const points = (v: number) => (v * 100).toFixed(1)
 
 const kinds = Object.values(benchmark.kinds)
-const harvest = (arm: 'best simple' | 'rehearsed + swaps') => kinds.reduce((t, k) => t + k[arm].harvest, 0) / kinds.length
-const TESTED = [['Plants with the network', harvest(`${AGENTS} + swaps` as 'rehearsed + swaps')], ['Best simple rule', harvest('best simple')]] as const
+const harvest = (arm: 'best simple' | 'rehearsed') => kinds.reduce((t, k) => t + k[arm].harvest, 0) / kinds.length
+const TESTED = [['Plants with the network', harvest(AGENTS as 'rehearsed')], ['Best simple rule', harvest('best simple')]] as const
 
 const STEPS = [
   ['It watched.', <>{count(studied)} recorded seasons of plants bidding by the book, until it could copy them.</>],
@@ -106,7 +106,7 @@ export function Training() {
               </g>
             </svg>
             <div className="under-chart">
-              <p>The score is mostly the harvest, plus a little for every plant that lives. This is its longest stretch of practice, {count(END)} seasons, on gardens kept aside.</p>
+              <p>The score is mostly the harvest, plus a little for every plant that lives. This is one stretch of its practice, {count(END)} seasons, scored on gardens kept aside.</p>
               <button type="button" className="button" onClick={() => go(1)}><RotateCcw size={16} />Replay</button>
             </div>
           </>

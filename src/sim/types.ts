@@ -50,6 +50,9 @@ export interface PlantSpec extends Position {
   unsure?: boolean
   /** How grown it already is when the season starts. A seedling if missing. */
   startSize?: number
+  /** Measured in a photo: how tall and how broad it is, where 1 is usual for its kind at that size. */
+  tall?: number
+  wide?: number
 }
 
 /** How the things around a plant change its week. 1 means no difference, except `warm`, which is degrees C. */

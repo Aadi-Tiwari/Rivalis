@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groundOf, insideBed, measureBed, openGround, photoToBed, type Corners } from './perspective.ts'
+import { groundOf, insideBed, measureBed, openGround, photoToBed, sizeUp, type Corners } from './perspective.ts'
 
 const bed = { x: 0, z: 0, width: 2.4, depth: 1.2 }
 
@@ -88,5 +88,32 @@ describe('open ground', () => {
     expect(bedOnly.has({ u: 0.01, v: 0.02 })).toBe(false)
     const middle = corners.reduce((t, c) => ({ u: t.u + c.u / 4, v: t.v + c.v / 4 }), { u: 0, v: 0 })
     expect(bedOnly.has(middle)).toBe(true)
+  })
+})
+
+/** Where a point this high above the bed shows up, for the same camera as `shoot`. */
+function above(x: number, high: number, z: number, mm: number, { height = 1.25, away = 1.6 } = {}) {
+  const f = (mm / 43.27) * 5, tilt = Math.atan2(height, away), up = height - high, back = z - away
+  const far = -back * Math.cos(tilt) + up * Math.sin(tilt), down = up * Math.cos(tilt) + back * Math.sin(tilt)
+  return { u: 0.5 + (f * x) / far / 4, v: 0.5 + (f * down) / far / 3 }
+}
+
+describe('sizeUp', () => {
+  const ground = groundOf(shoot(2.4, 1.2, 27, { turn: 0 }), 4, 3, { mm: 27 })
+  it('reads the width and height of a plant within a tenth, wherever it stands in the bed', () => {
+    for (const [x, z] of [[0, 0], [-0.9, -0.4], [0.8, 0.4]]) {
+      for (const [wide, tall] of [[0.3, 0.25], [0.2, 0.6]]) {
+        const foot = above(x, 0, z, 27), across = ((above(x + wide / 2, 0, z, 27).u - above(x - wide / 2, 0, z, 27).u) * 4) / 3
+        const top = above(x, tall, z, 27).v, behind = above(x, 0, z - wide / 2, 27).v - above(x, 0, z + wide / 2, 27).v
+        const size = sizeUp(ground, foot, across, Math.hypot(foot.v - top, behind))
+        expect(Math.abs(size.wide / wide - 1)).toBeLessThan(0.1)
+        expect(Math.abs(size.tall! / tall - 1)).toBeLessThan(0.1)
+      }
+    }
+  })
+
+  it('does not make up a height for a photo taken from straight above', () => {
+    const flat = groundOf([{ u: 0.1, v: 0.2 }, { u: 0.9, v: 0.2 }, { u: 0.9, v: 0.8 }, { u: 0.1, v: 0.8 }], 4, 3, { mm: 27 })
+    expect(sizeUp(flat, { u: 0.5, v: 0.5 }, 0.2, 0.2).tall).toBeNull()
   })
 })

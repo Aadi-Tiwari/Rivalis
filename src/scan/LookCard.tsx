@@ -37,9 +37,9 @@ function SomethingElse({ names, picked, onPick }: { names: Kind[]; picked: strin
   )
 }
 
-export function LookCard({ look, name, number, names, photo, shape, spot, count, open, size, onOpen, onPick, onSize, onApart, onRemove }: {
-  look: Look; name: string; number: number; names: Kind[]; photo: string; shape: { width: number; height: number }; spot: Spot; count: number; open: boolean; size: number
-  onOpen: () => void; onPick: (k: Kind) => void; onSize: (v: number) => void; onApart?: () => void; onRemove: () => void
+export function LookCard({ look, name, number, names, photo, shape, spot, count, open, size, measured, onOpen, onPick, onSize, onApart, onRemove }: {
+  look: Look; name: string; number: number; names: Kind[]; photo: string; shape: { width: number; height: number }; spot: Spot; count: number; open: boolean; /** Null while we go by the photo. */ size: number | null; measured: string
+  onOpen: () => void; onPick: (k: Kind) => void; onSize: (v: number | null) => void; onApart?: () => void; onRemove: () => void
 }) {
   const { kind, guesses, sure, picked } = look
   const settled = picked || sure
@@ -61,6 +61,7 @@ export function LookCard({ look, name, number, names, photo, shape, spot, count,
       {kind.like !== kind.id && kind.name !== SPECIES[kind.like].name && settled && SPECIES[kind.like].name.toLowerCase() !== kind.of && (
         <p>We have no {inside(kind.name)} character yet, so it uses {whose(inside(SPECIES[kind.like].name))} needs for now.</p>
       )}
+      {measured && size === null && <p>{measured}, going by the photo.</p>}
       {!picked && !!guesses?.length && BURIED.has(kind.id) && <p>The root is underground, so we went by its leaves.</p>}
       {guesses && (open || !settled) && (
         <>
@@ -73,6 +74,7 @@ export function LookCard({ look, name, number, names, photo, shape, spot, count,
       {open && (
         <>
           <div className="choices" role="group" aria-label="How big they are">
+            {measured && <button type="button" aria-pressed={size === null} onClick={() => onSize(null)}>As in the photo</button>}
             {SIZES.map(([label, v]) => <button key={label} type="button" aria-pressed={size === v} onClick={() => onSize(v)}>{label}</button>)}
           </div>
           <div className="one">

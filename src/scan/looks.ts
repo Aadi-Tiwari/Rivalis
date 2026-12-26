@@ -274,6 +274,48 @@ export function split(mask: Uint8Array, width: number, height: number, least: nu
   return kept
 }
 
+/**
+ * How wide and how high the leaves of each marked plant look, in pixels. `look` says which look every leaf pixel has, or
+ * -1. Every plant grows from its middle over the leaves of its look, a big one faster than a small one, until it meets the
+ * next one or bare soil wider than `gap`. The size comes from how its leaves are spread and not from the outermost ones,
+ * so one long shoot barely counts.
+ */
+export function spreads(look: Int16Array, width: number, marks: (Clump & { look: number; most: number; gap: number })[]): { wide: number; high: number }[] {
+  const height = look.length / width, STEP = 0.05
+  const reached = new Float32Array(look.length).fill(Infinity), mine = new Int16Array(look.length).fill(-1), bare = new Uint8Array(look.length), done = new Uint8Array(look.length)
+  const queue: number[][] = []
+  const reach = (i: number, far: number, k: number, soil: number) => {
+    if (done[i] || Math.fround(far) >= reached[i]) return
+    reached[i] = far; mine[i] = k; bare[i] = soil;
+    (queue[Math.floor(far / STEP)] ??= []).push(i)
+  }
+  marks.forEach((m, k) => reach(Math.round(m.y) * width + Math.round(m.x), 0, k, 0))
+  for (let q = 0; q < queue.length; q++) {
+    for (const i of queue[q] ?? []) {
+      if (done[i]) continue
+      done[i] = 1
+      const k = mine[i], m = marks[k], x = i % width, y = (i - x) / width
+      for (const [dx, dy, long] of ROUND) {
+        const u = x + dx, v = y + dy, j = v * width + u
+        if (u < 0 || u >= width || v < 0 || v >= height || Math.abs(u - m.x) > m.most) continue
+        // Another look is another plant. Soil may show between the leaves of one plant, but only so much.
+        const soil = look[j] === m.look ? 0 : bare[i] + 1
+        if (look[j] >= 0 ? look[j] === m.look : soil <= m.gap) reach(j, reached[i] + long / m.reach, k, soil)
+      }
+    }
+  }
+  const sums = marks.map(() => [0, 0, 0, 0, 0])
+  mine.forEach((k, i) => {
+    if (k < 0 || look[i] !== marks[k].look) return
+    const x = i % width, y = (i - x) / width
+    ;[1, x, x * x, y, y * y].forEach((v, n) => { sums[k][n] += v })
+  })
+  // An even disc is four times as wide as its leaves are spread, an even square three and a half.
+  const across = (n: number, sum: number, squares: number) => 3.7 * Math.sqrt(Math.max(0, squares / n - (sum / n) ** 2))
+  return sums.map(([n, x, xx, y, yy]) => (n ? { wide: across(n, x, xx), high: across(n, y, yy) } : { wide: 0, high: 0 }))
+}
+const ROUND = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]] as const
+
 /** Distance to the nearest pixel outside the mask. The photo's own edge does not count as outside. */
 function inward(mask: Uint8Array, width: number, height: number): Float32Array {
   const d = Float32Array.from(mask, (m) => (m ? 1e6 : 0))

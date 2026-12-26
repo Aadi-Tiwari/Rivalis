@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import benchmark from './data/benchmark.json'
+import water from './data/water-check.json'
 import sprinkled from './data/benchmark-sprinklers.json'
 import { Sources } from './Sources.tsx'
 import { AGENTS } from './sim/agents.ts'
@@ -15,7 +16,7 @@ type Score = Record<Metric, number>
 const KINDS = Object.keys(TROUBLES) as TroubleKind[]
 /** The rows of the two benchmarks that match what the app ships, next to the best simple habit. */
 const RESULTS: Record<Way, Record<TroubleKind, { ours: Score; simple: Score }>> = {
-  hand: Object.fromEntries(KINDS.map((k) => [k, { ours: benchmark.kinds[k][`${AGENTS} + swaps` as 'rehearsed + swaps'], simple: benchmark.kinds[k]['best simple'] }])) as never,
+  hand: Object.fromEntries(KINDS.map((k) => [k, { ours: benchmark.kinds[k][AGENTS as 'rehearsed'], simple: benchmark.kinds[k]['best simple'] }])) as never,
   sprinklers: Object.fromEntries(KINDS.map((k) => [k, { ours: sprinkled.kinds[k][AGENTS as 'rehearsed'], simple: sprinkled.kinds[k]['best simple'] }])) as never,
 }
 const RULE: Record<Way, string> = { hand: 'Best simple rule', sprinklers: 'A timer, same minutes for all' }
@@ -97,7 +98,10 @@ export function Proof() {
           </div>
         </details>
         <Sources />
-        <p className="estimate">These are simulated gardens. It has not been tried on a real one yet. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+        <p className="estimate">
+          These are simulated gardens. It has not been tried on a real one yet. What we can check is how much a plant drinks: our tomato takes {water.inches} inches of water
+          a season, and real fields in California <a href="https://ipm.ucanr.edu/PMG/r783900811.html">were measured</a> at {water.measured.low} to {water.measured.high}. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.
+        </p>
       </div>
     </section>
   )

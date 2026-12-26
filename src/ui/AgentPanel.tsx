@@ -6,6 +6,7 @@ import type { Rivalry } from '../sim/rivals.ts'
 import type { GardenConfig, PlantState, Season, Trouble, WeatherWeek, WeekResult } from '../sim/types.ts'
 import { borrows, DIED_OF, litres, momentOf, moodOf, rivalText, saying, waterNeed, waterReason, waterSources, whatHelps } from '../story.ts'
 import { characterOf } from '../talk/character.ts'
+import { traitsOf } from '../scene/build.ts'
 import { notesOf } from '../talk/facts.ts'
 import { Droplets, Trash2, X } from 'lucide-react'
 import { Ask } from './Ask.tsx'
@@ -46,6 +47,13 @@ const TEMP = (c: number) => (c + 5) / 45
 
 const FROM = [['sprinklers', 'Sprinklers'], ['can', 'By hand'], ['rain', 'Rain'], ['soil', 'Already in the soil'], ['short', 'Missing']] as const
 
+/** "Tall and restless." So two carrots are never the same carrot. */
+function traitLine(id: string) {
+  const [a, b] = traitsOf(id)
+  const line = b.startsWith('with') ? `${a} ${b}` : `${a} and ${b}`
+  return `${line[0].toUpperCase()}${line.slice(1)}.`
+}
+
 /** One bar for what it wanted, split by where the water came from. */
 function Sources({ plant, now, weather }: { plant: PlantState; now: WeekResult; weather: WeatherWeek }) {
   const from = waterSources(plant, now, weather)
@@ -85,6 +93,7 @@ export function AgentPanel({ season, week, id, names, weather, troubles, onSay, 
           <span className="mood" data-mood={moodOf(plant)}>{lawn && moodOf(plant) === 'Dying' ? 'Brown and asleep' : moodOf(plant)}, {Math.round(plant.health * 100)}%</span>
         </div>
       </header>
+      <p className="build">{traitLine(id)}</p>
       {(plant.unsure || borrows(plant)) && <p className="guess">{plant.unsure && 'The photo was not clear, so this plant is our best guess. '}{borrows(plant)}</p>}
       <p className="says">{saying(plant, weather)}</p>
       {death && (

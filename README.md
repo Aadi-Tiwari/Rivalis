@@ -13,39 +13,39 @@ npm install
 npm run dev
 ```
 
-The plants' network, the plant finder and the plants' voices all run in the browser. After loading, only live weather, the city search and signing in need the internet. With no connection a scanned garden uses the last weather it saved, or Sacramento's usual weather, and says so.
+The plants' network, the plant finder and the plants' voices all run in the browser, and nothing you do is sent to a server unless you sign in to keep a garden. Run from this folder, only live weather, the city search and signing in need the internet. On a hosted copy each part, like the plant finder or a film, is downloaded the first time you open it. With no connection a scanned garden uses the last weather it saved, or Sacramento's usual weather, and says so.
 
 The voice model is about a gigabyte, so it is not in this folder. Put it in `voices/packed`. Without it the app downloads the untrained Qwen3 1.7B from Hugging Face the first time you talk to a plant.
 
 ## What it does
 
-- **Scan.** Take or upload a photo of a bed and mark its corners. A plant finder names what it sees and says when it isn't sure, and the app undoes the camera's perspective to work out where each plant really stands. Photos stay on your device. The two sample photos were taken in June, so they open in a summer with a drought. Your own photo starts today, with today's weather.
+- **Scan.** Take or upload a photo of a bed and mark its corners. A plant finder names what it sees and says when it isn't sure, and the app undoes the camera's perspective to work out where each plant really stands, how wide it is and how tall. The garden grows from those sizes. Photos stay on your device. The two sample photos were taken in June, so they open in a summer with a drought. Your own photo starts today, with today's weather.
 - **Look at everything.** Water, sun, shade, air, roots, heat, cold and wind, for every plant, every week. It also shows which neighbours take each other's sun or share the same soil.
-- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. More water is the last resort, never more than double, and never in a drought. When nothing works it says so.
-- **Say what to do next.** Add a sprinkler, pour by hand, move a plant, hang shade cloth, spread straw. Every suggestion is played through the rest of the summer first, and only the ones that helped are shown, with how much.
+- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. More water is the last resort, never more than double. In a drought it is never suggested. When nothing works it says so.
+- **Say what to do next.** Add a sprinkler, pour by hand, move a plant, hang shade cloth, spread straw. Every job on the to-do list is played through the rest of the summer first, and only the ones that helped are shown, with how much.
 - **Water like a real garden.** Sprinklers cover a circle and water everything inside it, including bare soil. A plant outside every circle gets nothing until you move one or bring a can.
 - **What if.** Drop a drought, flood, heat wave, cold snap, smoke, wind or hail on any day, then drag it along the year or stretch it.
 - **Say when.** The timeline covers a whole year. It names the day and hour each plant would die, and why. Water is worked out by the day and health by the week, so the hour is an estimate.
 - **Run the water yourself.** Set the sprinklers and the cans by hand and compare your harvest with the plants' own choice. The score shows the harvest, how many plants get picked and the water used, because in a wet winter everyone harvests the same and only the water differs.
 - **Follow a real garden.** Real weather at your place: what happened, the 16 day forecast, then a typical year.
-- **Ask it anything.** Every plant answers in its own words, from its own numbers.
+- **Ask it anything.** Every plant answers in its own words, from its own numbers. This needs a browser that can use the graphics card (WebGPU).
 - **Keep it.** Sign in with an email and password to open the same garden on another device. Everything also works without an account.
 
 ## Does it work?
 
-200 random gardens each, real Sacramento summers from 2020 to 2025, random seed 2027, which was not used for training or tuning. Harvest is size times health, averaged over plants. Both sides turn the water off in a week with 25 mm of rain.
+200 random gardens each, real Sacramento summers from 2020 to 2025, random seed 2027, which was not used for training or tuning. Harvest is size times health, averaged over plants. The gardens draw from 22 of the 38 kinds. Both sides turn the water off in a week with 25 mm of rain.
 
 **Watering plant by plant.** The simple rule is the better of "same for every plant" and "more for bigger plants".
 
 | Trouble | Harvest, network | Harvest, simple | Water, network | Water, simple |
 | --- | --- | --- | --- | --- |
 | Drought | 75% | 57% | 655 L | 905 L |
-| Flood | 77% | 70% | 743 L | 1000 L |
-| Heat wave | 84% | 77% | 1020 L | 1285 L |
+| Flood | 76% | 70% | 742 L | 1000 L |
+| Heat wave | 82% | 77% | 1020 L | 1285 L |
 | Cold snap | 96% | 95% | 1016 L | 1290 L |
-| Smoke | 96% | 95% | 986 L | 1290 L |
-| Strong wind | 94% | 90% | 1026 L | 1290 L |
-| Hail | 96% | 95% | 1019 L | 1290 L |
+| Smoke | 96% | 95% | 987 L | 1290 L |
+| Strong wind | 93% | 90% | 1027 L | 1290 L |
+| Hail | 96% | 95% | 1020 L | 1290 L |
 
 **Sprinklers.** 300 L a week over two beds. The simple rule is a timer that runs every sprinkler for the same number of minutes.
 
@@ -63,25 +63,36 @@ Run them yourself with `node scripts/benchmark.ts 200 2027` and `node scripts/be
 
 These are results from a simulation, not from real beds.
 
+**What we could check against the real world.** How much a plant drinks. `node scripts/check-water.ts` grows a tomato with all the water it wants through the same six summers. It takes 22.5 inches a season (20.4 to 24.0) and 0.34 inches a day at its peak. The University of California [measured](https://ipm.ucanr.edu/PMG/r783900811.html) 21 to 30 inches a season in tomato fields in California, and 0.30 to 0.35 a day. The figures for the 30 crops the FAO paper lists are the FAO's own, and a test compares every one.
+
 ## The plant finder
 
-An EfficientNet-B0 that already knew everyday pictures, trained further on 105,175 pictures to tell 327 kinds of plants apart. The photos are openly licensed, from iNaturalist and Wikimedia Commons. It was tested on 12,747 photos by 946 photographers whose photos it never trained on.
+Two networks work together, both in the browser, so photos never leave the device.
+
+- A small one finds the plants. An EfficientNet-B0 that already knew everyday pictures, trained further on 105,175 openly licensed photos from iNaturalist and Wikimedia Commons, with a bigger network as its teacher.
+- A big one names them. It is Pl@ntNet's [PlantCLEF 2024 model](https://zenodo.org/records/10848263) (a DINOv2 ViT-B/14, CC BY 4.0), trained further on our kinds and packed from 349 MB to 71 MB. It needs a graphics card the browser can use. Without one, or on a phone that is saving data, the small one names them too.
+
+Tested on 12,773 photos of 329 kinds, by photographers whose photos we never trained on:
 
 | | First guess right | Right one in the best three |
 | --- | --- | --- |
-| All 327 kinds | 70.9% | 83.6% |
-| The 33 kinds the first version knew | 73.5% | 84.4% |
-| The first version, on those 33 | 73.8% | 87.7% |
+| The big network, as the app runs it | 87.3% | 94.0% |
+| The small network | 73.8% | 86.0% |
+| The first version of the app | 70.9% | 83.6% |
 
-When it says it is at least 50% sure of a close-up, it is right 90% of the time.
+The first version took its own exam: 12,747 photos of 328 kinds.
 
-Whole beds are harder. In 10 photos of real beds with 32 groups of plants it got 23 right, 2 close and 6 wrong, and missed 1. The app now splits lookalikes a little more than it did in that test. It is weak on spinach, on rows of young leaves, and on pairs like dill and cilantro. It shows its doubt, and every name can be changed with a tap.
+When it says it is at least 50% sure of a close-up, it is right 95% of the time (the small one 89%). Pl@ntNet's own training photos are not listed one by one, so it may have seen some of these before. The photos of beds below are the cleaner test.
+
+Whole beds are harder. In 10 photos of real beds with 32 groups of plants it got 26 right, 3 close and 1 wrong, and missed 2. The first version got 24 right, 3 close and 4 wrong, and missed 1. It is weak on leeks, which it takes for lettuce or chard, and on small plants that hide between bigger ones. It shows its doubt, and every name can be changed with a tap.
+
+**Sizes.** We marked the outlines of 20 plants in two photos the method was not adjusted to. It found 19. The width was typically 11% off and the height 15% off, and 17 of the 19 widths were within a quarter. That is their size in the photo. Real centimetres also depend on how big the bed is: the app assumes a phone held at chest height until you type in the bed's width.
 
 `recogniser/` has the scripts, the list of kinds and the credits for the bed photos.
 
 ## The voices
 
-Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the same PC. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. The scripts are in `voices/`.
+Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the same PC. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. That test ran before the model was packed to 4 bits for the browser. A hosted copy uses the untrained model for now, so these results are for the copy you run yourself. The scripts are in `voices/`.
 
 ## Where the numbers come from
 
@@ -90,7 +101,7 @@ Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the sa
 - Hours of sun: Iowa State University Extension
 - Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. `scripts/sacramento-year.py` fetches the part of each demo year after the benchmarked season.
 
-Our own estimates, not published figures: how fast a stressed plant loses health, how much damage a gale or hailstorm does, how far and how fast a sprinkler waters, how quickly a drain pipe empties the soil, and some values for kale, chard, basil, mint, strawberry and fern.
+Our own estimates, not published figures: how fast a stressed plant loses health, how much damage a gale or hailstorm does, how far and how fast a sprinkler waters, how quickly a drain pipe empties the soil, and some values for the plants listed as `ESTIMATED` in `src/sim/species.ts`.
 
 ## Made with
 

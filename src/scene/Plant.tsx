@@ -1,24 +1,26 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { Box3, Group, MathUtils, Mesh, Object3D, Plane, Sphere, Vector3 } from 'three'
+import { Box3, Color, Group, MathUtils, Mesh, MeshStandardMaterial, Object3D, Plane, Sphere, Vector3 } from 'three'
 import { MOTION } from '../motion.ts'
 import { FED_UP, type Secret } from '../secrets.ts'
 import { insideBeds, type Bed } from '../sim/beds.ts'
 import { heightOf, radiusOf } from '../sim/sun.ts'
 import type { PlantState, Position } from '../sim/types.ts'
-import { buildOf, shape } from './build.ts'
+import { blow, buildFrom, shape } from './build.ts'
 import { touch } from './CameraRig.tsx'
 import { burst, fx, now as clockTime } from './fx.ts'
 import { gazeFrom } from './gaze.ts'
 import { hot, pin, type LabelBoard } from './labels.tsx'
 import { lookOf as shownAs, modelUrl } from './models.ts'
 
-const LID_OPEN = MathUtils.degToRad(-52)
 const LID_TIRED = MathUtils.degToRad(4)
 const LID_SHUT = MathUtils.degToRad(62)
 const GROUND = new Plane(new Vector3(0, 1, 0), 0)
 const TICKLISH = 5
+/** What drying out does to the soil round a root: the same change the bed goes through. */
+const DAMP = new Color('#ffffff')
+const DUSTY = new Color(new Color('#c09a70').r / new Color('#8a6143').r, new Color('#c09a70').g / new Color('#8a6143').g, new Color('#c09a70').b / new Color('#8a6143').b)
 /** Two clicks this close together, in milliseconds, are a double-click. A third one means somebody is poking. */
 const TWICE = 420
 
@@ -37,6 +39,8 @@ export interface PlantProps {
   selected: boolean
   board: LabelBoard
   wind: number
+  /** How far the top of the soil has dried out, 0 to 1. */
+  dry: number
   asleep: boolean
   dancing: boolean
   /** A tool is in hand, so clicks belong to the ground. */
@@ -53,7 +57,7 @@ const face = new Vector3()
 const target = new Vector3()
 const hit = new Vector3()
 
-export function Plant({ plant, beds, selected, board, wind, asleep, dancing, locked, onSelect, onVisit, onMove, onSay, onSecret }: PlantProps) {
+export function Plant({ plant, beds, selected, board, wind, dry, asleep, dancing, locked, onSelect, onVisit, onMove, onSay, onSecret }: PlantProps) {
   const { scene } = useGLTF(modelUrl(shownAs(plant)))
   const controls = useThree((s) => s.controls) as { enabled: boolean } | null
   const root = useRef<Group>(null)
@@ -61,16 +65,17 @@ export function Plant({ plant, beds, selected, board, wind, asleep, dancing, loc
   const look = lookOf(plant)
   const shown = shownAs(plant)
   const act = useRef({ hop: -9, ouch: -9, dizzy: -9, pokes: [] as number[], press: null as null | { x: number; y: number }, drag: false, visit: 0 })
-  const build = useMemo(() => buildOf(plant.id), [plant.id])
+  const build = useMemo(() => buildFrom({ id: plant.id, tall: plant.tall, wide: plant.wide }), [plant.id, plant.tall, plant.wide])
   useEffect(() => { const a = act.current; return () => clearTimeout(a.visit) }, [])
 
-  const { model, parts, height, eyeSpots } = useMemo(() => {
+  const { model, parts, height, eyeSpots, tops, ring } = useMemo(() => {
     const source = scene.getObjectByName(`${shown}_${look}`)
     if (!source) throw new Error(`No model for ${shown}_${look}`)
     const copy = source.clone(true)
     copy.position.set(0, 0, 0)
-    const height = new Box3().setFromObject(copy).getSize(new Vector3()).y
-    shape(copy, build)
+    const tops = shape(copy, build)
+    // Only what stands above the soil counts. Most of a carrot is under it.
+    const height = new Box3().setFromObject(copy).max.y
     copy.updateMatrixWorld(true)
     const found: Face = { eyes: [], lids: [] }
     copy.traverse((o) => {
@@ -85,10 +90,12 @@ export function Plant({ plant, beds, selected, board, wind, asleep, dancing, loc
       }
     })
     const spots = found.eyes.map((e) => new Box3().setFromObject(e).getBoundingSphere(new Sphere()))
-    return { model: copy, parts: found, eyeSpots: spots, height }
+    const ring = copy.children.find((o): o is Mesh => o instanceof Mesh && o.name.endsWith('_soil'))
+    if (ring) ring.material = (ring.material as MeshStandardMaterial).clone()
+    return { model: copy, parts: found, eyeSpots: spots, height, tops, ring }
   }, [scene, shown, look, build])
 
-  const tall = look === 'wilt' ? height * Math.max(0.3, plant.size) : heightOf(plant) * 1.08
+  const tall = look === 'wilt' ? height * Math.max(0.3, plant.size) * build.tall : heightOf(plant) * 1.08 * build.tall
   const scale = tall / height
   const grown = useRef(0)
   const phase = (plant.x * 7.3 + plant.z * 3.1 + 50) % 4
@@ -135,9 +142,15 @@ export function Plant({ plant, beds, selected, board, wind, asleep, dancing, loc
     body.current.position.y = bounce
 
     const beat = dancing ? 1 : 0
-    const sway = MOTION ? Math.sin(now * (1.1 + wind * 3) + phase) * (0.012 + wind * 0.05) - wind * 0.14 : 0
+    const sway = MOTION ? Math.sin(now * (1.1 + wind * 3) * build.pace + phase) * (0.012 + wind * 0.05) - wind * 0.14 : 0
     const spin = MOTION ? Math.max(0, 1 - (now - a.dizzy) / 1.2) : 0
-    body.current.rotation.set(build.nod, build.turn + spin * spin * Math.PI * 4 + beat * Math.sin(now * 4 + phase) * 0.5, build.lean + sway + beat * Math.sin(now * 8) * 0.12)
+    // Soil holds a root still, so only its leaves lean with the wind.
+    body.current.rotation.set(build.nod, build.turn + spin * spin * Math.PI * 4 + beat * Math.sin(now * 4 + phase) * 0.5, build.lean + (tops ? 0 : sway) + beat * Math.sin(now * 8) * 0.12)
+    if (tops) blow(tops, build, sway * 1.3)
+    if (ring) {
+      ring.quaternion.copy(body.current.quaternion).invert()
+      ;(ring.material as MeshStandardMaterial).color.lerpColors(DAMP, DUSTY, dry)
+    }
 
     const content = plant.alive && plant.health > 0.55 && !(now - a.ouch < 1.2)
     if (parts.happy) parts.happy.visible = content
@@ -152,10 +165,10 @@ export function Plant({ plant, beds, selected, board, wind, asleep, dancing, loc
       eye.rotation.x = MathUtils.lerp(eye.rotation.x, -pitch, ease)
     }
 
-    const beatOfBlink = (now + phase) % 4.2
+    const beatOfBlink = (now + phase) % build.blink
     const ouch = now - a.ouch < 1.2
     const shut = !plant.alive || asleep || ouch ? 1 : beatOfBlink < 0.16 ? Math.sin((beatOfBlink / 0.16) * Math.PI) : 0
-    const rest = look === 'wilt' ? LID_TIRED : LID_OPEN
+    const rest = look === 'wilt' ? LID_TIRED : build.lids
     for (const lid of parts.lids) lid.rotation.x = MathUtils.lerp(lid.rotation.x, MathUtils.lerp(rest, LID_SHUT, shut), 1 - Math.exp(-delta * 30))
   })
 

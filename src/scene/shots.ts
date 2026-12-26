@@ -1,6 +1,7 @@
 import { MathUtils, Vector3 } from 'three'
 import type { Bed } from '../sim/beds.ts'
 import { heightOf, radiusOf } from '../sim/sun.ts'
+import { buildFrom } from './build.ts'
 import type { PlantState } from '../sim/types.ts'
 import type { Seat } from './Flyer.tsx'
 
@@ -33,7 +34,7 @@ const HALF = Math.tan((17 * Math.PI) / 180)
 
 /** A close-up of one plant: from the side where the fewest others stand in front of it, or from straight above. */
 export function closeUp(p: PlantState, plants: PlantState[], above: boolean): Seat {
-  const tall = heightOf(p) * 1.08, broad = Math.max(0.1, radiusOf(p))
+  const tall = heightOf(p) * 1.08 * buildFrom(p).tall, broad = Math.max(0.1, radiusOf(p))
   // The bars and the side panel cover the edges, so leave room round the plant.
   const across = Math.min(1, (innerWidth / innerHeight) * (wide() ? 0.62 : 0.9))
   const at = new Vector3(p.x, tall * (above ? 0.4 : 0.52), p.z)
@@ -50,7 +51,7 @@ export function closeUp(p: PlantState, plants: PlantState[], above: boolean): Se
       const along = dx * x + dz * z, aside = Math.abs(dx * z - dz * x)
       if (along <= 0 || along > away) return sum
       const sight = at.y + Math.tan(lift) * along
-      return sum + Math.max(0, radiusOf(o) + broad * 0.7 - aside) * Math.max(0, heightOf(o) + 0.12 - sight * 0.8)
+      return sum + Math.max(0, radiusOf(o) + broad * 0.7 - aside) * Math.max(0, heightOf(o) * buildFrom(o).tall + 0.12 - sight * 0.8)
     }, 0) + Math.abs(turn) * 0.012 + (lift - 0.3) * 0.05
   }
   let best = { turn: 0.22, lift: 0.3, cost: Infinity }
