@@ -9,7 +9,7 @@ export interface Guess extends Kind { sure: number }
 const LOOKS = [0.16, 0.27, 0.42]
 
 type Look = { p: Float32Array; seen: Float32Array }
-interface Net { answers: Kind[]; side: number; ask: (pixels: Uint8ClampedArray<ArrayBuffer>) => Promise<Look> }
+interface Net { answers: Kind[]; side: number; ask: (pixels: Uint8ClampedArray<ArrayBuffer>, network?: ArrayBuffer) => Promise<Look> }
 let ready: Promise<Net> | undefined
 
 /** One thread can't be shared by the browser without special headers, so a few workers each load the network and take turns. */
@@ -18,7 +18,8 @@ const WORKERS = Math.max(1, Math.min(4, Math.floor((globalThis.navigator?.hardwa
 /** Loads the network once. It runs on this device, so the photo never leaves it. */
 function open() {
   ready ??= about().then(async ({ answers, side }) => {
-    const network = new URL(`${NETWORK}.onnx`, location.href).href
+    // Fetched once and copied. When every worker fetches it for itself at the same moment, the browser drops some of the downloads.
+    const network = await fetch(`${NETWORK}.onnx`).then((r) => { if (!r.ok) throw new Error('The plant finder could not be fetched'); return r.arrayBuffer() })
     const waiting = new Map<number, { done: (l: Look) => void; failed: (e: Error) => void }>()
     const workers = Array.from({ length: WORKERS }, () => {
       const worker = new Worker(new URL('./looker.ts', import.meta.url), { type: 'module' })
@@ -32,13 +33,13 @@ function open() {
       return worker
     })
     let count = 0
-    const ask = (pixels: Uint8ClampedArray<ArrayBuffer>) => new Promise<Look>((done, failed) => {
+    const ask: Net['ask'] = (pixels, network) => new Promise((done, failed) => {
       const id = count++
       waiting.set(id, { done, failed })
-      workers[id % WORKERS].postMessage({ id, network, side, pixels } satisfies Ask, [pixels.buffer])
+      workers[id % WORKERS].postMessage({ id, network, side, pixels } satisfies Ask, network ? [pixels.buffer, network] : [pixels.buffer])
     })
     // A first look at nothing, so every worker has loaded the network before it is needed.
-    await Promise.all(workers.map(() => ask(new Uint8ClampedArray(side * side * 4))))
+    await Promise.all(workers.map(() => ask(new Uint8ClampedArray(side * side * 4), network.slice(0))))
     return { answers, side, ask }
   })
   ready.catch(() => { ready = undefined })
