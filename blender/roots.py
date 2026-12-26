@@ -1,12 +1,12 @@
 """Roots and bulbs with a leafy top: carrot, beet, radish, turnip, onion, garlic.
 
-Each one stands half out of the ground, because the part under the soil is what tells them apart: a long cone, a globe
-with a rat's tail, a flat top with a purple cap, a papery bulb with a beard.
+Each one sits in the ground as it does in a real bed, and only its shoulders show, with the face on them. `sunk` in the
+catalogue says how much is under the soil. That part is still built, because the plant picker shows the whole root.
 """
 import math
 import random
 
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 import plantkit as kit
 
@@ -57,7 +57,7 @@ SHAPES = {"carrot": carrot_shape, "beet": beet_shape, "radish": radish_shape, "t
 
 
 def soil(part, radius, rng, tall=0.22):
-    """A little heap the root has pushed its way out of."""
+    """The collar of soil round its shoulders."""
     Body((0, 0, 0), radius, tall, lambda up, t: 1 + 0.07 * math.sin(t * 5 + 1) + 0.04 * math.sin(t * 11)).add_to(part, lambda up, t: mix(*SOIL, 0.40 + 0.35 * up + 0.12 * math.sin(t * 13 + up * 21)), 10, 28)
     for _ in range(30):
         a, r = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform(0.15, 1.25))
@@ -103,7 +103,7 @@ def build(name, spec, mats, growth, ripe, wilt):
     shade_of = mix(WHITE, rgb("#b59a72"), 1.1 * fade)
     low = spec["sunk"] * r * squash * 2  # how much of it is still in the ground
     tail = spec.get("tail", 0.0) * size
-    center = Vector((0, 0, r * squash - low + tail * 0.62))
+    center = Vector((0, 0, r * squash - low))
 
     if kind == "garlic":
         cloves = 7
@@ -129,7 +129,7 @@ def build(name, spec, mats, growth, ripe, wilt):
 
     if tail:  # the thin root below the globe
         thick = r * spec["tail_width"]
-        line = [foot + Vector((0.10 * tail * math.sin(t * 4), 0, r * 0.05 - (tail + low) * t)) for t in (i / 10 for i in range(11))]
+        line = [foot + Vector((0.10 * tail * math.sin(t * 4), 0, r * 0.05 - tail * t)) for t in (i / 10 for i in range(11))]
         tube(beard, line, thick, thick * 0.12, *(mix(c, DRY[1], fade) for c in spec["tail_colors"]), sides=9, bulge=lambda t: 1 + 0.5 * math.exp(-((t / 0.10) ** 2)))
         for k in range(spec.get("hairs", 5)):
             at = line[2 + k % 7]
@@ -140,7 +140,7 @@ def build(name, spec, mats, growth, ripe, wilt):
             a = k * GOLDEN
             start = foot + around(a) * r * 0.16 * math.sqrt((k % 9) / 9) + Vector((0, 0, r * 0.05))
             line = curve(start, around(a) * rng.uniform(0.7, 1.5) + Vector((0, 0, -0.35)), r * rng.uniform(0.55, 1.05), 0.55, steps=6)
-            line = [Vector((p.x + 0.03 * r * math.sin(i * 1.9 + k), p.y + 0.03 * r * math.cos(i * 1.7 + k), max(p.z, r * 0.16 * (1 - i / 6) + 0.004))) for i, p in enumerate(line)]
+            line = [Vector((p.x + 0.03 * r * math.sin(i * 1.9 + k), p.y + 0.03 * r * math.cos(i * 1.7 + k), p.z)) for i, p in enumerate(line)]
             tube(beard, line, r * 0.026, r * 0.010, rgb("#fbf4de"), rgb("#e6d6ae"), sides=4)
     if spec.get("scars"):  # rings of old leaf stubs round the crown
         for k in range(spec["scars"]):
@@ -163,10 +163,6 @@ def build(name, spec, mats, growth, ripe, wilt):
         shoot = line[4:8]
     else:
         shoot = None
-    if kind == "garlic" and growth > 0.5:  # one clove has come away
-        side = Matrix.Rotation(1.15, 3, "Y")
-        for s, turn in ((1, side), (-1, Matrix.Rotation(-1.25, 3, "Y"))):
-            Body((s * r * 1.75, -r * 0.55, r * 0.30), r * 0.33, 1.75, lambda up, t: (1 - 0.55 * max(0.0, up) ** 1.4) * (1 + 0.10 * math.cos(3 * t)), tilt=turn).add_to(skin, lambda up, t: shade_of, 14, 18)
 
     # Tops.
     long = spec["spread"] * size

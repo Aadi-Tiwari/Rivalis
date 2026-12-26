@@ -116,7 +116,7 @@ class Actor:
         self.size, self.turn = size, turn
         self.parts = {o.name[len(crop) + 1:].split(".")[0]: o for o in self.root.children}
         for tag, obj in self.parts.items():
-            obj.hide_render = tag == "mouth_worried"
+            obj.hide_render = tag in ("mouth_worried", "soil")  # the bed on set has soil of its own
             obj.rotation_mode = "QUATERNION" if tag.startswith(("eye", "lid")) else "XYZ"
         self.stalked = float(self.data["head_r"][-1]) > 0  # the head sits on a stem and can nod by itself
         self.last_age, self.pieces = None, {}

@@ -23,6 +23,7 @@ from film import OPEN, TAU, blink, glance
 
 SECONDS, FPS = 4, 24
 FRAMES = SECONDS * FPS
+BURIED = {"carrot", "beet", "radish", "turnip", "onion", "garlic", "potato", "sweetpotato"}  # the soil hides most of these
 WILT = 0.30  # thirsty leaves hang, but the plant keeps its colour
 
 
@@ -70,6 +71,11 @@ def stage(crop, dry, size, samples):
     links.new(glow.outputs[0], next(n for n in nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
     head = fs.CROPS[crop]["head"]
     span, shift = fs.CROPS[crop].get("portrait", (head * 4.07, 0.0))
+    if crop in BURIED:
+        # The ground has the colour of the wall, so it only shows by what it hides. The face sits low, to leave room for the leaves.
+        bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+        bpy.context.object.data.materials.append(wall)
+        shift += span * 0.15
     reach = span * 62 / 36
     actor.lively = 1.0 if actor.stalked else min(0.75, 0.55 * span / mid.z)  # a tall climber leans from the ground, and must not swing out of the picture
     fs.camera((mid.x, mid.y - reach, mid.z + shift + span * 0.10), (mid.x, mid.y, mid.z + shift), 62, reach, 11)

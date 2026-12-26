@@ -1,7 +1,8 @@
 """Shoots the site's films straight from the models. Every frame is a render, so the plants, the ice and the light are all ours.
 
-.venv/Scripts/python film.py -- FILM OUT_DIR [--frames=0-359] [--size=2560x1408] [--samples=48] [--ages=DIR] [--engine=cycles] [--step=3] [--minutes=12]
+.venv/Scripts/python film.py -- FILM OUT_DIR [--frames=0-359] [--size=2560x1408] [--samples=48] [--ages=DIR] [--engine=cycles] [--step=3] [--minutes=12] [--window=0.2,0.3,0.4,1]
 Films: season, or a name from weather.py. Frames that exist already are skipped, so a stopped run can go on where it was.
+A window renders only that part of the picture (left, top, right, bottom), to change one plant in a finished film.
 Make the ages first: python actors.py -- DIR eggplant carrot lettuce tomato pepper watermelon
 """
 import math
@@ -25,7 +26,7 @@ TAU = 2 * math.pi
 X0, X1, Y0, Y1 = fs.BED
 SOIL = fs.SOIL
 CAST = [
-    ("eggplant", -1.42, 0.12, 1.1), ("carrot", -0.86, -0.30, 1.35), ("lettuce", -0.24, -0.28, 1.3),
+    ("eggplant", -1.42, 0.12, 1.1), ("carrot", -0.86, -0.36, 1.7), ("lettuce", -0.24, -0.28, 1.3),
     ("tomato", 0.42, 0.24, 0.8), ("pepper", 0.92, -0.02, 1.2), ("watermelon", 1.5, -0.16, 1.0),
 ]
 CLEAR = {**fs.LOOKS["clear"], "sun": (40, -38, 6.0, "#ffe6bd"), "sky": ("#1c6fdc", "#6fb8fa", 1.15)}
@@ -451,7 +452,7 @@ class Season:
     """Six seedlings grow up, dry out and recover. Scrolling is the play head, so it runs once and does not loop."""
     frames, fps, samples, shutter = 363, 24, 48, 0.0
     exposure, fstop = 1.1, 1.6
-    THIRST = dict(eggplant=0.88, carrot=0.72, lettuce=0.88, tomato=1.0, pepper=0.95, watermelon=0.60)
+    THIRST = dict(eggplant=0.88, carrot=0.40, lettuce=0.88, tomato=1.0, pepper=0.95, watermelon=0.60)
 
     LANDING = 2.5  # seconds in which everything comes to rest in the first frame of the clear loop, which fades in on top
 
@@ -554,6 +555,11 @@ def main():
     stage.sky = Sky(film.look)
     stage.camera = look_through(getattr(film, "lens", 44), getattr(film, "lift", 0.0), float(options.get("fstop", getattr(film, "fstop", 2.2))))
     renderer(size, int(options.get("samples", film.samples)), film.exposure, options.get("engine", "cycles"), film.shutter, getattr(film, "grade", "AgX - Punchy"))
+    if "window" in options:
+        left, top, right, foot = (float(v) for v in options["window"].split(","))
+        r = bpy.context.scene.render
+        r.use_border, r.use_crop_to_border = True, True
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = left, right, 1 - foot, 1 - top
     for actor in stage.cast:  # a softer varnish: the fence must not show in the fruit as a hard line
         for mat in actor.mats:
             node = fs.principled(mat)

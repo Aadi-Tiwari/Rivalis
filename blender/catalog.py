@@ -72,22 +72,22 @@ CROPS = {
     ),
     # --- roots with a leafy top ---
     "carrot": dict(
-        family="roots", kind="carrot", head=0.056, head_squash=2.55, sunk=0.10, heap=1.15, lumps=0.012, bow=0.10, eyes=0.42, face=0.94, rough=0.42, gloss=0.15,
+        family="roots", kind="carrot", head=0.056, head_squash=2.55, sunk=0.7, heap=1.45, lumps=0.012, bow=0.10, eyes=0.73, face=0.94, rough=0.42, gloss=0.15,
         top="feather", leaves=8, spread=0.30, splay=(52, 86), crown=0.24, stalk=1.0, stalk_width=0.013, leaf_colors=(rgb("#4a9a3a"), rgb("#7cc248")), rib=rgb("#7fb74a"), scars=8,
         lid=rgb("#c85a10"), portrait=(0.42, 0.02), iris=rgb("#8a4a12"),
     ),
     "beet": dict(
-        family="roots", kind="beet", head=0.078, head_squash=0.92, sunk=0.0, heap=0.80, lumps=0.016, tail=0.085, tail_width=0.16, tail_colors=(rgb("#7a2446"), rgb("#4d2030")), hairs=9, eyes=0.06, face=0.92, rough=0.62, gloss=0.0,
+        family="roots", kind="beet", head=0.078, head_squash=0.92, sunk=0.38, heap=1.42, lumps=0.016, tail=0.085, tail_width=0.16, tail_colors=(rgb("#7a2446"), rgb("#4d2030")), hairs=9, eyes=0.5, face=0.92, rough=0.62, gloss=0.0,
         top="blade", leaf_skin="beetleaf", painted=1.0, leaves=11, spread=0.31, splay=(46, 86), crown=0.26, stalk=0.46, stalk_width=0.021, outline="ovate", broad=0.52, droop=0.75, frill=0.06, waves=4, rows=28,
         leaf_colors=(rgb("#ffffff"), rgb("#ffffff")), rib=rgb("#b3164c"), scars=14, blush=rgb("#ff6a8a"), lid=rgb("#6a1a3c"), portrait=(0.42, 0.04), iris=rgb("#c2447a"),
     ),
     "radish": dict(
-        family="roots", kind="radish", head=0.056, head_squash=1.02, sunk=0.0, heap=0.85, tail=0.090, tail_width=0.11, tail_colors=(rgb("#fdf4ef"), rgb("#e6d5cc")), hairs=4, eyes=0.10, face=0.94, rough=0.22, gloss=0.55,
+        family="roots", kind="radish", head=0.056, head_squash=1.02, sunk=0.38, heap=1.42, tail=0.090, tail_width=0.11, tail_colors=(rgb("#fdf4ef"), rgb("#e6d5cc")), hairs=4, eyes=0.49, face=0.94, rough=0.22, gloss=0.55,
         top="blade", leaf_skin="spinach", leaves=8, spread=0.20, splay=(44, 84), crown=0.18, stalk=0.40, stalk_width=0.018, outline="spoon", broad=0.62, droop=0.80, frill=0.09, waves=5, rows=30, lobes=2,
         leaf_colors=(rgb("#4f9a40"), rgb("#7fc04e")), rib=rgb("#c9dc92"), blush=rgb("#ffb3c0"), lid=rgb("#c11f45"), portrait=(0.32, 0.03), iris=rgb("#b02a55"),
     ),
     "onion": dict(
-        family="roots", kind="onion", head=0.080, head_squash=0.96, sunk=0.0, heap=0.62, tail=0.026, tail_width=0.10, tail_colors=(rgb("#e9dcbc"), rgb("#c9b58c")), hairs=0, beard=44, eyes=-0.06, face=0.88, rough=0.34, gloss=0.30,
+        family="roots", kind="onion", head=0.080, head_squash=0.96, sunk=0.3, heap=1.28, tail=0.026, tail_width=0.10, tail_colors=(rgb("#e9dcbc"), rgb("#c9b58c")), hairs=0, beard=44, eyes=0.28, face=0.88, rough=0.34, gloss=0.30,
         neck=0.85, neck_width=0.23, paper=(rgb("#d9a259"), rgb("#eac98c")), peels=4, top="pipe", leaves=8, spread=0.34, splay=(56, 86), crown=0.1, droop=0.5, stalk_width=0.021,
         leaf_colors=(rgb("#4f8f62"), rgb("#7fb67a")), rib=rgb("#6fae66"), lid=rgb("#a8662a"), portrait=(0.42, 0.05), iris=rgb("#8a5a1a"),
     ),
@@ -234,12 +234,12 @@ CROPS = {
         stem_colors=(rgb("#a9d47a"), rgb("#7fbb52")), head_colors=(rgb("#8ccb5a"), rgb("#4f9d40")), portrait=(0.33, -0.03), iris=rgb("#2f8a36"),
     ),
     "garlic": dict(
-        family="roots", kind="garlic", head=0.068, head_squash=0.92, sunk=0.0, heap=0.60, tail=0.024, tail_width=0.10, tail_colors=(rgb("#e9dcbc"), rgb("#c9b58c")), hairs=0, beard=40, eyes=-0.16, face=0.88, rough=0.46, gloss=0.12,
+        family="roots", kind="garlic", head=0.068, head_squash=0.92, sunk=0.34, heap=1.35, tail=0.024, tail_width=0.10, tail_colors=(rgb("#e9dcbc"), rgb("#c9b58c")), hairs=0, beard=40, eyes=0.4, face=0.88, rough=0.46, gloss=0.12,
         neck=1.35, neck_width=0.25, paper=(rgb("#f6efe4"), rgb("#e3d6c4")), peels=2, top="strap", leaves=7, spread=0.34, splay=(56, 86), crown=0.1, broad=0.062, droop=0.95,
         leaf_colors=(rgb("#5a9a5e"), rgb("#9acb80")), rib=rgb("#9acb80"), lid=rgb("#cbb9ab"), portrait=(0.40, 0.05), iris=rgb("#8a5aa0"),
     ),
     "turnip": dict(
-        family="roots", kind="turnip", head=0.092, head_squash=0.86, sunk=0.0, heap=0.65, tail=0.075, tail_width=0.12, tail_colors=(rgb("#f3eadb"), rgb("#cdb898")), hairs=7, eyes=0.12, face=0.80, rough=0.34, gloss=0.30,
+        family="roots", kind="turnip", head=0.092, head_squash=0.86, sunk=0.38, heap=1.38, tail=0.075, tail_width=0.12, tail_colors=(rgb("#f3eadb"), rgb("#cdb898")), hairs=7, eyes=0.52, face=0.80, rough=0.34, gloss=0.30,
         top="blade", leaf_skin="spinach", leaves=10, spread=0.27, splay=(48, 86), crown=0.16, stalk=0.42, stalk_width=0.017, outline="oblong", broad=0.44, droop=0.65, frill=0.10, waves=5, rows=30, lobes=3,
         leaf_colors=(rgb("#458f3c"), rgb("#86c452")), rib=rgb("#b9d486"), scars=6, lid=rgb("#a34a90"), portrait=(0.42, 0.04), iris=rgb("#8a2f80"),
     ),

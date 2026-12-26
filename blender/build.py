@@ -96,10 +96,11 @@ def visible(crop):
     return CROPS[crop].get("portrait", (CROPS[crop]["head"] * 4.07, 0.0))
 
 
-def portrait(crop, grown, path, size):
+def portrait(crop, grown, path, size, low=0.0):
     eyes = [o for o in grown.children_recursive if "_eye_" in o.name]
     spot = grown.location + sum((o.location for o in eyes), Vector()) / 2
     span, shift = visible(crop)
+    shift += span * low
     distance = span * 70 / 36
     shoot(path, (spot.x, spot.y, spot.z + shift), distance, spot.z + shift + span * 0.10, size, lens=70, swing=0.0)
 
@@ -149,7 +150,12 @@ def preview(crop, roots, cpu=False, threads=7):
     for obj in backdrop + others:
         obj.hide_render = True
     bpy.context.scene.render.film_transparent = True
-    portrait(crop, grown, THUMBS / f"{crop}.webp", (176, 176))
+    low = 0.0
+    if CROPS[crop].get("sunk") or crop in ("potato", "sweetpotato"):
+        # The ground cuts out what is under it. The face sits lower, to leave room for the leaves.
+        ground = backdrop[-1]
+        ground.hide_render, ground.is_holdout, low = False, True, 0.15
+    portrait(crop, grown, THUMBS / f"{crop}.webp", (176, 176), low)
 
 
 def main():

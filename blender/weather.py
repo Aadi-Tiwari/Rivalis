@@ -639,7 +639,7 @@ class Breath:
 class Drought(Loop):
     look = PARCHED
     dry, exposure, breeze, grass, trees = 1.0, 1.05, 1, 0.006, 0.006
-    THIRST = (0.88, 0.72, 0.88, 1.0, 0.95, 0.60)
+    THIRST = (0.88, 0.40, 0.88, 1.0, 0.95, 0.60)
 
     def extras(self, stage):
         haze(stage, "#eadcb6", 0.006)

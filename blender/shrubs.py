@@ -75,8 +75,8 @@ def potato(name, spec, mats, growth, ripe, wilt):
     size = 0.25 + 0.75 * growth
     green = tired((rgb("#5f8a42"), rgb("#8fb75c")), 0.6 * wilt)
     base = spec["mound"] * size
-    mound(soil, base, base * 0.34, rng)
-    crown = Vector((0, base * 0.18, base * 0.28))
+    mound(soil, base, base * 0.52, rng)  # potatoes are earthed up, so the crop stays in the dark
+    crown = Vector((0, base * 0.18, base * 0.46))
     height = spec["height"] * growth * (0.80 if wilt else 1) - crown.z
 
     count = max(2, round(spec["stems"] * growth ** 0.7))
@@ -111,17 +111,12 @@ def potato(name, spec, mats, growth, ripe, wilt):
     tint = mix(rgb("#ffffff"), rgb("#a98a62"), 0.55 * wilt)
     squash = spec["head_squash"]
     lying = Matrix.Rotation(math.radians(66), 3, "Y")
-    head_z = head_r * 1.02
-    tuber(skin, (0, -base * 0.74, head_z), head_r, squash, tint, rng, tilt=lying, clear=True)
-    seat = Seat([skin], 0, head_z + head_r * 0.04, head_r * 0.86)
-    if growth > 0.5:  # three more, half dug up
-        for s, r, back, turn in ((1, 0.62, 0.30, -0.5), (-1, 0.58, 0.44, 1.0), (1, 0.42, 0.78, 0.9)):
-            small = head_r * r
-            tilt = Matrix.Rotation(turn, 3, "Z") @ Matrix.Rotation(s * 1.25, 3, "Y")
-            tuber(skin, (s * (head_r * squash * 0.92 + small * (1.0 if r > 0.5 else 0.2)), -base * back - (0.06 * size if r < 0.5 else 0), small * 0.70), small, 1.32, tint, rng, tilt=tilt, eyes=7, fine=False)
+    head_z = head_r * 0.42
+    tuber(skin, (0, -base * 0.46, head_z), head_r, squash, tint, rng, tilt=lying, clear=True)
+    seat = Seat([skin], 0, head_z + head_r * 0.36, head_r * 0.80)
     for _ in range(round(22 * size)):  # soil still stuck to the front
         a = rng.uniform(math.pi * 1.03, math.pi * 1.97)
-        spot = Vector((math.cos(a) * head_r * 1.45, -base * 0.74 + math.sin(a) * head_r * 1.05, 0.002))
+        spot = Vector((math.cos(a) * head_r * 1.45, -base * 0.46 + math.sin(a) * head_r * 1.05, base * 0.10))
         Body(spot, head_r * rng.uniform(0.06, 0.15), 0.75).add_to(soil, lambda up, t, k=rng.random(): mix(*SOIL, 0.3 + 0.7 * k), 5, 7)
     if not wilt:
         cheeks(skin, seat, 0.40)
@@ -169,7 +164,7 @@ def sweetpotato(name, spec, mats, growth, ripe, wilt):
     size = 0.25 + 0.75 * growth
     green = tired(spec["stem_colors"], 0.6 * wilt)
     base = spec["mound"] * size
-    mound(soil, base, base * 0.26, rng)
+    mound(soil, base, base * 0.36, rng)
     squash = spec["head_squash"]
     tint = mix(rgb("#ffffff"), rgb("#a58a72"), 0.55 * wilt)
 
@@ -177,17 +172,17 @@ def sweetpotato(name, spec, mats, growth, ripe, wilt):
         """Fat in the middle and drawn out to a point at both ends."""
         def shape(up, theta):
             ring = math.sqrt(max(0.0, 1 - up * up))
-            body = (1 - abs(up) ** 1.75) ** 0.95 + 0.055 * (abs(up) > 0.9)
+            body = (1 - abs(up) ** (3.0 if up > 0 else 1.75)) ** 0.80 + 0.055 * (abs(up) > 0.9)  # blunt shoulders, a pointed foot
             ridge = 0.035 * math.sin(theta * 3 + seed + up * 1.5) + 0.018 * math.sin(theta * 6 + up * 4 + seed)
             return body / max(ring, 1e-3) * (1 + ridge + 0.03 * math.sin(up * 6 + seed))
         return shape
 
-    lean = Matrix.Rotation(math.radians(-58), 3, "Y")
-    head_z = head_r * squash * math.cos(math.radians(58)) * 0.78
+    lean = Matrix.Rotation(math.radians(-16), 3, "Y")
+    head_z = -head_r * squash * 0.20  # it hangs down from the crown, and more than half of it stays in the ridge
     bend = lambda p: Vector((p.x + 0.10 * squash * (p.z / squash) ** 2, p.y, p.z))  # noqa: E731
-    head = Body((0, -base * 0.66, head_z), head_r, squash, spindle(1), tilt=lean, warp=bend)
+    head = Body((0, -base * 0.30, head_z), head_r, squash, spindle(1), tilt=lean, warp=bend)
     head.add_to(skin, lambda up, t: tint, rings=54, segments=48)
-    seat = Seat([skin], -0.02 * size, head_z + head_r * 0.08, head_r * 0.92)
+    seat = Seat([skin], head.at(0.46, -math.pi / 2).x, head_z + head_r * squash * 0.58, head_r * 0.80)
     for k in range(11):  # fine side roots
         a, up = k * GOLDEN + 2.0, -0.92 + 1.7 * k / 11
         if abs(up) < 0.5 and math.sin(a) < 0.1:
@@ -198,10 +193,6 @@ def sweetpotato(name, spec, mats, growth, ripe, wilt):
         tube(skin, hair, head_r * 0.028, head_r * 0.006, tint, tint, sides=5)
     end = head.at(-1, 0)
     tube(skin, curve(end, (end - head.center).normalized(), head_r * 0.9, 0.5, steps=6), head_r * 0.10, head_r * 0.012, tint, tint, sides=7)
-    if growth > 0.5:
-        for s, r, turn in ((1, 0.62, 0.35), (-1, 0.52, -0.5)):
-            small = head_r * r
-            Body((s * (head_r * 2.15 + small * 0.3), -base * (0.30 if s > 0 else 0.50), small * 0.72), small, squash * 0.95, spindle(s + 3), warp=bend, tilt=Matrix.Rotation(turn, 3, "Z") @ Matrix.Rotation(s * 1.35, 3, "Y")).add_to(skin, lambda up, t: tint, 26, 26)
 
     top = head.at(1, 0)
     crown = top + Vector((0, 0.010, -0.004))
