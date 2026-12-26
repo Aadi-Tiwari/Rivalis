@@ -15,13 +15,14 @@ npm run dev
 
 The plants' network, the plant finder and the plants' voices all run in the browser, and nothing you do is sent to a server unless you sign in to keep a garden. Run from this folder, only live weather, the city search and signing in need the internet. On a hosted copy each part, like the plant finder or a film, is downloaded the first time you open it. With no connection a scanned garden uses the last weather it saved, or Sacramento's usual weather, and says so.
 
-The voice model is about a gigabyte, so it is not in this folder. Put it in `voices/packed`. Without it the app downloads the untrained Qwen3 1.7B from Hugging Face the first time you talk to a plant.
+The voice model is about a gigabyte, so it is not in this folder. Put it in `voices/packed`. Without it the app downloads the same model from [Hugging Face](https://huggingface.co/NotAT7600/rivalis-plant-voice) the first time you talk to a plant.
 
 ## What it does
 
 - **Scan.** Take or upload a photo of a bed and mark its corners. A plant finder names what it sees and says when it isn't sure, and the app undoes the camera's perspective to work out where each plant really stands, how wide it is and how tall. The garden grows from those sizes. Photos stay on your device. The two sample photos were taken in June, so they open in a summer with a drought. Your own photo starts today, with today's weather.
 - **Look at everything.** Water, sun, shade, air, roots, heat, cold and wind, for every plant, every week. It also shows which neighbours take each other's sun or share the same soil.
-- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. More water is the last resort, never more than double. In a drought it is never suggested. When nothing works it says so.
+- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. More water is the last resort, never more than double. In a drought it is never suggested. When nothing works it says so. After you press Save it goes back to just before the first plant died and plays the same days again, with a switch between the season without the change and the one with it.
+- **Real amounts.** Harvests are also shown in kilos of food and water in watering cans of 10 litres. The kilos are a usual home harvest per plant, worked out from two university tables, times how big and healthy each plant gets.
 - **Say what to do next.** Add a sprinkler, pour by hand, move a plant, hang shade cloth, spread straw. Every job on the to-do list is played through the rest of the summer first, and only the ones that helped are shown, with how much.
 - **Water like a real garden.** Sprinklers cover a circle and water everything inside it, including bare soil. A plant outside every circle gets nothing until you move one or bring a can.
 - **What if.** Drop a drought, flood, heat wave, cold snap, smoke, wind or hail on any day, then drag it along the year or stretch it.
@@ -92,7 +93,7 @@ Whole beds are harder. In 10 photos of real beds with 32 groups of plants it got
 
 ## The voices
 
-Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the same PC. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. That test ran before the model was packed to 4 bits for the browser. A hosted copy uses the untrained model for now, so these results are for the copy you run yourself. The scripts are in `voices/`.
+Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the same PC. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. That test ran before the model was packed to 4 bits for the browser. The packed model is on [Hugging Face](https://huggingface.co/NotAT7600/rivalis-plant-voice), and a hosted copy downloads it from there. The app checks every answer before you see it: made-up numbers and gloomy talk are asked again, and if that fails the plant says one plain sentence instead. The scripts are in `voices/`.
 
 ## Where the numbers come from
 

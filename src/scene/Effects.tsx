@@ -6,6 +6,7 @@ import {
 } from 'three'
 import { MOTION } from '../motion.ts'
 import { puddleRadius } from '../sim/pour.ts'
+import { clearOver, under, type Shelters } from './roofs.ts'
 import type { PlantState, WeatherWeek } from '../sim/types.ts'
 import { heightOf } from '../sim/sun.ts'
 import { useCreature, type Visitor } from './Creatures.tsx'
@@ -60,7 +61,8 @@ const STREAM = 46
 const ROSE = new Vector3(-0.375, 0.155, 0)
 
 /** A watering can that flies in, tips over the spot you picked and leaves a spreading puddle. */
-export function WateringCan() {
+export function WateringCan({ plants, shelters }: { plants: PlantState[]; shelters: Shelters }) {
+  const hang = useRef({ at: 0, side: 1, high: 0.95 })
   const can = useRef<Group>(null)
   const drops = useRef<InstancedMesh>(null)
   const rings = useRef<Group>(null)
@@ -76,11 +78,19 @@ export function WateringCan() {
     if (rings.current) rings.current.visible = p !== null && t < POUR_LASTS + 0.7
     if (!p || !can.current || !drops.current || !rings.current) return
 
+    if (hang.current.at !== p.at) {
+      // It comes down on the side with the lower plants, and stays above them and above any roof.
+      const over = (side: number) => clearOver(shelters, plants, p.x + Math.min(-0.05, side * 0.8), p.x + Math.max(0.05, side * 0.8), p.z)
+      const [right, left] = [over(1), over(-1)]
+      hang.current = { at: p.at, side: left < right - 0.05 ? -1 : 1, high: Math.max(0.95, Math.min(left < right - 0.05 ? left : right, 4) + 0.24) }
+    }
+    const { side, high } = hang.current
     const arrive = MathUtils.smoothstep(t, 0, 0.45)
     const leave = MathUtils.smoothstep(t, POUR_LASTS - 0.45, POUR_LASTS)
     const tip = MathUtils.smoothstep(t, 0.35, 0.75) * (1 - MathUtils.smoothstep(t, POUR_LASTS - 0.75, POUR_LASTS - 0.4))
     if (live) {
-      can.current.position.set(p.x + 0.52 + (1 - arrive) * 0.9 + leave * 0.9, 0.95 + (1 - arrive) * 0.7 + leave * 0.7 + Math.sin(t * 7) * 0.012, p.z)
+      can.current.position.set(p.x + side * 0.52, high + (1 - arrive) * 0.9 + leave * 0.9 + Math.sin(t * 7) * 0.012, p.z)
+      can.current.rotation.y = side < 0 ? Math.PI : 0
       can.current.rotation.z = tip * 0.85
       can.current.scale.setScalar(Math.min(arrive, 1 - leave) ** 0.5)
       can.current.updateMatrixWorld()
@@ -190,8 +200,11 @@ function Flyer({ kind, seed, stops }: { kind: Visitor; seed: number; stops: Vect
 }
 
 /** Bees and butterflies visit in good weather, and go home when it turns. */
-export function Visitors({ plants, weather }: { plants: PlantState[]; weather: WeatherWeek }) {
-  const stops = useMemo(() => plants.filter((p) => p.alive && p.size > 0.3).map((p) => new Vector3(p.x, heightOf(p) * 1.05, p.z)), [plants])
+export function Visitors({ plants, shelters, weather }: { plants: PlantState[]; shelters: Shelters; weather: WeatherWeek }) {
+  const stops = useMemo(() => plants
+    // They can't get to a flower under a cloth.
+    .filter((p) => p.alive && p.size > 0.3 && ![...shelters.tunnels, ...shelters.sails].some((r) => under(r, p)))
+    .map((p) => new Vector3(p.x, heightOf(p) * 1.05, p.z)), [plants, shelters])
   const calm = weather.rain < 40 && !weather.hail && (weather.wind ?? 0) < 0.2 && (weather.clear ?? 1) > 0.85 && weather.tMean > 16
   if (!MOTION || !calm || !stops.length) return null
   return (

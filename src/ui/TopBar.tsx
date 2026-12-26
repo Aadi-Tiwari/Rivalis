@@ -4,6 +4,7 @@ import { CircleQuestionMark, Crown, Ellipsis, House, Info, Redo2, RotateCcw, Sca
 import type { ReactNode } from 'react'
 import type { Climate } from '../climate.ts'
 import { harvestOf, pickedIn } from '../sim/advice.ts'
+import { foodIn, kilos } from '../sim/everyday.ts'
 import { SEASON } from '../sim/season.ts'
 import { pouredIn } from '../sim/tryout.ts'
 import type { Season } from '../sim/types.ts'
@@ -25,6 +26,9 @@ const MODES: { id: Mode; name: string; more: string; what: string }[] = [
 const harvest = (s: Season) => Math.round(harvestOf(s, SEASON))
 const Score = ({ season }: { season: Season }) => <b>{Math.round(useCount(harvest(season)))}%</b>
 const water = (s: Season) => Math.round(pouredIn(s, SEASON))
+const picked = (s: Season) => `${pickedIn(s, SEASON)} of ${s.layout.length} picked`
+/** A bed of flowers has no kilos to show. */
+const brings = (s: Season) => (foodIn(s) > 0.05 ? `${kilos(foodIn(s))} of food` : picked(s))
 
 /** Which way of watering wins: the bigger harvest, or the same harvest on clearly less water. */
 function winner(outcome: Outcome): Mode | null {
@@ -55,10 +59,10 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
         <span>Harvest if</span>
         <ToggleGroup.Root type="single" aria-label="Who runs the water" value={mode} onValueChange={(v) => { if (v) onMode(v as Mode) }}>
           {MODES.map((m) => (
-            <ToggleGroup.Item key={m.id} value={m.id}>
+            <ToggleGroup.Item key={m.id} value={m.id} title={picked(outcome[m.id])}>
               <span>{m.name}<span>{m.more}</span></span><Score season={outcome[m.id]} />
               {best === m.id && <Crown size={14} aria-label="Best" />}
-              <small><span>{pickedIn(outcome[m.id], SEASON)} of {outcome[m.id].layout.length} picked, </span>{water(outcome[m.id])} L a week</small>
+              <small><span>{brings(outcome[m.id])}, </span>{water(outcome[m.id])} L a week</small>
             </ToggleGroup.Item>
           ))}
         </ToggleGroup.Root>
@@ -68,7 +72,7 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
             <Popover.Content className="panel edit explain" sideOffset={14} collisionPadding={16}>
               <h2>Who runs the water?</h2>
               <dl>{MODES.map((m) => <div key={m.id}><dt>{m.name}{m.more}</dt><dd>{m.what}</dd></div>)}</dl>
-              <p>It’s the same garden, weather and tap each time. The number is the harvest after {SEASON} weeks: how big and how healthy every plant is. 100% means all of them are full grown and well. A plant counts as picked if it gets at least halfway there. Until you change something yourself, “You decide” runs every sprinkler the same and carries no cans. In a garden without sprinklers, every plant gets the same can.</p>
+              <p>It’s the same garden, weather and tap each time. The number is the harvest after {SEASON} weeks: how big and how healthy every plant is. 100% means all of them are full grown and well. A plant counts as picked if it gets at least halfway there. The kilos are a usual home harvest for each kind, scaled the same way. Until you change something yourself, “You decide” runs every sprinkler the same and carries no cans. In a garden without sprinklers, every plant gets the same can.</p>
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>

@@ -8,6 +8,7 @@ import { MOTION } from '../motion.ts'
 import type { Bed } from '../sim/beds.ts'
 import type { Spot } from './Forest.tsx'
 import { LAWN } from './ground.ts'
+import { archAt, under, type Shelters } from './roofs.ts'
 
 const dummy = new Object3D()
 const tint = new Color()
@@ -78,11 +79,18 @@ const TAILS = 160
 const MELTS = 2.6
 const UP = new Vector3(0, 1, 0)
 
+const NO_ROOF: Shelters = { tunnels: [], sails: [], walls: [] }
+
 type State = 'none' | 'air' | 'lying' | 'gone'
 interface Stone { at: Vector3; way: Vector3; turn: Quaternion; spin: Vector3; size: number; state: State; since: number; stays: number; landed: boolean; knocks: number[] }
 
-/** What a stone meets here: how high it is, and how much of its speed comes back. */
-function meets(x: number, z: number, beds: Bed[]) {
+/** What a stone that was `from` high meets here: how high it is, how much of its speed comes back, and which way it slopes. */
+function meets(x: number, z: number, beds: Bed[], { tunnels, sails }: Shelters, from: number) {
+  for (const s of sails) if (under(s, { x, z }) && from > s.y + s.high - 0.2) return { y: s.y + s.high - 0.04, back: 0.3 }
+  for (const t of tunnels) {
+    const y = t.y + archAt(t, { x, z })
+    if (y > t.y && from > y - 0.1) return { y, back: 0.35, slides: Math.sign(z - (t.z0 + t.z1) / 2) || 1 }
+  }
   for (const b of beds) {
     const [dx, dz] = [Math.abs(x - b.x) - b.width / 2, Math.abs(z - b.z) - b.depth / 2]
     if (dx > 0.03 || dz > 0.03) continue
@@ -92,7 +100,7 @@ function meets(x: number, z: number, beds: Bed[]) {
 }
 
 /** Ice that comes down fast, knocks about where it lands, lies there in a scatter and then melts away. */
-export function Hail({ strength, wind, beds, trees }: { strength: number; wind: number; beds: Bed[]; trees: Spot[] }) {
+export function Hail({ strength, wind, beds, shelters, trees }: { strength: number; wind: number; beds: Bed[]; shelters: Shelters; trees: Spot[] }) {
   const lumps = useRef<(InstancedMesh | null)[]>([])
   const tails = useRef<InstancedMesh>(null)
   const time = useRef({ now: 0, owed: 0, next: 0, started: 0, idle: true })
@@ -151,7 +159,8 @@ export function Hail({ strength, wind, beds, trees }: { strength: number; wind: 
         const s = stones[i]
         if (s.state !== 'none') continue
         drop(s, i)
-        s.at.y = meets(s.at.x, s.at.z, beds).y + s.size * 0.5
+        s.at.y = meets(s.at.x, s.at.z, beds, NO_ROOF, 9).y + s.size * 0.5
+        if (shelters.tunnels.some((t) => under(t, s.at))) { s.state = 'gone'; continue }
         s.state = 'lying'
         s.stays = Infinity
       }
@@ -183,12 +192,14 @@ export function Hail({ strength, wind, beds, trees }: { strength: number; wind: 
           s.way.set((roll(n) - 0.5) * 2.6, 0.5 + roll(n + 0.4) * 1.3, (roll(n + 0.8) - 0.5) * 2.6)
           s.landed = true
         }
-        const hit = meets(s.at.x, s.at.z, beds)
+        const hit = meets(s.at.x, s.at.z, beds, shelters, s.at.y - s.way.y * step)
         const rests = hit.y + s.size * 0.5
         if (s.at.y < rests) {
           s.at.y = rests
           const back = -s.way.y * hit.back * (0.6 + roll(i + s.since) * 0.8)
-          if (back < 0.45) { s.state = 'lying'; s.since = t.now } else {
+          // It rolls off a tunnel. Everywhere else it comes to rest.
+          if (hit.slides) s.way.set(s.way.x * 0.3, Math.max(0.35, Math.min(back, 1.6)), hit.slides * (0.5 + roll(i + s.since * 5) * 0.7))
+          else if (back < 0.45) { s.state = 'lying'; s.since = t.now } else {
             s.way.set(s.way.x * 0.35 + (roll(i + s.since * 3) - 0.5) * back * 0.9, Math.min(back, 2.6), s.way.z * 0.35 + (roll(i + s.since * 7) - 0.5) * back * 0.9)
           }
           s.landed = true

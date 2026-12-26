@@ -7,6 +7,7 @@ import { sunAt } from '../sim/sun.ts'
 import type { WeatherWeek } from '../sim/types.ts'
 import { Hail, Streaks } from './Falling.tsx'
 import type { Standing } from './Forest.tsx'
+import type { Shelters } from './roofs.ts'
 
 const [mix, air] = [new Color(), new Color()]
 
@@ -25,9 +26,9 @@ export function skyOf(w: WeatherWeek, dry: boolean): string {
 const SWEEP = 1.3
 const [NIGHT, GLOW] = ['#16254d', '#f6b98c']
 
-interface Props { weather: WeatherWeek; beds: Bed[]; standing: Standing; dry: boolean; hour: number; latitude: number; shower: boolean; night: boolean; quick: boolean }
+interface Props { weather: WeatherWeek; beds: Bed[]; standing: Standing; shelters: Shelters; dry: boolean; hour: number; latitude: number; shower: boolean; night: boolean; quick: boolean }
 
-export function Weather({ weather, beds, standing, dry, hour, latitude, shower, night, quick }: Props) {
+export function Weather({ weather, beds, standing, shelters, dry, hour, latitude, shower, night, quick }: Props) {
   const { scene } = useThree()
   const sun = useRef<DirectionalLight>(null)
   const fill = useRef<HemisphereLight>(null)
@@ -81,7 +82,7 @@ export function Weather({ weather, beds, standing, dry, hour, latitude, shower, 
       {/* Thick over the beds, as you would see it close by, and thinner out to the trees. */}
       {rain > 0 && <Streaks count={Math.round(rain)} area={[7, 5]} high={4.4} speed={8} long={0.2} thick={0.0065} color="#d9e9f3" opacity={0.6} wind={wind} />}
       {rain > 0 && <Streaks count={Math.round(rain * (innerWidth < 900 ? 1.2 : 3.6))} area={[30, 26]} middle={2} high={7} speed={9} long={0.26} thick={0.0085} color="#d9e9f3" opacity={0.42} wind={wind} />}
-      <Hail strength={weather.hail ?? 0} wind={wind} beds={beds} trees={standing.trees} />
+      <Hail strength={weather.hail ?? 0} wind={wind} beds={beds} shelters={shelters} trees={standing.trees} />
     </>
   )
 }

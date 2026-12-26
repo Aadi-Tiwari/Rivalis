@@ -23,9 +23,12 @@ import { Fence } from './Fence.tsx'
 import { Forest, plantForest } from './Forest.tsx'
 import { aimGaze } from './gaze.ts'
 import { LabelMover, newBoard, pin } from './labels.tsx'
+import { cutFor, type Cut } from './cut.ts'
 import { Plant } from './Plant.tsx'
 import { Sprinklers, Things } from './Props.tsx'
 import { closeUp, eyesOf, framed, goBack, overhead, slideFor, type Covered, type Shot } from './shots.ts'
+import { sheltersOf } from './roofs.ts'
+import { Roofs } from './Shelters.tsx'
 import { Safe } from './Safe.tsx'
 import { GroundTool, NeedRings, PointedAt } from './Tools.tsx'
 import { Arc, WetSoil } from './Water.tsx'
@@ -156,6 +159,13 @@ export function Scene(props: SceneProps) {
   const wet = shot === 'water' || props.showWater || tool.do === 'pour' || tool.do === 'sprinkler'
   const close = shot === 'plant' || shot === 'above'
   const orbit: Shot | null = shot === 'fly' || shot === 'eye' ? null : close ? 'garden' : shot
+  /** The thing that is being dragged, where it is right now. */
+  const [held, setHeld] = useState<Position & { id: string } | null>(null)
+  const standingThings = useMemo(() => (held ? things.map((t) => (t.id === held.id ? { ...t, ...held } : t)) : things), [things, held])
+  // A roof fits the grown plants, so it only changes when someone moves, not every time they grow a little.
+  const places = JSON.stringify(plants.map(({ id, species, x, z, tall, wide }) => ({ id, species, x, z, tall, wide })))
+  const shelters = useMemo(() => sheltersOf(standingThings, JSON.parse(places), beds), [standingThings, places, beds])
+  const cuts = useMemo(() => new Map((JSON.parse(places) as PlantState[]).flatMap((p): [string, Cut][] => { const cut = cutFor(p, shelters); return cut ? [[p.id, cut]] : [] })), [places, shelters])
   const standing = useMemo(() => plantForest(beds, innerWidth < 900), [beds])
   // Only move the seat when the view or the plant changes, not every week.
   const picked = shot === 'eye' || close ? (byId.get(selected ?? '') ?? plants.toSorted((a, b) => heightOf(b) - heightOf(a))[0]) : undefined
@@ -195,7 +205,7 @@ export function Scene(props: SceneProps) {
             <CameraRig seat={seat} beds={beds} plants={plants} still={shot === 'hero'} onAway={setAway} onMoved={learnt} onHome={goHome} />
           </>
         ) : <Flyer seat={seat} beds={beds} canMove={shot === 'fly'} />}
-        <Weather weather={weather} beds={beds} standing={standing} dry={parched} hour={hour} latitude={latitude} shower={props.shower ?? false} night={props.asleep ?? false} quick={props.quick ?? false} />
+        <Weather weather={weather} beds={beds} standing={standing} shelters={shelters} dry={parched} hour={hour} latitude={latitude} shower={props.shower ?? false} night={props.asleep ?? false} quick={props.quick ?? false} />
         <Backdrop night={props.asleep ?? false} clear={weather.clear ?? 1} gloomy={weather.rain > 60 || Boolean(weather.hail)} />
         <Beds beds={beds} dry={dried.soil} />
         <Lawn beds={beds} standing={standing} weather={weather} dry={dried.lawn} night={props.asleep ?? false} state={props.lawn} board={board} onSelect={props.lawn && !working && orbit ? () => props.onSelect(LAWN_ID) : undefined} />
@@ -206,19 +216,20 @@ export function Scene(props: SceneProps) {
         <WetSoil plants={plants} beds={beds} />
         <Suspense fallback={null}>
           <Sprinklers
-            sprinklers={sprinklers} beds={beds} runs={props.runs ?? NONE} weather={weather} selected={selected} locked={working || !orbit}
+            sprinklers={sprinklers} beds={beds} shelters={shelters} runs={props.runs ?? NONE} weather={weather} selected={selected} locked={working || !orbit}
             showReach={wet} board={board} onSelect={props.onSelect} onMove={(id, to) => props.onMoveProp?.(id, to)}
           />
+          <Roofs shelters={shelters} />
           <Things
-            things={things} beds={beds} selected={selected} locked={working || !orbit} night={props.asleep ?? false}
-            onSelect={props.onSelect} onMove={(id, to) => props.onMoveProp?.(id, to)}
+            things={standingThings} beds={beds} selected={selected} locked={working || !orbit} night={props.asleep ?? false}
+            onSelect={props.onSelect} onMove={(id, to) => props.onMoveProp?.(id, to)} onHold={(id, at) => setHeld(at && { id, x: Math.round(at.x * 40) / 40, z: Math.round(at.z * 40) / 40 })}
           />
         </Suspense>
         {/* You can't see yourself through your own eyes. */}
         {plants.filter((p) => p !== rider).map((p) => (
           <Safe key={p.id}><Suspense fallback={null}>
             <Plant
-              plant={p} beds={beds} selected={p.id === selected} board={board} wind={weather.wind ?? 0} dry={dried.soil}
+              plant={p} cut={cuts.get(p.id) ?? null} beds={beds} selected={p.id === selected} board={board} wind={weather.wind ?? 0} dry={dried.soil}
               asleep={props.asleep ?? false} dancing={props.dancing ?? false} locked={working}
               onSelect={() => props.onSelect(p.id)} onVisit={orbit && shot !== 'hero' ? () => visit(p.id) : undefined} onSay={(t) => props.onSay(p.id, t)} onSecret={props.onSecret}
               onMove={props.onMove && orbit ? ((to) => props.onMove!(p.id, to)) : undefined}
@@ -233,11 +244,11 @@ export function Scene(props: SceneProps) {
         <PointedAt plants={plants} />
         {wet && !props.aiming && tool.do !== 'sprinkler' && <NeedRings plants={plants} />}
         {tool.do !== 'look' && <GroundTool tool={tool} beds={beds} plants={plants} things={things} weather={weather} onUse={use} onAim={setAim} />}
-        {!props.asleep && <Visitors plants={plants} weather={weather} />}
+        {!props.asleep && <Visitors plants={plants} shelters={shelters} weather={weather} />}
         {(weather.clear ?? 1) < 0.85 && <Sparks />}
         {props.asleep && weather.rain < 40 && !weather.hail && <Fireflies plants={plants} />}
         <Bursts />
-        <WateringCan />
+        <WateringCan plants={plants} shelters={shelters} />
         <Storm weather={weather} />
         <LabelMover board={board} top={shot === 'hero' ? 0 : wide() ? 82 : 176} />
       </Canvas>

@@ -4,7 +4,7 @@ import { SPECIES } from './species.ts'
 import { SEASON, seasonEnd } from './season.ts'
 import { bestSpot } from './spot.ts'
 import { SPRINKLERS, reaches } from './sprinklers.ts'
-import { NO_SHELTER, THINGS } from './things.ts'
+import { NO_SHELTER, THINGS, clearOf } from './things.ts'
 import { isActive } from './trouble.ts'
 import type { GardenConfig, PlantSpec, PlantState, Position, Season, SpeciesId, Sprinkler, Thing, ThingKind, Watering, WeatherWeek } from './types.ts'
 
@@ -126,7 +126,11 @@ export function ideasFor({ layout, beds, config, season, weather, week, year }: 
     const chosen = groups(bare, THINGS[kind].reach!).slice(0, most)
     if (!chosen.length) return
     const added: Thing[] = []
-    for (const g of chosen) added.push({ id: nextId(kind, [...things, ...added]), kind, ...middle(g) })
+    for (const g of chosen) {
+      // It has to stay out of the plants and still reach everyone it is for.
+      const at = clearOf(kind, middle(g), layout)
+      added.push({ id: nextId(kind, [...things, ...added]), kind, ...(g.every((p) => Math.hypot(p.x - at.x, p.z - at.z) <= THINGS[kind].reach!) ? at : middle(g)) })
+    }
     ideas.push({ id: `${kind} ${chosen.flat().map((p) => p.id)}`, kind, helps: names(chosen.flat()), change: { things: [...things, ...added] } })
   }
   if (thirsty.length) shelter('mulch', thirsty, 4)

@@ -1,4 +1,5 @@
 import { Loader } from 'lucide-react'
+import { CAN, kilos } from '../sim/everyday.ts'
 import type { Rescue } from '../sim/rescue.ts'
 import { ideaText } from '../story.ts'
 import { IdeaIcon } from './ToDo.tsx'
@@ -39,7 +40,8 @@ export function SaveThem({ rescue, names, start, onSave }: { rescue: Rescue | nu
         })}
       </ol>
       <p className="gain">
-        {before.dies} die to <strong>{after.dies}</strong>, harvest {Math.round(before.harvest)}% to <strong>{Math.round(after.harvest)}%</strong>, water {Math.round(before.litres)} L to {Math.round(after.litres)} L a week
+        {before.dies} die to <strong>{after.dies}</strong>, harvest {Math.round(before.harvest)}% to <strong>{Math.round(after.harvest)}%</strong>, water {Math.round(before.litres)} L to {Math.round(after.litres)} L a week.
+        {after.food > 0.05 && ` That’s ${kilos(before.food)} of food to ${kilos(after.food)}, with ${Math.round(before.litres / CAN)} watering cans a week to ${Math.round(after.litres / CAN)}.`}
       </p>
       <button type="button" className="button strong" onClick={onSave}>{saves > 0 ? `Save ${saves === before.dies ? plants(saves) : whole(saves, before.dies)}` : 'Do it'}</button>
       {after.dies > 0 && <p>We found nothing that saves the other {after.dies === 1 ? 'one' : after.dies}.</p>}

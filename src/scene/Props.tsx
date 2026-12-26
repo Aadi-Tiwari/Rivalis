@@ -7,6 +7,8 @@ import type { Bed } from '../sim/beds.ts'
 import type { Position, Sprinkler, SprinklerKind, Thing, ThingKind, WeatherWeek } from '../sim/types.ts'
 import { LAWN, groundAt } from './ground.ts'
 import { pin, type LabelBoard } from './labels.tsx'
+import { cutFor, cutting, type Cut } from './cut.ts'
+import type { Shelters } from './roofs.ts'
 import { Movable } from './Movable.tsx'
 
 const URL = '/models/props.glb'
@@ -54,13 +56,14 @@ function Model({ name, lit }: { name: string; lit?: boolean }) {
   )
 }
 
-export function Things({ things, beds, selected, locked, night, onSelect, onMove }: {
+export function Things({ things, beds, selected, locked, night, onSelect, onMove, onHold }: {
   things: Thing[]; beds: Bed[]; selected: string | null; locked: boolean; night: boolean
-  onSelect: (id: string) => void; onMove: (id: string, to: Position) => void
+  onSelect: (id: string) => void; onMove: (id: string, to: Position) => void; onHold: (id: string, at: Position | null) => void
 }) {
   return things.map((t) => (
-    <Movable key={t.id} at={t} beds={beds} size={SIZES[t.kind]} locked={locked} onSelect={() => onSelect(t.id)} onMove={(to) => onMove(t.id, to)}>
-      <Model name={t.kind} lit={night} />
+    <Movable key={t.id} at={t} beds={beds} size={SIZES[t.kind]} locked={locked} onSelect={() => onSelect(t.id)} onMove={(to) => onMove(t.id, to)} onHold={(at) => onHold(t.id, at)}>
+      {/* Covers and sails that touch are one roof, so those are drawn together in Shelters.tsx. */}
+      {t.kind !== 'cover' && t.kind !== 'shade' && <Model name={t.kind} lit={night} />}
       {t.id === selected && <Ring radius={Math.max(SIZES[t.kind][0], SIZES[t.kind][2]) / 2 + 0.06} />}
     </Movable>
   ))
@@ -123,8 +126,8 @@ const BLUR = 0.055
 const HEAD: Record<SprinklerKind, number> = { rotor: 0.27, spray: 0.12, hose: 0.03, olla: 0.02 }
 
 /** Drops in the air. They fly as far as the sprinkler reaches, so what you see is what the garden gets. */
-function Spray({ sprinkler: s, ran, wind, spin, drop }: {
-  sprinkler: Sprinkler; ran: number; wind: number; spin: React.RefObject<Object3D | undefined>; drop: number
+function Spray({ sprinkler: s, ran, wind, spin, drop, cut }: {
+  sprinkler: Sprinkler; ran: number; wind: number; spin: React.RefObject<Object3D | undefined>; drop: number; cut: Cut | null
 }) {
   const drops = useRef<InstancedMesh>(null)
   const count = MOTION && ran > 0.05 ? Math.round(MathUtils.clamp(60 + ran * 6, 60, DROPS)) : 0
@@ -173,17 +176,20 @@ function Spray({ sprinkler: s, ran, wind, spin, drop }: {
   return (
     <instancedMesh ref={drops} args={[undefined, undefined, DROPS]} frustumCulled={false}>
       <sphereGeometry args={[1, 8, 6]} />
-      <meshStandardMaterial color="#f2faff" emissive="#9fd0f5" emissiveIntensity={0.5} roughness={0.05} transparent opacity={0.72} depthWrite={false} />
+      <meshStandardMaterial
+        key={cut?.key} color="#f2faff" emissive="#9fd0f5" emissiveIntensity={0.5} roughness={0.05} transparent opacity={0.72} depthWrite={false}
+        {...(cut && { onBeforeCompile: (shader) => cutting(shader, cut), customProgramCacheKey: () => 'spray cut' })}
+      />
     </instancedMesh>
   )
 }
 
-function SprinklerModel({ sprinkler: s, ran, wind, onBed }: { sprinkler: Sprinkler; ran: number; wind: number; onBed: boolean }) {
+function SprinklerModel({ sprinkler: s, ran, wind, onBed, cut }: { sprinkler: Sprinkler; ran: number; wind: number; onBed: boolean; cut: Cut | null }) {
   const spin = useRef<Object3D | undefined>(undefined)
   return (
     <group rotation-y={s.turn ?? 0}>
       {s.kind === 'hose' ? <Hose reach={s.reach} /> : <Head kind={s.kind} spin={spin} />}
-      {s.kind !== 'olla' && <Spray sprinkler={s} ran={ran} wind={wind} spin={spin} drop={onBed ? 0 : LAWN} />}
+      {s.kind !== 'olla' && <Spray sprinkler={s} ran={ran} wind={wind} spin={spin} drop={onBed ? 0 : LAWN} cut={cut} />}
     </group>
   )
 }
@@ -193,8 +199,8 @@ function Head({ kind, spin }: { kind: SprinklerKind; spin: React.RefObject<Objec
   return <primitive object={model} ref={(g: Group | null) => { spin.current = g?.getObjectByName(`${kind}_spin`) }} />
 }
 
-export function Sprinklers({ sprinklers, beds, runs, weather, selected, locked, showReach, board, onSelect, onMove }: {
-  sprinklers: Sprinkler[]; beds: Bed[]; runs: Record<string, number>; weather: WeatherWeek; selected: string | null; locked: boolean; showReach: boolean; board: LabelBoard
+export function Sprinklers({ sprinklers, beds, shelters, runs, weather, selected, locked, showReach, board, onSelect, onMove }: {
+  sprinklers: Sprinkler[]; beds: Bed[]; shelters: Shelters; runs: Record<string, number>; weather: WeatherWeek; selected: string | null; locked: boolean; showReach: boolean; board: LabelBoard
   onSelect: (id: string) => void; onMove: (id: string, to: Position) => void
 }) {
   return sprinklers.map((s) => (
@@ -202,7 +208,7 @@ export function Sprinklers({ sprinklers, beds, runs, weather, selected, locked, 
       key={s.id} at={s} beds={beds} locked={locked} size={s.kind === 'hose' ? [Math.min(0.6, s.reach), 0.09, 0.2] : SIZES[s.kind]}
       onSelect={() => onSelect(s.id)} onMove={(to) => onMove(s.id, to)}
     >
-      <SprinklerModel sprinkler={s} ran={runs[s.id] ?? 0} wind={weather.wind ?? 0} onBed={groundAt(s, beds) === 0} />
+      <SprinklerModel sprinkler={s} ran={runs[s.id] ?? 0} wind={weather.wind ?? 0} onBed={groundAt(s, beds) === 0} cut={cutFor(s, shelters)} />
       <object3D ref={pin(board.points, s.id)} position-y={0.36} />
       {(showReach || s.id === selected) && <group rotation-y={s.turn ?? 0}><Reach kind={s.kind} reach={s.reach} strong={s.id === selected} /></group>}
     </Movable>

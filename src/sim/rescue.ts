@@ -2,12 +2,13 @@
 // and stops when nobody dies or nothing helps any more.
 import { harvestOf, ideasFor, type Change, type Idea } from './advice.ts'
 import type { Bed } from './beds.ts'
+import { foodIn } from './everyday.ts'
 import { SEASON } from './season.ts'
 import { troubledWeather } from './trouble.ts'
 import { pouredIn, withChange, type PlayJob, type Plot } from './tryout.ts'
 import type { GardenConfig, Hose, Season } from './types.ts'
 
-export interface Toll { dies: number; harvest: number; litres: number }
+export interface Toll { dies: number; harvest: number; /** Kilos. */ food: number; litres: number }
 export interface Rescue {
   steps: Idea[]
   /** All the steps together. */
@@ -27,7 +28,7 @@ const WORTH_IT = 2
 const lost = (s: Season) => s.weeks.at(-1)!.plants.filter((p) => !p.alive).length
 /** Being alive counts for half as much as a full harvest. */
 const worth = (s: Season) => harvestOf(s) + 50 * (1 - lost(s) / s.layout.length)
-export const tollOf = (s: Season): Toll => ({ dies: lost(s), harvest: harvestOf(s), litres: pouredIn(s) })
+export const tollOf = (s: Season): Toll => ({ dies: lost(s), harvest: harvestOf(s), food: foodIn(s), litres: pouredIn(s) })
 
 const toHarvest = (c: GardenConfig): GardenConfig => ({ ...c, weather: c.weather.slice(0, SEASON), typical: c.typical.slice(0, SEASON) })
 

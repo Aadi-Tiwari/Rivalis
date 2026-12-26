@@ -3,6 +3,7 @@ import { MORE_BEDS, inBed, type Bed } from './sim/beds.ts'
 import { SPECIES } from './sim/species.ts'
 import { bestSpot } from './sim/spot.ts'
 import { SPRINKLERS, coverBeds } from './sim/sprinklers.ts'
+import { clearOf } from './sim/things.ts'
 import type { PlantSpec, Position, Sprinkler, SpeciesId, SprinklerKind, Thing, ThingKind, Watering } from './sim/types.ts'
 import type { Garden } from './store.ts'
 import { updateGarden } from './store.ts'
@@ -34,13 +35,13 @@ export const coverWithSprinklers = (garden: Garden) => water(garden, { sprinkler
 export const changeSprinkler = (garden: Garden, id: string, change: Partial<Sprinkler>) =>
   water(garden, { sprinklers: garden.watering.sprinklers.map((s) => (s.id === id ? { ...s, ...change } : s)) })
 
-export function addThing(garden: Garden, kind: ThingKind, spot: Position): string {
-  const thing: Thing = { id: nextId(kind, garden.things), kind, ...spot }
+export function addThing(garden: Garden, layout: PlantSpec[], kind: ThingKind, spot: Position): string {
+  const thing: Thing = { id: nextId(kind, garden.things), kind, ...clearOf(kind, spot, layout) }
   updateGarden({ things: [...garden.things, thing] })
   return thing.id
 }
-export const moveThing = (garden: Garden, id: string, to: Position) =>
-  updateGarden({ things: garden.things.map((t) => (t.id === id ? { ...t, ...to } : t)) })
+export const moveThing = (garden: Garden, layout: PlantSpec[], id: string, to: Position) =>
+  updateGarden({ things: garden.things.map((t) => (t.id === id ? { ...t, ...clearOf(t.kind, to, layout) } : t)) })
 
 export function removeAny(garden: Garden, layout: PlantSpec[], id: string) {
   if (garden.things.some((t) => t.id === id)) updateGarden({ things: garden.things.filter((t) => t.id !== id) })

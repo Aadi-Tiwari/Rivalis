@@ -1,6 +1,6 @@
 import { memo, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { DropdownMenu, Popover } from 'radix-ui'
-import { ChevronLeft, ChevronRight, Pause, Play, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Pause, Play, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import type { Death } from '../sim/days.ts'
 import { SEASON } from '../sim/season.ts'
 import { TROUBLES, howBad, isOn, lasting } from '../sim/trouble.ts'
@@ -35,6 +35,8 @@ interface Props {
   shown: Season
   same: Season
   deaths: Death[]
+  /** Plants that died here before the last change, and don’t any more. */
+  saved: Death[]
   names: Record<string, string>
   onDeath: (d: Death) => void
   troubles: Trouble[]
@@ -164,7 +166,7 @@ function clusters(deaths: Death[], room: number): Death[][] {
 }
 
 export function Timeline(props: Props) {
-  const { start, time, onTime, playing, onPlay, speed, onSpeed, now, known, weather, shown, same, deaths, names, onDeath, troubles, onTroubles, open, onOpen } = props
+  const { start, time, onTime, playing, onPlay, speed, onSpeed, now, known, weather, shown, same, deaths, saved, names, onDeath, troubles, onTroubles, open, onOpen } = props
   const days = weather.length * 7
   const last = days - 1 / 24
   const [zoom, setZoom] = useState(0)
@@ -283,6 +285,13 @@ export function Timeline(props: Props) {
               title={`${group.slice(0, 6).map((d) => `${names[d.id]} dies ${momentOf(d, start)}`).join('\n')}${group.length > 6 ? `\nand ${group.length - 6} more` : ''}`}
               aria-label={`${group.length > 1 ? `${group.length} plants die, first ${names[group[0].id]}` : `${names[group[0].id]} dies`}, ${momentOf(group[0], start)}. Go there.`}
             >{group.length > 1 ? group.length : <X size={11} strokeWidth={3.5} />}</button>
+          ))}
+          {clusters(saved, 13 / perDay).map((group) => (
+            <button
+              key={group[0].id} type="button" className="death" data-saved="true" style={{ left: left(group[0].time) }} onClick={() => go(group[0].time)}
+              title={`${group.slice(0, 6).map((d) => `${names[d.id]} died ${momentOf(d, start)}. Not any more.`).join('\n')}${group.length > 6 ? `\nand ${group.length - 6} more` : ''}`}
+              aria-label={`${group.length > 1 ? `${group.length} plants` : names[group[0].id]} saved here, ${momentOf(group[0], start)}. Go there.`}
+            >{group.length > 1 ? group.length : <Check size={11} strokeWidth={3.5} />}</button>
           ))}
           <div className="troubles">
             {troubles.map((t, i) => (

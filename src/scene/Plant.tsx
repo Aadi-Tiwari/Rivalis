@@ -6,6 +6,7 @@ import { MOTION } from '../motion.ts'
 import { FED_UP, type Secret } from '../secrets.ts'
 import { insideBeds, type Bed } from '../sim/beds.ts'
 import { heightOf, radiusOf } from '../sim/sun.ts'
+import { useCut, type Cut } from './cut.ts'
 import type { PlantState, Position } from '../sim/types.ts'
 import { blow, buildFrom, shape } from './build.ts'
 import { touch } from './CameraRig.tsx'
@@ -35,6 +36,8 @@ interface Face { eyes: Object3D[]; lids: Object3D[]; happy?: Object3D; worried?:
 
 export interface PlantProps {
   plant: PlantState
+  /** Where its leaves have to stop, next to a tunnel or a windbreak. */
+  cut: Cut | null
   beds: Bed[]
   selected: boolean
   board: LabelBoard
@@ -57,7 +60,7 @@ const face = new Vector3()
 const target = new Vector3()
 const hit = new Vector3()
 
-export function Plant({ plant, beds, selected, board, wind, dry, asleep, dancing, locked, onSelect, onVisit, onMove, onSay, onSecret }: PlantProps) {
+export function Plant({ plant, cut, beds, selected, board, wind, dry, asleep, dancing, locked, onSelect, onVisit, onMove, onSay, onSecret }: PlantProps) {
   const { scene } = useGLTF(modelUrl(shownAs(plant)))
   const controls = useThree((s) => s.controls) as { enabled: boolean } | null
   const root = useRef<Group>(null)
@@ -94,6 +97,8 @@ export function Plant({ plant, beds, selected, board, wind, dry, asleep, dancing
     if (ring) ring.material = (ring.material as MeshStandardMaterial).clone()
     return { model: copy, parts: found, eyeSpots: spots, height, tops, ring }
   }, [scene, shown, look, build])
+
+  useCut(model, cut)
 
   const tall = look === 'wilt' ? height * Math.max(0.3, plant.size) * build.tall : heightOf(plant) * 1.08 * build.tall
   const scale = tall / height

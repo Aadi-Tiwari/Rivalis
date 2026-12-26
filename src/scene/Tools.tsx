@@ -8,7 +8,7 @@ import { SPECIES } from '../sim/species.ts'
 import { gapAt } from '../sim/spot.ts'
 import { SPRINKLERS, coverage } from '../sim/sprinklers.ts'
 import { radiusOf } from '../sim/sun.ts'
-import { THINGS } from '../sim/things.ts'
+import { THINGS, clearOf } from '../sim/things.ts'
 import type { PlantState, Position, SpeciesId, Thing, WeatherWeek } from '../sim/types.ts'
 import { waterNeed } from '../story.ts'
 import type { Tool } from '../ui/tools.ts'
@@ -16,7 +16,9 @@ import { LAWN, groundAt, insideYard, yardOf } from './ground.ts'
 import { hot } from './labels.tsx'
 import { modelUrl } from './models.ts'
 import { PropGhost, Reach, Ring } from './Props.tsx'
+import { sheltersOf } from './roofs.ts'
 import { Safe } from './Safe.tsx'
+import { Roofs } from './Shelters.tsx'
 
 const GOOD = '#ffffff'
 const TIGHT = '#ff5a36'
@@ -64,6 +66,7 @@ export function GroundTool({ tool, beds, plants, things, weather, onUse, onAim }
 
   const reached = !spot ? {} : tool.do === 'pour' ? pourAt(plants, spot, tool.litres).to
     : tool.do === 'sprinkler' ? coverage({ id: '?', kind: tool.kind, reach: SPRINKLERS[tool.kind].reach, litres: 0, ...spot }, plants, weather).to : {}
+  const roof = spot && tool.do === 'thing' && (tool.kind === 'cover' || tool.kind === 'shade') ? sheltersOf([...things, { id: '?', kind: tool.kind, ...spot }], plants, beds) : null
   const helps = tool.do === 'thing' ? THINGS[tool.kind].reach : undefined
   const taken = spot && tool.do === 'thing' && things.some((t) => Math.hypot(t.x - spot.x, t.z - spot.z) < 0.35)
   const lit = plants.filter((p) => (reached[p.id] ?? 0) > 0.005 || (spot && helps && Math.hypot(p.x - spot.x, p.z - spot.z) <= helps))
@@ -73,7 +76,8 @@ export function GroundTool({ tool, beds, plants, things, weather, onUse, onAim }
       key={key} rotation-x={-Math.PI / 2} position={[x, y, z]}
       onPointerMove={(e) => {
         e.stopPropagation()
-        aim(insideYard({ x: Math.round(e.point.x * 50) / 50, z: Math.round(e.point.z * 50) / 50 }, beds))
+        const at = insideYard({ x: Math.round(e.point.x * 50) / 50, z: Math.round(e.point.z * 50) / 50 }, beds)
+        aim(tool.do === 'thing' ? clearOf(tool.kind, at, plants) : at)
       }}
       onPointerOut={() => aim(null)}
       onClick={(e) => { e.stopPropagation(); if (e.delta < 6) onUse(insideYard({ x: e.point.x, z: e.point.z }, beds)) }}
@@ -91,7 +95,7 @@ export function GroundTool({ tool, beds, plants, things, weather, onUse, onAim }
         <group position={[spot.x, groundAt(spot, beds), spot.z]}>
           <Safe key={tool.do === 'plant' ? tool.species : tool.do}><Suspense fallback={null}>
             {tool.do === 'plant' && <GhostPlant species={tool.species} />}
-            {(tool.do === 'sprinkler' || tool.do === 'thing') && <Ghostly key={tool.kind}><PropGhost name={tool.kind} /></Ghostly>}
+            {(tool.do === 'sprinkler' || (tool.do === 'thing' && !roof)) && <Ghostly key={tool.kind}><PropGhost name={tool.kind} /></Ghostly>}
           </Suspense></Safe>
           {tool.do === 'plant' && <Ring radius={SPECIES[tool.species].maxRadius} color={gapAt(spot, tool.species, plants) < 0 ? TIGHT : GOOD} />}
           {tool.do === 'pour' && (
@@ -105,6 +109,7 @@ export function GroundTool({ tool, beds, plants, things, weather, onUse, onAim }
           {taken && <Ring radius={0.3} color={TIGHT} />}
         </group>
       )}
+      {roof && <Safe><Suspense fallback={null}><Ghostly><Roofs shelters={roof} only="?" /></Ghostly></Suspense></Safe>}
       {lit.map((p) => (
         <mesh key={p.id} rotation-x={-Math.PI / 2} position={[p.x, 0.04, p.z]} renderOrder={3}>
           <ringGeometry args={[Math.max(0.1, rootRadius(p)), Math.max(0.1, rootRadius(p)) + 0.035, 40]} />

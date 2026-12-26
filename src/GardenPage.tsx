@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { harvestOf, type Change } from './sim/advice.ts'
 import { deathsIn, plantsAt, type Death } from './sim/days.ts'
 import { rivalries, type Rivalry } from './sim/rivals.ts'
@@ -22,7 +22,9 @@ import { LAWN_ID, growLawn, justEnough, lawnArea, withLawn } from './sim/lawn.ts
 import { sunAt } from './sim/sun.ts'
 import { troubledWeather, waterAt, weatherOn } from './sim/trouble.ts'
 import type { GardenConfig, Hose, Position, TroubleKind } from './sim/types.ts'
-import { DEMO, redo, undo, updateGarden, useGarden } from './store.ts'
+import { MOTION } from './motion.ts'
+import { replaySpeed, revivedAt, savedFrom, startReplay, type Replay, type Was } from './replay.ts'
+import { DEMO, currentGarden, redo, undo, updateGarden, useGarden } from './store.ts'
 import { dayName, hourName, namesOf, whyLost } from './story.ts'
 import { AgentPanel } from './ui/AgentPanel.tsx'
 import { Arrival } from './ui/Arrival.tsx'
@@ -30,6 +32,7 @@ import { SprinklerPanel, ThingPanel } from './ui/Inspector.tsx'
 import { Losses } from './ui/Losses.tsx'
 import { Everyone } from './ui/Everyone.tsx'
 import { Overview } from './ui/Overview.tsx'
+import { Difference, ReplayBar } from './ui/Replay.tsx'
 import { Alarm, SaveThem, savedBy } from './ui/SaveThem.tsx'
 import { NextSteps, Rivals } from './ui/ToDo.tsx'
 import { WaterPlan } from './ui/WaterPlan.tsx'
@@ -52,6 +55,8 @@ const DUSK = -0.06
 const LAST = WEEKS * 7 - 1 / 24
 /** The clock moves this often while it plays, in milliseconds. */
 const TICK = 250
+/** The same while it winds back to where a replay starts. */
+const WIND = 40
 const LOOK: Tool = { do: 'look' }
 const HOSES: Record<Mode, Hose> = { plants: AGENTS, you: 'manual', same: 'equal' }
 /** What the panels take up, in pixels. */
@@ -71,9 +76,15 @@ export default function GardenPage() {
   const [editing, setEditing] = useState<number | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [speech, setSpeech] = useState<{ id: string; text: string } | null>(null)
-  const [news, setNews] = useState<string | null>(null)
+  /** What just happened. Only true until the garden changes again, by an undo for example. */
+  const [told, setNews] = useState<{ text: string; garden: typeof garden } | null>(null)
+  const news = told?.garden === garden ? told.text : null
+  const say = (text: string) => setNews({ text, garden: currentGarden() })
   const [read, setRead] = useState<string | null>(null)
   const [rival, setRival] = useState<Rivalry | null>(null)
+  const [kept, setReplay] = useState<Replay | null>(null)
+  /** Plants that were dead a moment ago and are not any more, and the season they died in. */
+  const [revived, setRevived] = useState<{ n: number; was: Was; garden: typeof garden } | null>(null)
   const { asleep, party, toast, discover } = useSecrets()
 
   const config = useMemo<GardenConfig | null>(() => climate && {
@@ -93,14 +104,32 @@ export default function GardenPage() {
   const time = picked ?? (garden.startedOn === null ? OPENS : Math.max(0, climate?.now ?? 0)) + MORNING
   const [day, hour] = [Math.floor(time), (time % 1) * 24]
   const week = Math.floor(day / 7)
-  const running = playing && time < LAST
+  const mode: Mode = comparing ? 'same' : garden.watering.control === 'manual' ? 'you' : 'plants'
+  const replay = kept?.garden === garden && kept.mode === mode ? kept : null
+  const running = (playing && time < LAST) || replay?.stage === 'play'
   /** Too quick to see each night, so the sun just sweeps over. */
   const quick = running && speed >= 1
   useEffect(() => {
     if (!running) return
-    const tick = setTimeout(() => setTime(Math.min(LAST, time + (speed * TICK) / 1000)), TICK)
+    const tick = setTimeout(() => {
+      if (replay?.stage !== 'play') return setTime(Math.min(LAST, time + (speed * TICK) / 1000))
+      setTime(Math.min(replay.to, time + (replaySpeed(replay) * TICK) / 1000))
+      if (time >= replay.to) setReplay({ ...replay, stage: 'rest' })
+    }, TICK)
     return () => clearTimeout(tick)
-  }, [running, time, speed])
+  }, [running, time, speed, replay])
+  // Winds to where the replay starts, and waits there until the new season is worked out.
+  const ready = replay !== null && outcome !== replay.was.outcome && !busy
+  useEffect(() => {
+    if (replay?.stage !== 'seek') return
+    const gap = replay.from - time
+    if (Math.abs(gap) < 0.01 && !ready) return
+    const tick = setTimeout(() => {
+      if (Math.abs(gap) < 0.01) setReplay({ ...replay, stage: 'play' })
+      else setTime(MOTION && Math.abs(gap) > 0.6 ? time + Math.sign(gap) * Math.max(0.6, Math.abs(gap) * 0.12) : replay.from)
+    }, WIND)
+    return () => clearTimeout(tick)
+  }, [replay, time, ready])
   useEffect(() => {
     if (!speech) return
     const done = setTimeout(() => setSpeech(null), 3800)
@@ -108,18 +137,30 @@ export default function GardenPage() {
   }, [speech])
 
   useEffect(() => {
-    if (!news) return
+    if (!told) return
     const done = setTimeout(() => setNews(null), 9000)
     return () => clearTimeout(done)
-  }, [news])
+  }, [told])
 
-  const mode: Mode = comparing ? 'same' : garden.watering.control === 'manual' ? 'you' : 'plants'
   const layout = outcome?.[mode].layout ?? garden.plants
-  const season = outcome?.[mode]
-  const asked = useMemo(() => (season && config && weather ? { season, config, weather, beds: garden.beds, week, hose: HOSES[mode], canWait: garden.startedOn !== null && !garden.troubles.length } : null), [season, config, weather, garden.beds, week, mode, garden.startedOn, garden.troubles])
+  /** The season from before the change, while the replay shows that one. */
+  const past = replay && (replay.stage === 'seek' || replay.side === 'without') ? replay.was : null
+  const season = past?.season ?? outcome?.[mode]
+  const asked = useMemo(() => (!past && season && config && weather ? { season, config, weather, beds: garden.beds, week, hose: HOSES[mode], canWait: garden.startedOn !== null && !garden.troubles.length } : null), [past, season, config, weather, garden.beds, week, mode, garden.startedOn, garden.troubles])
   const rescue = useRescue(asked, !busy)
-  const setting = useMemo(() => weather && { latitude: garden.latitude, weather, things: garden.things }, [weather, garden.latitude, garden.things])
+  const setting = useMemo(() => past?.setting ?? (weather && { latitude: garden.latitude, weather, things: garden.things }), [past, weather, garden.latitude, garden.things])
   const deaths = useMemo(() => (season && setting ? deathsIn(season, setting) : []), [season, setting])
+  const saved = useMemo(() => (replay && !past ? savedFrom(replay.was.deaths, deaths) : []), [replay, past, deaths])
+  // Any change counts from planting day, so a plant can be dead one moment and fine the next. That needs a word.
+  const seen = useRef<{ was: Was; mode: Mode } | null>(null)
+  const notice = useEffectEvent((now: Was) => {
+    const before = seen.current
+    seen.current = { was: now, mode }
+    if (!before || before.was.outcome === now.outcome || before.mode !== mode || replay || before.was.garden.startedOn !== garden.startedOn) return
+    const n = revivedAt(time, before.was.deaths, now.deaths, now.season.layout)
+    setRevived(n ? { n, was: before.was, garden } : null)
+  })
+  useEffect(() => { if (outcome && season && setting && !past && !busy) notice({ garden, outcome, season, setting, deaths }) }, [garden, outcome, season, setting, deaths, past, busy])
   const dying = deaths.filter((d) => d.week < SEASON).length
   /** Saving plants comes first. Other ideas wait until nobody is dying, or the harvest is in. */
   const saving = dying > 0 && week < SEASON
@@ -134,8 +175,9 @@ export default function GardenPage() {
     if (next && view !== 'garden' && view !== 'water') setView('garden')
   }
   const drop = () => { setTool(LOOK); setDrawer(null) }
-  const play = () => { if (!running && time >= LAST) setTime(0); setPlaying(!running) }
-  const remove = (id: string) => { removeAny(garden, layout, id); setSelected(null); setNews('Removed.') }
+  const pause = () => { if (replay?.stage === 'play') setReplay({ ...replay, stage: 'rest' }) }
+  const play = () => { if (!running && time >= LAST) setTime(0); setPlaying(!running); pause() }
+  const remove = (id: string) => { removeAny(garden, layout, id); setSelected(null); say('Removed.') }
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement) return
@@ -174,12 +216,16 @@ export default function GardenPage() {
   const you = mode === 'you'
   const start = garden.startedOn ?? DEMO_START
   const began = new Date(start)
-  const goTo = (to: number) => { setPlaying(false); setTime(to) }
+  const goTo = (to: number) => { setPlaying(false); setTime(to); if (replay) setReplay({ ...replay, stage: 'rest' }) }
+  const watch = (was: Was) => { setPlaying(false); setSelected(null); setRevived(null); setReplay(startReplay(was, currentGarden(), mode, time, climate.now)) }
+  /** It says so when the replay passes the hour it died last time. */
+  const spared = replay?.stage === 'play' ? saved.findLast((d) => d.time <= time && time - d.time < replaySpeed(replay) * 2.2) : undefined
+  const { things, watering } = past?.garden ?? garden
   const showDeath = (d: Death) => { goTo(Math.min(LAST, d.time + 1 / 24)); setSelected(d.id) }
 
   // Planting something does not water it. Say so when no sprinkler gets there.
   const warnIfDry = (spot: Position) => {
-    if (!byHand && !sprinklers.some((s) => reaches(s, spot))) setNews('No sprinkler reaches that spot. Move one closer, or water it by hand.')
+    if (!byHand && !sprinklers.some((s) => reaches(s, spot))) say('No sprinkler reaches that spot. Move one closer, or water it by hand.')
   }
   const use = (spot: Position) => {
     if (tool.do === 'pour') updateGarden({ pours: [...garden.pours, { week, litres: tool.litres, ...spot }] })
@@ -188,7 +234,7 @@ export default function GardenPage() {
       warnIfDry(spot)
     }
     else if (tool.do === 'sprinkler') { setSelected(addSprinkler(garden, tool.kind, spot)); setTool(LOOK) }
-    else if (tool.do === 'thing') { setSelected(addThing(garden, tool.kind, spot)); setTool(LOOK) }
+    else if (tool.do === 'thing') { setSelected(addThing(garden, layout, tool.kind, spot)); setTool(LOOK) }
   }
   const setMode = (m: Mode) => {
     setComparing(m === 'same')
@@ -214,10 +260,13 @@ export default function GardenPage() {
   }
   const save = () => {
     if (!rescue) return
+    const was: Was = { garden, outcome, season, setting, deaths }
     apply(rescue.change)
     setSelected(null)
-    const { after } = rescue, saved = savedBy(rescue)
-    setNews(after.dies ? `Saved ${saved} plants. ${after.dies} still won’t make it.` : 'Done. Everyone makes it to the harvest now.')
+    // Planting later is a different summer, so there are no same days to show again.
+    if (!rescue.change.later) watch(was)
+    const { after } = rescue
+    say(after.dies ? `Saved ${savedBy(rescue)} plants. ${after.dies} still won’t make it.` : 'Done. Everyone makes it to the harvest now.')
   }
 
   return (
@@ -228,23 +277,23 @@ export default function GardenPage() {
         ) : <Scene
           shot={view === 'photo' ? 'garden' : view} beds={garden.beds} plants={result.plants} names={names} litres={result.litres} flows={result.flows}
           weather={sky} lawn={lawn.weeks[week]} dry={result.supply < config.weeklyWater * 0.8} dryness={driedOut(season.weeks, weather, config.weeklyWater, time)} hour={hour} latitude={garden.latitude}
-          selected={selected} speech={speech} asleep={dark} quick={quick} dancing={party === 'dance'} shower={party === 'rain'}
+          selected={selected} speech={speech ?? (spared ? { id: spared.id, text: `Last time I died on ${dayName(began, spared.time)}.` } : null)} asleep={dark} quick={quick} dancing={party === 'dance'} shower={party === 'rain'}
           onSelect={pick} onView={setView} onSay={(id, text) => setSpeech({ id, text })} onSecret={discover}
           onMove={(id, to) => { movePlant(layout, id, to); warnIfDry(to) }}
-          tool={tool} showWater={drawer === 'sprinklers' || drawer === 'water'} aiming={drawer === 'sprinklers'} onUse={use} sprinklers={sprinklers} runs={result.runs} cans={byHand ? result.cans : undefined} rivals={rival ? [rival] : plant ? rivals.filter((r) => r.hurts && (r.loser === plant.id || r.taker === plant.id)).slice(0, 3) : []} things={garden.things}
-          onMoveProp={(id, to) => (garden.things.some((t) => t.id === id) ? moveThing(garden, id, to) : changeSprinkler(garden, id, to))}
+          tool={tool} showWater={drawer === 'sprinklers' || drawer === 'water'} aiming={drawer === 'sprinklers'} onUse={use} sprinklers={watering.sprinklers} runs={result.runs} cans={watering.byHand ? result.cans : undefined} rivals={rival ? [rival] : plant ? rivals.filter((r) => r.hurts && (r.loser === plant.id || r.taker === plant.id)).slice(0, 3) : []} things={things}
+          onMoveProp={(id, to) => (garden.things.some((t) => t.id === id) ? moveThing(garden, layout, id, to) : changeSprinkler(garden, id, to))}
           covered={{ left: 0, right: wide() ? SIDE_WIDE : 0, bottom: drawer ? TRAY_HIGH : 0 }}
         />}
 
         <TopBar
-          garden={garden} climate={climate} outcome={outcome} mode={mode} busy={busy} why={dying ? <Alarm dies={dying} rescue={rescue} onSave={save} /> : whyLost(season, weather, names) ?? difference(outcome)} onMode={setMode}
-          onReset={() => { updateGarden(DEMO); setSelected(null); setTime(null); setComparing(false); setView('garden'); drop(); setNews('Back to the demo garden.') }}
+          garden={garden} climate={climate} outcome={outcome} mode={mode} busy={busy && !replay} why={replay ? <ReplayBar {...{ replay, saved, time }} start={began} onSide={(side) => setReplay({ ...replay, side })} onAgain={() => watch(replay.was)} onClose={() => setReplay(null)} /> : dying ? <Alarm dies={dying} rescue={rescue} onSave={save} /> : whyLost(season, weather, names) ?? difference(outcome)} onMode={setMode}
+          onReset={() => { updateGarden(DEMO); setSelected(null); setTime(null); setComparing(false); setView('garden'); drop(); say('Back to the demo garden.') }}
         />
 
         {drawer && (
           <section className="panel tray" key={drawer} aria-label={RAIL.find((r) => r.id === drawer)!.name}>
             <CloseTray onClose={drop} />
-            {drawer === 'plant' && <PlantTray {...common} layout={layout} onBest={(s) => setSelected(plantHere(garden, layout, s))} onNews={(text) => { setNews(text); setSelected(null) }} />}
+            {drawer === 'plant' && <PlantTray {...common} layout={layout} onBest={(s) => setSelected(plantHere(garden, layout, s))} onNews={(text) => { say(text); setSelected(null) }} />}
             {drawer === 'water' && <PourTray {...common} />}
             {drawer === 'sprinklers' && <SprinklerTray {...common} />}
             {drawer === 'things' && <ThingTray {...common} />}
@@ -284,13 +333,14 @@ export default function GardenPage() {
           <Overview
             result={result} date={`${dayName(began, time)}, ${hourName(began, time)}`} planted={garden.startedOn ? dayName(began, 0) : undefined}
             todo={<>
+              {replay && replay.stage !== 'seek' && <Difference was={replay.was.season} now={outcome[mode]} />}
               {you && <YourTaps garden={garden} layout={layout} usual={usual} asked={set} supply={result.supply} />}
               <Losses deaths={deaths} plants={season.layout} names={names} start={began} time={time} onGo={showDeath} />
-              {saving
+              {past ? null : saving
                 ? <SaveThem rescue={rescue} names={names} start={began} onSave={save} />
                 : <NextSteps
                     ideas={advice.ideas} busy={advice.busy} harvest={harvestOf(season, seasonEnd(week, WEEKS))} names={names} start={began}
-                    onDo={({ change }, title) => { apply(change); setNews(`Done: ${title[0].toLowerCase()}${title.slice(1)}.`) }}
+                    onDo={({ change }, title) => { apply(change); say(`Done: ${title[0].toLowerCase()}${title.slice(1)}.`) }}
                   />}
               <WaterPlan beds={garden.beds} sprinklers={sprinklers} byHand={byHand} result={result} weather={weather[week]} names={names} selected={selected} onSelect={pick} />
               <Rivals rivals={rivals} plants={season.layout} names={names} shown={rival} onShow={setRival} onSelect={(id) => { setRival(null); pick(id) }} />
@@ -313,11 +363,16 @@ export default function GardenPage() {
         <Timeline
           start={began} time={time} onTime={goTo} playing={running} onPlay={play}
           speed={speed} onSpeed={setSpeed} now={climate.now} known={climate.known} weather={weather} shown={season} same={outcome.same}
-          deaths={deaths} names={names} onDeath={showDeath}
+          deaths={deaths} saved={saved} names={names} onDeath={showDeath}
           troubles={garden.troubles} onTroubles={(troubles) => updateGarden({ troubles })} open={editing} onOpen={setEditing}
         />
         {garden.startedOn && garden.troubles.length > 0 && <WhatIf place={garden.place.split(',')[0]} troubles={garden.troubles} onRemove={() => updateGarden({ troubles: [] })} />}
-        {news ? <p className="news" role="status">{news}<button type="button" onClick={() => { undo(); setNews(null) }}>Undo</button></p>
+        {revived?.garden === garden && !news ? (
+          <p className="news" role="status">
+            {revived.n === 1 ? '1 plant that had died is' : `${revived.n} plants that had died are`} alive again, because your change counts from planting day.
+            <button type="button" onClick={() => watch(revived.was)}>Watch it</button><button type="button" onClick={() => { undo(); setRevived(null) }}>Undo</button>
+          </p>
+        ) : news ? <p className="news" role="status">{news}<button type="button" onClick={() => { undo(); setNews(null) }}>Undo</button></p>
           : climate.note && climate.note !== read && <p className="news" role="status">{climate.note}<button type="button" onClick={() => setRead(climate.note!)}>OK</button></p>}
         {toast && <p className="toast" role="status">{toast}</p>}
       </main>

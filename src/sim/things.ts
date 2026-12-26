@@ -42,6 +42,27 @@ export function shelterAt(spot: Position, things: Thing[] = []): Shelter | undef
   return all
 }
 
+/** How wide the solid ones are, from the middle, in metres. Nobody can grow there. */
+const SOLID: Partial<Record<ThingKind, number>> = { barrel: 0.3, bath: 0.23, gnome: 0.11, lamp: 0.11 }
+/** Half as long as a windbreak is, and the room a stem needs beside it. */
+const [HURDLE, STEM] = [0.62, 0.13]
+
+/** The nearest spot where a thing doesn't stand in the middle of a plant. The same spot when nothing is in the way. */
+export function clearOf(kind: ThingKind, spot: Position, plants: Position[]): Position {
+  const room = SOLID[kind]
+  if (kind !== 'windbreak' && !room) return spot
+  const free = (s: Position) => plants.every((p) => (room ? Math.hypot(p.x - s.x, p.z - s.z) >= room + STEM * 0.6 : Math.abs(p.x - s.x) > HURDLE || Math.abs(p.z - s.z) >= STEM))
+  if (free(spot)) return spot
+  // A windbreak only steps forward or back. The others go round.
+  const ways = room ? 16 : 2
+  for (let r = 0.04; r < 1; r += 0.04) for (let i = 0; i < ways; i++) {
+    const a = Math.PI / 2 + (i / ways) * Math.PI * 2
+    const s = { x: Math.round((spot.x + Math.cos(a) * r) * 100) / 100, z: Math.round((spot.z + Math.sin(a) * r) * 100) / 100 }
+    if (free(s)) return s
+  }
+  return spot
+}
+
 const BARREL_HOLDS = 200
 /** Square metres of roof that drain into one barrel, and the share that makes it in. Our estimates. */
 const ROOF = 10
