@@ -1,13 +1,14 @@
 import type { PreTrainedModel, PreTrainedTokenizer } from '@huggingface/transformers'
 import { hasGraphicsCard } from '../gpu.ts'
 import { madeUp } from './facts.ts'
+import { REACH_OUT, inTrouble, plainWords as clean, tooDark } from './guard.ts'
 import { promptFor, type Line, type Speaker } from './prompt.ts'
 
 const LONGEST = 160
 
-/** Served next to the app when the model is on this computer, otherwise fetched once from Hugging Face and kept in the browser. */
+/** The model we trained. Served next to the app when it is on this computer, otherwise fetched once from Hugging Face and kept in the browser. */
 const HERE = 'voice'
-const ELSEWHERE = 'onnx-community/Qwen3-1.7B-ONNX'
+const ELSEWHERE = 'NotAT7600/rivalis-plant-voice'
 
 interface Voice { tokenizer: PreTrainedTokenizer; model: PreTrainedModel; lib: typeof import('@huggingface/transformers') }
 let ready: Promise<Voice> | undefined
@@ -94,14 +95,15 @@ export const getReady = (who: Speaker, talk: Line[]) => openVoice().then((voice)
   now.memory = (await run(voice, now.ids, null, { max_new_tokens: 1, do_sample: false })).past_key_values
 }))
 
-/** Answers the last line of the conversation. `onText` gets the answer as it is being written. */
+/** Answers the last line of the conversation. `onText` gets the answer as it is being written. Empty when it had nothing fit to say. */
 export async function reply(who: Speaker, talk: Line[], onText: (soFar: string) => void): Promise<string> {
+  if (inTrouble(talk.at(-1)?.text ?? '')) return REACH_OUT
   const voice = await openVoice()
   return queue(async () => {
     const { tokenizer, lib } = voice
     const say = async (ids: bigint[], memory: Head['memory'], options: Record<string, unknown>) => {
       let text = ''
-      const streamer = new lib.TextStreamer(tokenizer, { skip_prompt: true, skip_special_tokens: true, callback_function: (piece: string) => { text += piece; onText(clean(text)) } })
+      const streamer = new lib.TextStreamer(tokenizer, { skip_prompt: true, skip_special_tokens: true, callback_function: (piece: string) => { text += piece; if (!tooDark(text)) onText(clean(text)) } })
       const out = await run(voice, ids, memory, { max_new_tokens: LONGEST, streamer, ...options })
       return { text: clean(text), out }
     }
@@ -111,18 +113,23 @@ export async function reply(who: Speaker, talk: Line[], onText: (soFar: string) 
       const first = await say([...now.ids, ...open], now.memory, SAMPLING)
       const known = `${who.notes}\n${talk.map((l) => l.text).join('\n')}`
       const wrong = madeUp(first.text, known)
-      if (!wrong.length) {
+      const dark = tooDark(first.text)
+      if (!wrong.length && !dark) {
         head = { ...now, ids: [...first.out.sequences.tolist()[0], ...tokenizer.encode('\n', { add_special_tokens: false }).map(BigInt)], memory: first.out.past_key_values, heard: talk.length + 1 }
         return first.text
       }
-      // It made a number up. Start over with a warning, and cut the sentence if it happens again.
+      // It made a number up or lost its spirits. Start over with a warning, and cut the sentence if it happens again.
       await first.out.past_key_values.dispose()
       head = null
-      const warned = await listen(voice, `${promptFor(who)}\n\nDon't say ${wrong.join(' or ')}: that number is not in the notes. Answer without numbers.`, talk)
+      const warning = [
+        wrong.length && `Don't say ${wrong.join(' or ')}: that is not in the notes. Answer without numbers.`,
+        dark && 'Stay a cheeky plant. Complain about the weather or the watering if you like, never about life.',
+      ].filter(Boolean).join(' ')
+      const warned = await listen(voice, `${promptFor(who)}\n\n${warning}`, talk)
       const second = await say([...warned.ids, ...open], null, { do_sample: false })
       await second.out.past_key_values.dispose()
       head = null
-      const honest = (text: string) => (madeUp(text, known).length ? text.replace(/[^.!?]*\d[^.!?]*[.!?]?/g, '').trim() : text)
+      const honest = (text: string) => (tooDark(text) ? '' : madeUp(text, known).length ? text.replace(/[^.!?]*\d[^.!?]*[.!?]?/g, '').trim() : text)
       return honest(second.text) || honest(first.text)
     } catch (e) {
       await forget().catch(() => {})
@@ -130,5 +137,3 @@ export async function reply(who: Speaker, talk: Line[], onText: (soFar: string) 
     }
   })
 }
-
-const clean = (text: string) => text.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/\s*[—–]\s*/g, ', ').replace(/\*+/g, '').trim()

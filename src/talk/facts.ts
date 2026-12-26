@@ -76,8 +76,13 @@ export function notesOf(id: string, season: Season, week: number, names: Record<
   ].join('\n')
 }
 
-/** Litres, percentages and degrees in an answer that are not in the notes. Those are claims about this garden, so they have to be true. */
+/**
+ * Litres, percentages and degrees in an answer that are not in the notes. Those are claims about this garden, so they have to be true.
+ * Every litre in the notes is for a week, so litres a day are wrong whatever the number.
+ */
 export function madeUp(answer: string, notes: string): string[] {
   const known = new Set((notes.match(/\d+(\.\d+)?/g) ?? []).flatMap((n) => [n, String(Math.round(Number(n)))]))
-  return [...answer.matchAll(/(\d+(?:\.\d+)?)\s*(?:L\b|lit(?:re|er)s?\b|%|percent\b|°)/gi)].map((m) => m[1]).filter((n) => !known.has(n))
+  const daily = [...answer.matchAll(/\d+(?:\.\d+)?\s*(?:L|lit(?:re|er)s?)(?: of water)? (?:a|per|each|every) day\b/gi)].map((m) => m[0])
+  const rest = daily.reduce((text, d) => text.replace(d, ''), answer)
+  return [...daily, ...[...rest.matchAll(/(\d+(?:\.\d+)?)\s*(?:L\b|lit(?:re|er)s?\b|%|percent\b|°)/gi)].map((m) => m[1]).filter((n) => !known.has(n))]
 }
