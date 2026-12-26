@@ -13,13 +13,20 @@ import { BedSize } from './BedSize.tsx'
 import { lensIn } from './exif.ts'
 import { grownFrom, sizeWords, type Measured } from './size.ts'
 import { LookCard, type Look } from './LookCard.tsx'
-import { about, inside, namesFor, PICK, plantsIn, typeOf, type Kind } from './kinds.ts'
+import { about, inside, namesFor, PICK, plantsIn, TYPES, typeOf, type Kind } from './kinds.ts'
 import { findPlants, nameIt, SURE, warmUp } from './namer.ts'
 import { insideBed, measureBed, openGround, photoToBed, type Corners, type Lens, type Spot } from './perspective.ts'
 import { shrink, useCamera } from './useCamera.ts'
 
 /** A plant in the photo. What it is belongs to its look, so one tap names every plant that looks the same. */
 interface Tagged extends Spot { key: number; look: number; /** What somebody told us. Otherwise it is measured. */ told?: number; measured?: Measured }
+
+/** The pictures on the pins, loaded before the scan and kept. Asked for right after it, they sometimes took ten seconds online. */
+const held: HTMLImageElement[] = []
+function holdPictures() {
+  if (held.length) return
+  for (const shown of [...(Object.keys(SPECIES) as SpeciesId[]), ...TYPES]) held.push(Object.assign(new Image(), { src: thumbUrl(shown) }))
+}
 
 /** For anyone without a garden at hand. Both were photographed in June, so they play a summer instead of today’s weather. */
 const SAMPLES = [
@@ -68,7 +75,7 @@ export default function ScanPage() {
   const [note, setNote] = useState('')
   const [sample, setSample] = useState<(typeof SAMPLES)[number] | null>(null)
 
-  useEffect(warmUp, [])
+  useEffect(() => { holdPictures(); warmUp() }, [])
   useEffect(loading.done, [])
   useEffect(() => { about().then((a) => setNames(plantsIn(a.answers)), () => {}) }, [])
 

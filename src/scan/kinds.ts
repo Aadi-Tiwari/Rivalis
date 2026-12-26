@@ -68,7 +68,8 @@ export function namesFor(seen: { kind: Kind; look: string }[]): string[] {
 }
 
 /** Types with a picture and a model of their own. */
-const PICTURED: ReadonlySet<string> = new Set<PlantType>(['lettuce-cos', 'lettuce-red', 'lettuce-frilly', 'lettuce-head', 'cabbage-red'])
+export const TYPES: PlantType[] = ['lettuce-cos', 'lettuce-red', 'lettuce-frilly', 'lettuce-head', 'cabbage-red']
+const PICTURED: ReadonlySet<string> = new Set(TYPES)
 const REDDISH = /red|purple|bronze/
 
 /**
