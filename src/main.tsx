@@ -6,6 +6,7 @@ import './garden.css'
 import './landing.css'
 import './scan/scan.css'
 import { resume } from './account.ts'
+import { stayConnected } from './connection.ts'
 import { grow } from './growing.ts'
 import { MOTION } from './motion.ts'
 
@@ -46,4 +47,5 @@ function Pages() {
 }
 
 void resume()
+stayConnected()
 createRoot(document.getElementById('root')!).render(<StrictMode><Pages /></StrictMode>)
