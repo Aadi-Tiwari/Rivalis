@@ -65,7 +65,7 @@ export function Impact() {
   const poured = useCount(smart ? ours : simple, 1400) * times
   const saved = Math.round(useCount(smart ? spare : 0, 1400)) * times
   const food = useCount(average(smart ? OURS : 'best simple', 'kilos', kind), 1400) * times
-  const high = narrow ? aside.y + Math.ceil(spare / spareCols) * drop * 1.2 : Math.ceil(drops / cols) * drop * 1.2
+  const high = Math.max(aside.y + Math.ceil(spare / spareCols) * drop * 1.2, narrow ? 0 : Math.ceil(drops / cols) * drop * 1.2)
 
   return (
     <section className="impact" id="impact">
@@ -74,7 +74,7 @@ export function Impact() {
           <h2>Up to half the water outdoors is wasted</h2>
           <p>
             Outdoor watering is more than 30% of what an American home uses, and as much as half of it is lost to wind, evaporation and runoff,
-            says the <a href="https://www.epa.gov/watersense/statistics-and-facts">US EPA</a>. Below is one summer in {size === 'garden' ? 'a garden' : size === 'street' ? `a street of ${times} gardens` : `a town of ${times.toLocaleString('en-US')} gardens`}. Every drop is {times === 1 ? `one big watering can, ${CAN} litres` : `${times.toLocaleString('en-US')} watering cans, one from each garden`}.
+            says the <a href="https://www.epa.gov/watersense/statistics-and-facts">US EPA</a>. Below is one summer in {size === 'garden' ? 'a garden watered by hand' : size === 'street' ? `a street of ${times} gardens watered by hand` : `a town of ${times.toLocaleString('en-US')} gardens watered by hand`}. Every drop is {times === 1 ? `one big watering can, ${CAN} litres` : `${times.toLocaleString('en-US')} watering cans, one from each garden`}.
           </p>
         </header>
         <div className="impact-picks">
@@ -103,7 +103,7 @@ export function Impact() {
           <div><dt>Watering cans saved</dt><dd>{round(saved)}</dd></div>
           <div><dt>Food picked</dt><dd>{kilos(food)}</dd></div>
           <p>
-            The average of {benchmark.gardens} simulated gardens, watered plant by plant{times > 1 && `, times ${times.toLocaleString('en-US')}`}. It has not been tried on a real garden yet.
+            The average of {benchmark.gardens} simulated gardens, watered by hand, plant by plant{times > 1 && `, times ${times.toLocaleString('en-US')}`}. With sprinklers it saves more, as shown above. It has not been tried on a real garden yet.
           </p>
         </dl>
         <p className="country">

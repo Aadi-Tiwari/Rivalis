@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { SAMPLE_CONFIG, SAMPLE_GARDEN } from './sim/sample.ts'
+import { DEMO_GARDEN, SAMPLE_CONFIG } from './sim/sample.ts'
 import { BEDS, type Bed } from './sim/beds.ts'
 import { LAWN_START } from './sim/lawn.ts'
 import { coverBeds } from './sim/sprinklers.ts'
@@ -41,7 +41,7 @@ export const DEMO: Garden = {
   longitude: -121.49,
   startedOn: null,
   beds: BEDS,
-  plants: SAMPLE_GARDEN,
+  plants: DEMO_GARDEN,
   canMove: true,
   photo: null,
   spots: {},

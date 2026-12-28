@@ -30,6 +30,7 @@ export function SaveThem({ rescue, names, start, onSave }: { rescue: Rescue | nu
   )
   const { steps, before, after } = rescue
   const saves = savedBy(rescue)
+  const [was, now] = [before, after].map((s) => Math.round(s.litres / CAN))
   return (
     <section className="job">
       <h3>How to save them</h3>
@@ -41,7 +42,7 @@ export function SaveThem({ rescue, names, start, onSave }: { rescue: Rescue | nu
       </ol>
       <p className="gain">
         {before.dies} die to <strong>{after.dies}</strong>, harvest {Math.round(before.harvest)}% to <strong>{Math.round(after.harvest)}%</strong>, water {Math.round(before.litres)} L to {Math.round(after.litres)} L a week.
-        {after.food > 0.05 && ` That’s ${kilos(before.food)} of food to ${kilos(after.food)}, with ${Math.round(before.litres / CAN)} watering cans a week to ${Math.round(after.litres / CAN)}.`}
+        {after.food > 0.05 && ` That’s ${kilos(before.food)} of food to ${kilos(after.food)}, with ${was === now ? `the same ${now} watering cans a week` : `${was} watering cans a week to ${now}`}.`}
       </p>
       <button type="button" className="button strong" onClick={onSave}>{saves > 0 ? `Save ${saves === before.dies ? plants(saves) : whole(saves, before.dies)}` : 'Do it'}</button>
       {after.dies > 0 && <p>We found nothing that saves the other {after.dies === 1 ? 'one' : after.dies}.</p>}

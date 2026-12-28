@@ -21,7 +21,7 @@ The voice model is about a gigabyte, so it is not in this folder. Put it in `voi
 
 - **Scan.** Take or upload a photo of a bed and mark its corners. A plant finder names what it sees and says when it isn't sure, and the app undoes the camera's perspective to work out where each plant really stands, how wide it is and how tall. The garden grows from those sizes. Photos stay on your device. The two sample photos were taken in June, so they open in a summer with a hard drought, with about half the usual water. Your own photo starts today, with today's weather.
 - **Look at everything.** Water, sun, shade, air, roots, heat, cold and wind, for every plant, every week. It also shows which neighbours take each other's sun or share the same soil.
-- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. More water is the last resort, never more than double. In a drought it is never suggested. When nothing works it says so. After you press Save it goes back to just before the first plant died and plays the same days again, with a switch between the season without the change and the one with it.
+- **Save plants that are going to die.** When the season would kill someone, the garden looks for a way out: a drain pipe in a flood, covers against hail, shade cloth in the heat, a rain barrel or a watering can in a drought, or a later planting day in the cold. It adds one fix at a time, plays the season with each, and checks the whole plan once more before it offers it with one button. Turning the tap up is the last resort, never more than double, and in a drought it is never suggested. A rain barrel can still add water it caught earlier. When nothing works it says so. After you press Save it goes back to just before the first plant died and plays the same days again, with a switch between the season without the change and the one with it.
 - **Real amounts.** Harvests are also shown in kilos of food and water in watering cans of 10 litres. The kilos are a usual home harvest per plant, worked out from two university tables, times how big and healthy each plant gets.
 - **Say what to do next.** Add a sprinkler, pour by hand, move a plant, hang shade cloth, spread straw. Every job on the to-do list is played through the rest of the summer first, and only the ones that helped are shown, with how much.
 - **Water like a real garden.** Sprinklers cover a circle and water everything inside it, including bare soil. A plant outside every circle gets nothing until you move one or bring a can.
@@ -31,6 +31,36 @@ The voice model is about a gigabyte, so it is not in this folder. Put it in `voi
 - **Follow a real garden.** Real weather at your place: what happened, the 16 day forecast, then a typical year.
 - **Ask it anything.** Every plant answers in its own words, from its own numbers. This needs a browser that can use the graphics card (WebGPU).
 - **Keep it.** Sign in with an email and password to open the same garden on another device. Everything also works without an account.
+
+## The plants' network
+
+One small network of 40,082 numbers, trained from nothing for this project. Every plant runs its own copy. Once a week it does four things:
+
+1. **Look.** A plant gets 46 numbers: its size, health, soil and sun, what its kind can stand, this week's weather, how much water the garden has, and the typical weather one, two and four weeks ahead. It is never told the name of its kind, or the real weather of later weeks.
+2. **Talk.** The plants swap messages twice. This is attention with four heads, the same idea language models use, with plants in place of words.
+3. **Bid.** Each plant answers two questions: how many litres do I want, and what is a litre worth to me? One price settles it, so nobody gets more than they asked for and the tap is never overdrawn. A sprinkler waters everyone under it, so with sprinklers the bids are turned into minutes for each one.
+4. **Rehearse.** The app takes three plans: the network's, one from bidding rules we wrote by hand, and one halfway between. It plays each through the rest of the season in typical weather and uses the one that ends best.
+
+**How it was trained.** The garden simulation exists twice: once in TypeScript for the app, and once in PyTorch, where hundreds of gardens grow at the same time and every step can be differentiated. So after 18 simulated weeks the result is passed back through every week to every litre poured, and the network learns which way each decision should have gone. It does not have to guess by trial and error.
+
+1. It copied. 6,000 recorded seasons of plants bidding by our written rules, to learn to split the water the same way.
+2. It practised. 5.4 million simulated seasons with random beds, plants and troubles, in the weather of eight American cities from 2000 to 2019. First with watering cans, then with sprinklers too. In the last stage it scored half for harvest and half for kilos of food, with a little extra for plants kept alive and healthy, and paid for the water it used.
+3. It was tested on new gardens in the weather of 2020 to 2025. Those are the results below.
+
+**What each part adds.** The same 200 gardens watered plant by plant, averaged over the seven troubles:
+
+| Who shares the water | Harvest | Food | Water |
+| --- | --- | --- | --- |
+| The same for every plant | 53% | 4.1 kg | 1074 L |
+| More for bigger plants | 61% | 5.8 kg | 1074 L |
+| The better of those two, chosen again each week | 64% | 5.5 kg | 1074 L |
+| Plants bidding by our written rules | 66% | 5.4 kg | 958 L |
+| The network alone | 64% | 6.1 kg | 734 L |
+| The network with rehearsal, as in the app | 67% | 6.1 kg | 751 L |
+
+The network brings the food and saves the water. Rehearsing adds the harvest.
+
+**Is it the same network in the app?** `brain/check.py` plays 24 seasons in both simulations and they agree to 13 decimals. A test in the app replays 14 seasons with the trained network, and every plant has to get the same water to within 0.01 litres. The training code is in `brain/`.
 
 ## Does it work?
 
@@ -48,7 +78,7 @@ The voice model is about a gigabyte, so it is not in this folder. Put it in `voi
 | Strong wind | 6.0 kg | 4.2 kg | 67% | 50% | 3970 L | 5352 L |
 | Hail | 6.7 kg | 5.2 kg | 74% | 61% | 3877 L | 5352 L |
 
-**Watering plant by plant.** The simple rule is the better of "same for every plant" and "more for bigger plants". Over all seven troubles that is 12% more food, a 6% bigger harvest and 30% less water.
+**Watering plant by plant.** The simple rule is the better of "same for every plant" and "more for bigger plants". Over all seven troubles that is 12% more food, a 6% bigger harvest and 30% less water. Against "more for bigger plants" alone it is 6% more food.
 
 | Trouble | Food, network | Food, simple | Harvest, network | Harvest, simple | Water, network | Water, simple |
 | --- | --- | --- | --- | --- | --- | --- |

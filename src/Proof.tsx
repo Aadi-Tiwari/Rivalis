@@ -80,7 +80,9 @@ export function Proof() {
               : ' With sprinklers nobody can water just one plant, so the network sets how long each one runs. The rule to beat is a timer that gives them all the same minutes.'}
           </p>
           <p className="headline"><strong>{grew}% more food</strong> with <strong>{-used}% less water</strong></p>
-          <p>In an average garden that is {kilos(average(way, 'ours', 'kilos'))} instead of {kilos(average(way, 'simple', 'kilos'))}, and {cansLess(way)} fewer watering cans over the summer.</p>
+          <p>In an average garden that is {kilos(average(way, 'ours', 'kilos'))} instead of {kilos(average(way, 'simple', 'kilos'))}, and {cansLess(way)} fewer watering cans over the summer. {way === 'hand'
+            ? `With sprinklers it saves ${cansLess('sprinklers')}, because they also water the bare soil.`
+            : `Sprinklers also water the bare soil, so there is more to save than by hand, where it is ${cansLess('hand')}.`}</p>
         </div>
         <div className="proof-picks">
           <Pick label="What to compare" value={metric} onPick={setMetric} options={[['kilos', NAMES.kilos], ['harvest', NAMES.harvest], ['litres', NAMES.litres], ['alive', NAMES.alive]]} />
