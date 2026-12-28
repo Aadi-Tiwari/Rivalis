@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, useProgress } from '@react-three/drei'
 import { MOUSE, NeutralToneMapping, PerspectiveCamera } from 'three'
 import { grow } from '../growing.ts'
@@ -84,6 +84,20 @@ function Arrived() {
     calm.current = useProgress.getState().active ? 0 : calm.current + 1
     if (calm.current > 8) { calm.current = -1; grow.done() }
   })
+  return null
+}
+
+/** The front page has more under the garden. Once it has scrolled away there is no point in drawing it. */
+function DrawnWhileSeen() {
+  const canvas = useThree((s) => s.gl.domElement)
+  const seen = useRef(true)
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => { seen.current = e.isIntersecting })
+    watch.observe(canvas)
+    return () => watch.disconnect()
+  }, [canvas])
+  // Any number above 0 hands the drawing over from the canvas to this.
+  useFrame(({ gl, scene, camera }) => { if (seen.current) gl.render(scene, camera) }, 1)
   return null
 }
 
@@ -198,6 +212,7 @@ export function Scene(props: SceneProps) {
       >
         <Gaze />
         <Arrived />
+        {shot === 'hero' && <DrawnWhileSeen />}
         {covered && <Shift {...slideFor(shot, beds, covered)} />}
         {orbit ? (
           <>

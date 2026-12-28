@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Box3, Color, Group, MathUtils, Mesh, MeshStandardMaterial, Object3D, Plane, Sphere, Vector3 } from 'three'
+import { grow } from '../growing.ts'
 import { MOTION } from '../motion.ts'
 import { FED_UP, type Secret } from '../secrets.ts'
 import { insideBeds, type Bed } from '../sim/beds.ts'
@@ -119,6 +120,8 @@ export function Plant({ plant, cut, beds, selected, board, wind, dry, asleep, da
   useFrame(({ clock }, delta) => {
     if (!root.current || !body.current) return
     if (born.current === null) {
+      // Drawn, so the graphics card is ready for it, but too small to see until the loading screen lifts.
+      if (MOTION && grow.up) { body.current.scale.setScalar(0.001); return }
       born.current = clock.elapsedTime + (MOTION ? 0.15 + (plant.x + 2) * 0.22 + (plant.z + 1) * 0.12 : -9)
       body.current.scale.setScalar(scale)
     }

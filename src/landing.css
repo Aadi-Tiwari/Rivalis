@@ -12,6 +12,7 @@
 .hero nav { display: flex; gap: 4px; margin-right: -14px; }
 .hero nav > * { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: inherit; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .hero nav > *:hover { background: #ffffff8c; }
+.pitch .line-mask { margin-bottom: -0.16em; padding-bottom: 0.16em; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; pointer-events: auto; }
 .landing .main.plain { background: #fff; color: var(--ink); }
 .landing .main.plain:hover { background: #eef3ee; }
@@ -45,6 +46,8 @@
 
 /* One film of the season. The section is tall, the picture stays put, and scrolling plays it. The last stretch is for trying the weather. */
 .season { height: 640vh; background: #a9c3da; }
+/* The film opens up out of this colour, so here it follows on from the section above. */
+[data-motion='full'] .season { background: #e3f2dc; }
 .screen { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .lines { pointer-events: none; }
@@ -65,6 +68,13 @@
 .how-shots { position: relative; aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; background: #a9d49a; }
 .how-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 0.35s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .how-shots [data-on='true'] { opacity: 1; transform: none; }
+
+/* The same question as ROOM_FOR_STEPS in gsap.ts. */
+@media (min-width: 901px) and (min-height: 600px) {
+  [data-motion='full'] .how { height: 250svh; }
+  [data-motion='full'] .how .inner { position: sticky; top: 0; min-height: 100svh; padding-block: 40px; }
+  [data-motion='full'] .how button { transition: background-color 0.35s; }
+}
 
 .think { background: #e3f2dc; }
 .landing .think h2 { max-width: none; }
@@ -168,6 +178,7 @@ html:not([data-motion='full']) .flow .pulse { animation-play-state: paused; }
 .landing .cast h2 { max-width: none; }
 .faces { display: grid; grid-template-columns: repeat(14, 1fr); margin: 34px -28px 0; background: #cfeac6; }
 .portrait { position: relative; aspect-ratio: 1; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+.portrait .soil { position: absolute; inset: 0; }
 .portrait video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.5s calc(var(--order, 0) * 60ms); }
 .portrait .thirsty { opacity: 0; }
 [data-dry='true'] .thirsty { opacity: 1; }
@@ -220,8 +231,7 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
 .proof-rows > p { margin: 12px 14px 0; color: var(--soft); font-size: 0.95rem; }
 .pair-bars { display: grid; gap: 2px; }
 .bar-row { display: flex; align-items: center; gap: 10px; height: 19px; padding-right: 84px; }
-.bar-row i { flex: none; width: calc(var(--share) * 100%); height: 17px; border-radius: 0 4px 4px 0; background: var(--leaf); transform-origin: 0 50%; transition: width 0.7s cubic-bezier(0.3, 0, 0.1, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
-[data-seen='false'] .bar-row i { transform: scaleX(0); }
+.bar-row i { flex: none; width: calc(var(--share) * 100%); height: 17px; border-radius: 0 4px 4px 0; background: var(--leaf); transform-origin: 0 50%; transition: width 0.7s cubic-bezier(0.3, 0, 0.1, 1); }
 .bar-row b { margin-right: -84px; font-size: 0.95rem; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bar-row + .bar-row b { color: #45586f; font-weight: 550; }
 .proof figure { margin: 0; }
@@ -256,6 +266,7 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
 .drops { position: relative; transition: height 0.6s; }
 .drops > i { position: absolute; left: 0; top: 0; width: var(--drop); transition: transform 1s cubic-bezier(0.34, 0, 0.16, 1); }
 .drops svg { display: block; width: 84%; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.drops[data-flying] svg { transition: none; }
 .drops > i:hover svg { transform: translateY(-14%) scale(1.1); }
 .drops path { fill: #8cc8ff; transition: fill 0.8s; }
 .drops .glint { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; opacity: 0.8; }
@@ -264,8 +275,8 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
 .drops[data-seen='false'] svg { transform: translateY(-160px); opacity: 0; }
 [data-motion='full'] .drops[data-seen='true'] svg { animation: drip 0.7s var(--fall) cubic-bezier(0.3, 0, 0.5, 1) backwards; }
 @keyframes drip { 0% { transform: translateY(-160px); opacity: 0; } 70% { transform: scale(1.12, 0.86); opacity: 1; } 100% { transform: none; } }
-.left-over { position: absolute; top: 0; margin: 0; font-weight: 650; opacity: 0; transition: opacity 0.5s 0.4s; }
-.drops[data-smart='true'] .left-over { opacity: 1; }
+.left-over { position: absolute; top: 0; margin: 0; font-weight: 650; opacity: 0; transition: opacity 0.3s; }
+.drops[data-smart='true'] .left-over { opacity: 1; transition: opacity 0.5s 1.5s; }
 .impact dl { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 56px; margin-top: 34px; }
 .impact dt { opacity: 0.85; }
 .impact dd { font-size: 3rem; font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -313,6 +324,8 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
   .glance li { height: 60px; }
   .how .inner > div:first-child { display: contents; }
   .how ol { order: 1; margin-top: 0; }
+  [data-motion='full'] .how .inner { display: flex; flex-direction: column; align-items: stretch; }
+  [data-motion='full'] .how-shots { position: sticky; z-index: 1; top: 14px; flex: none; box-shadow: 0 0 0 20px #cfe8c5; }
   .glance figure > img { width: 200px; }
   .glance dl { grid-template-columns: 1fr 1fr; padding: 0; }
   .glance dl p { grid-column: 1 / -1; }

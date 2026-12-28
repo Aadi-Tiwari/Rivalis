@@ -52,13 +52,18 @@ export function useSeen(ref: RefObject<Element | null>, margin = '-15%'): boolea
   return seen
 }
 
-/** Plays a clip only while it is on screen. */
-export function usePlayInView(ref: RefObject<HTMLVideoElement | null>, on = true) {
+/** Plays a clip only while it is on screen. `wait` holds it back a little, so that dozens of them do not all start in the same frame. */
+export function usePlayInView(ref: RefObject<HTMLVideoElement | null>, on = true, wait = 0) {
   useEffect(() => {
     const v = ref.current
     if (!v || !MOTION || !on) return
-    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() })
+    let soon = 0
+    const watch = new IntersectionObserver(([e]) => {
+      clearTimeout(soon)
+      if (e.isIntersecting) soon = window.setTimeout(() => { v.play().catch(() => {}) }, wait)
+      else v.pause()
+    })
     watch.observe(v)
-    return () => { watch.disconnect(); v.pause() }
-  }, [ref, on])
+    return () => { clearTimeout(soon); watch.disconnect(); v.pause() }
+  }, [ref, on, wait])
 }

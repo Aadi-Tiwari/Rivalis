@@ -111,6 +111,6 @@ Our own estimates, not published figures: what shade, heat and cold cost a plant
 
 ## Made with
 
-React, Three.js, React Three Fiber, Vite, the Figtree font (SIL Open Font License). The plants are modelled in Blender with the scripts in `blender/`.
+React, Three.js, React Three Fiber, GSAP, Vite, the Figtree font (SIL Open Font License). The plants are modelled in Blender with the scripts in `blender/`.
 
 Every film and moving portrait is rendered in Blender from the same plant models, on a home PC. They are animation, not real footage. `blender/film.py` shoots the season and the weather, `blender/weather.py` describes each weather, and `blender/portraits.py` makes the 86 portraits. The two sample photos are by Acabashi (CC BY-SA 4.0) and Brooke Edmunds, Oregon State University (CC BY-SA 2.0), from Wikimedia Commons.

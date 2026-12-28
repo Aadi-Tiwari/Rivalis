@@ -9,6 +9,7 @@ import type { Seat } from './Flyer.tsx'
 import { fenceOf, lowest, yardOf } from './ground.ts'
 import { hot } from './labels.tsx'
 import { useShape } from '../screen.ts'
+import { opening, riseTo } from './opening.ts'
 import { framed, trip } from './shots.ts'
 
 /** Fingers on the glass. A plant lets go of its drag as soon as a second one lands. */
@@ -228,7 +229,10 @@ export function CameraRig({ seat, beds, plants, still, onAway, onMoved, onHome }
     const goal = target()
     const step = Math.min(delta, 0.05)
     if (rig.asked !== trip.asked) { rig.asked = trip.asked; rig.glide = 1.1; rig.zoom = 0 }
-    if (rig.first || rig.glide > 0) {
+    if (still && opening.low > 0) {
+      rig.first = false
+      riseTo(seat, camera.position, goal)
+    } else if (rig.first || rig.glide > 0) {
       rig.glide -= delta
       const ease = rig.first || rig.glide <= 0 ? 1 : 1 - Math.exp(-delta * 5)
       rig.first = false

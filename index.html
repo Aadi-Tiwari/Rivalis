@@ -57,11 +57,14 @@
             if (mine !== turn) return
             parts().forEach((a) => a.pause())
             box.style.opacity = 0
+            api.up = false
+            dispatchEvent(new Event('grown'))
             setTimeout(() => { if (mine === turn) box.hidden = true }, still ? 0 : 260)
           }, left)
         }
         const start = (text) => {
           turn++
+          api.up = true
           box.querySelector('p').textContent = text
           box.style.opacity = ''
           box.hidden = false
@@ -69,7 +72,9 @@
           wait()
         }
         wait()
-        return { done, start }
+        // Whatever has an entrance waits for `grown`, or it would play behind the sprout.
+        const api = { done, start, up: true }
+        return api
       })()
     </script>
     <div id="root"></div>

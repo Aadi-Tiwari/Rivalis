@@ -3,13 +3,15 @@ import benchmark from './data/benchmark.json'
 import water from './data/water-check.json'
 import thirst from './data/harvest-check.json'
 import sprinkled from './data/benchmark-sprinklers.json'
+import { gsap, useGSAP } from './gsap.ts'
+import { MOTION } from './motion.ts'
 import { Sources } from './Sources.tsx'
 import { AGENTS } from './sim/agents.ts'
 import { CAN, kilos } from './sim/everyday.ts'
 import { TROUBLES } from './sim/trouble.ts'
 import type { TroubleKind } from './sim/types.ts'
 import { Pick } from './ui/kit.tsx'
-import { useCount, useSeen } from './ui/moving.ts'
+import { useCount } from './ui/moving.ts'
 
 type Metric = 'harvest' | 'kilos' | 'litres' | 'alive'
 type Way = 'hand' | 'sprinklers'
@@ -51,7 +53,18 @@ export function Proof() {
   const [way, setWay] = useState<Way>('sprinklers')
   const [kind, setKind] = useState<TroubleKind>('drought')
   const chart = useRef<HTMLDivElement>(null)
-  const seen = useSeen(chart, '-20%')
+  // The simple rule runs first. Then the network passes it, or stops short of it when less is better.
+  useGSAP(() => {
+    if (!MOTION) return
+    const tl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power2.out', stagger: 0.05 }, scrollTrigger: { trigger: chart.current, start: 'top 72%', once: true } })
+    for (const [who, when] of [[2, 0], [1, 0.75]]) {
+      const row = `.bar-row:nth-child(${who})`
+      // The number rides on the end of its bar.
+      tl.from(`${row} i`, { scaleX: 0 }, when)
+        .from(`${row} b`, { x: (_, b: HTMLElement) => -(b.previousElementSibling as HTMLElement).offsetWidth }, when)
+        .from(`${row} b`, { autoAlpha: 0, duration: 0.2 }, when)
+    }
+  }, { scope: chart })
   const results = RESULTS[way]
   const most = metric === 'litres' || metric === 'kilos' ? Math.max(...KINDS.flatMap((k) => [results[k].simple[metric], results[k].ours[metric]])) : 1
   const [grew, used] = [change(way, 'kilos'), change(way, 'litres')]
@@ -75,7 +88,7 @@ export function Proof() {
           <p className="key"><span><i />Plants with the network</span><span><i />{RULE[way]}</span></p>
         </div>
         <div className="proof-body">
-          <div className="proof-rows" ref={chart} data-seen={seen}>
+          <div className="proof-rows" ref={chart}>
             {KINDS.map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setKind(k) }} onFocus={() => setKind(k)}>
                 <span>{TROUBLES[k].name}</span>

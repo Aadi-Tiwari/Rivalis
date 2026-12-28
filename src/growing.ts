@@ -4,6 +4,8 @@ interface Grow {
   done: () => void
   /** Covers the page again while the next one loads. */
   start: (text: string) => void
+  /** Still covering the page. When it starts to lift, the window gets a `grown` event. */
+  up: boolean
 }
 declare global { interface Window { grow: Grow } }
 

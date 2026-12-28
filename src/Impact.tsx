@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import benchmark from './data/benchmark.json'
+import { gsap, useGSAP } from './gsap.ts'
 import { MOTION } from './motion.ts'
 import { CAN, LITRES_PER_GALLON, POOL, kilos, round } from './sim/everyday.ts'
 import { AGENTS } from './sim/agents.ts'
@@ -38,6 +39,18 @@ export function Impact() {
     const turn = setTimeout(() => setSmart(true), 1300)
     return () => clearTimeout(turn)
   }, [seen])
+
+  // The spare drops jump out of the row, one after the other. The row itself moves in the styles, and this adds the arc.
+  useGSAP(() => {
+    if (!MOTION || !seen || !smart) return
+    const box = field.current!
+    box.dataset.flying = ''
+    gsap.fromTo('[data-spared="true"] svg', { y: 0, rotation: 0 }, {
+      y: () => -gsap.utils.random(24, 52), rotation: () => gsap.utils.random(-16, 16), duration: 0.5, ease: 'sine.out', yoyo: true, repeat: 1, stagger: 0.026,
+      onComplete: () => { delete box.dataset.flying; gsap.set('[data-spared="true"] svg', { clearProps: 'transform' }) },
+    })
+    return () => { delete box.dataset.flying }
+  }, { scope: field, dependencies: [smart, seen], revertOnUpdate: true })
 
   const [simple, ours] = [average('best simple', 'litres', kind), average(OURS, 'litres', kind)]
   const drops = Math.round(simple / CAN)

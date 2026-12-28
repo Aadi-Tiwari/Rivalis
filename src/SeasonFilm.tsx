@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { film } from './films.ts'
+import { gsap, useGSAP } from './gsap.ts'
 import { MOTION } from './motion.ts'
 import { TROUBLES } from './sim/trouble.ts'
 import { Clip } from './ui/Clip.tsx'
@@ -69,6 +70,14 @@ export function SeasonFilm() {
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [])
+
+  // It arrives as a picture on the page, and opens up until it is the whole page.
+  useGSAP(() => {
+    if (!MOTION) return
+    gsap.fromTo(screen.current, { clipPath: 'inset(9% 9% 9% 9% round 28px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: section.current, start: 'top 85%', end: 'top top', scrub: true },
+    })
+  }, { scope: section })
 
   const pick = (name: Week) => {
     if (name !== week && !(name === 'clear' && shows.at(-1)?.name === 'clear')) show(name, true)
