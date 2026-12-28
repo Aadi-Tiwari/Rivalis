@@ -9,7 +9,7 @@ import torch
 
 STORED, PORE_ROOM, AIR_NEEDED = 0.155, 0.21, 0.1
 DRAINS, DRAINS_SOAKED = 0.5, 0.1
-HEALTH_SPEED, BREAK_EVEN, TEMPERATURE_MARGIN = 0.45, 0.6, 8
+FOLLOWS, DOWNHILL, SLIDE, TEMPERATURE_MARGIN = 0.3, 0.45, 0.6, 8
 GALE_DAMAGE, HAIL_DAMAGE, FOLIAGE_DENSITY = 0.3, 0.5, 2.4
 SPEC = ["sunMin", "sunMax", "coldest", "hottest", "kcMid", "rootDepth", "dryLimit", "canopyDays", "maxHeight", "maxRadius"]
 SKY = ["dayOfYear", "tMax", "tMean", "et0", "rain", "clear", "soaked", "wind", "hail"]
@@ -100,13 +100,31 @@ def grow(state, s, litres, sun, day_length, w):
     cold = ((s["coldest"] - w["tMean"][:, None]) / TEMPERATURE_MARGIN).clamp(0, 1)
     score = torch.minimum(torch.minimum(sun_ok, supply), torch.minimum(1 - hot, 1 - cold))
     battered = (w["wind"][:, None] * GALE_DAMAGE * (height(s, state["size"]) / 1.7).clamp(max=1) + w["hail"][:, None] * HAIL_DAMAGE)
-    health = (state["health"] + (score - BREAK_EVEN) * HEALTH_SPEED - battered).clamp(0, 1)
+    health = (state["health"] + torch.minimum((score - DOWNHILL) * SLIDE, (score - state["health"]) * FOLLOWS) - battered).clamp(0, 1)
     size = (state["size"] * (1 - w["hail"][:, None] * 0.3) + score * health * 7 / s["canopyDays"]).clamp(0, 1)
     live = state["alive"]
     keep = lambda new, old: torch.where(live, new, old)
     return {"size": keep(size, state["size"]), "health": keep(health, state["health"]), "soil": keep(soil, state["soil"]),
             "sun": keep(sun, state["sun"]), "stress": keep(1 - supply, state["stress"]), "air": keep(air, state["air"]),
             "alive": live & (health > 0.02)}
+
+
+POINTS, BLOWN_AWAY = 97, 0.35
+_i = torch.arange(POINTS, dtype=torch.float64)
+DROPS = torch.stack([((_i + 0.5) / POINTS).sqrt() * torch.cos(_i * math.pi * (3 - math.sqrt(5))),
+                     ((_i + 0.5) / POINTS).sqrt() * torch.sin(_i * math.pi * (3 - math.sqrt(5)))])
+
+
+@torch.no_grad()
+def coverage(heads, s, x, z, alive, wind):
+    """Share of each litre let out of a sprinkler that reaches each plant, (B, S, P). heads: x, z, reach and lands, each (B, S)."""
+    drops = DROPS.to(x)
+    dx = heads["x"][..., None] + heads["reach"][..., None] * drops[0] - 0.0
+    dz = heads["z"][..., None] + heads["reach"][..., None] * drops[1]
+    far = (dx[..., None] - x[:, None, None]) ** 2 + (dz[..., None] - z[:, None, None]) ** 2
+    near = ((far <= s["maxRadius"][:, None, None] ** 2) & alive[:, None, None]).to(x.dtype)
+    arrives = heads["lands"] * torch.where(heads["lands"] < 1, 1 - BLOWN_AWAY * wind[:, None], 1.0)
+    return (near / near.sum(-1, keepdim=True).clamp(min=1)).sum(2) * (arrives / POINTS)[..., None]
 
 
 def with_troubles(sky, kind, start, weeks, strength, weekly):

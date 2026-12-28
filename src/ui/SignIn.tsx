@@ -29,7 +29,7 @@ export function SignIn() {
 
   return (
     <>
-      <button type="button" className="button" title={email ? 'Your account' : 'Sign in'} popoverTarget="account"><CircleUserRound size={18} /><span>{email ? 'Saved' : 'Sign in'}</span></button>
+      <button type="button" className="button" title={email ? 'Your account' : 'Sign in to save your progress'} popoverTarget="account"><CircleUserRound size={18} /><span>{email ? 'Saved' : 'Save progress'}</span></button>
       <div id="account" popover="auto" className="panel setup">
         {email ? (
           <>
@@ -41,8 +41,8 @@ export function SignIn() {
           </>
         ) : (
           <>
-            <h2>Keep your garden</h2>
-            <p>Sign in to open the same garden on your phone and your computer. You stay signed in on this browser. Photos never leave your device.</p>
+            <h2>Save your progress</h2>
+            <p>Sign in and your garden saves by itself, so you can carry on from your phone or your computer. You stay signed in on this browser. Photos never leave your device.</p>
             <Pick label="New or returning" value={how} options={[['new', 'New account'], ['in', 'I have one']]} onPick={(v) => { setHow(v); setNote(null) }} />
             <form onSubmit={(e) => void send(e)}>
               <label htmlFor="email">Email</label>

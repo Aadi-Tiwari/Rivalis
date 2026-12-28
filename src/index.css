@@ -54,6 +54,7 @@ input[type='range'] { width: 100%; accent-color: var(--ink); }
 .main:hover:enabled, a.main:hover { background: #246f31; }
 .main:active { transform: scale(0.97); }
 .main:disabled { background: #dfe8e0; color: var(--soft); cursor: default; }
+@media (pointer: coarse) { .quiet { min-height: 34px; } }
 .quiet { padding: 6px 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
 
 .choices { display: inline-flex; gap: 2px; padding: 4px; border-radius: 12px; background: #eef3ee; }
@@ -110,7 +111,7 @@ input[type='range'] { width: 100%; accent-color: var(--ink); }
 ::view-transition-new(root) { animation: open-page 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
 
 [popover] { border: 0; margin: 0; padding: 18px; color: inherit; }
-.setup { position-area: bottom span-right; position-try: flip-inline; inset: auto; margin: 8px 0; width: min(360px, calc(100vw - 32px)); font-size: 0.92rem; }
+.setup { position-area: bottom span-right; position-try: flip-inline; inset: auto; margin: 8px 0; width: min(360px, calc(100vw - 32px)); max-height: calc(100% - 16px); overflow-y: auto; overscroll-behavior: contain; font-size: 0.92rem; }
 .setup form { display: grid; gap: 8px; }
 .setup form .button { margin-top: 6px; justify-content: center; }
 .setup .copy { display: flex; gap: 8px; }

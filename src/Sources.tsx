@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ESTIMATED, SPECIES } from './sim/species.ts'
 
 const FAO = ['FAO Irrigation and Drainage Paper 56', 'https://www.fao.org/4/x0490e/x0490e00.htm'] as const
+const FAO_YIELD = ['FAO Paper 56, Table 24', 'https://www.fao.org/4/x0490e/x0490e0e.htm'] as const
 const UC = ['UC Cooperative Extension, Vegetable Characteristics', 'https://projects.sare.org/wp-content/uploads/944820osa-43c-vegetable-characteristics.pdf'] as const
 const IOWA = ['Iowa State University Extension', 'https://yardandgarden.extension.iastate.edu/faq/which-vegetables-will-grow-partial-shade'] as const
 const MSU = ['Michigan State University Extension, Table 4', 'https://www.canr.msu.edu/uploads/files/Table%204.pdf'] as const
@@ -10,10 +11,10 @@ const NCSU = ['NC State Extension, Gardener Handbook', 'https://content.ces.ncsu
 const METEO = ['Open-Meteo, CC BY 4.0', 'https://open-meteo.com/'] as const
 
 const PUBLISHED = [
-  ['How much each crop drinks, and how dry it can get', FAO], ['The temperatures each crop can take', UC], ['Hours of sun', IOWA], ['Kilos of food from a row of each vegetable', MSU], ['How many plants fit in that row', RUTGERS], ['Kilos of berries', NCSU], ['Past weather and the forecast', METEO],
+  ['How much each crop drinks, and how dry it can get', FAO], ['How much harvest a crop loses when it is short of water', FAO_YIELD], ['The temperatures each crop can take', UC], ['Hours of sun', IOWA], ['Kilos of food from a row of each vegetable', MSU], ['How many plants fit in that row', RUTGERS], ['Kilos of berries', NCSU], ['Past weather and the forecast', METEO],
 ] as const
 const GUESSED = [
-  'How fast a stressed plant loses health, and how fast it recovers',
+  'What shade, heat and cold cost a plant, and how fast it recovers. What thirst costs is fitted to the FAO’s figures.',
   'How many kilos your garden brings in. We take a usual harvest per plant and scale it by how big and healthy each one gets. Real harvests vary a lot.',
   'How much damage a gale or a hailstorm does',
   'How quickly a drain pipe empties soaked soil',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { KILOS, cans, foodOn, kilos, round } from './everyday.ts'
+import { cans, kilos, round } from './everyday.ts'
+import { KILOS, foodOn } from './food.ts'
 import type { PlantState } from './types.ts'
 
 const plant = (change: Partial<PlantState>) => ({ id: 'a', species: 'tomato', x: 0, z: 0, size: 1, health: 1, alive: true, ...change }) as PlantState

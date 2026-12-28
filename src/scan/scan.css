@@ -51,7 +51,7 @@
 .else input, .sizes input, .sizes select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #b7c5bb; border-radius: 12px; background: #fff; font: inherit; color: inherit; }
 .bed-size { display: grid; gap: 10px; width: 100%; }
 .bed-size b { color: var(--ink); }
-.bed-size summary { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bed-size summary { padding: 4px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .bed-size details[open] { display: grid; gap: 10px; }
 .bed-size details > * + * { margin-top: 10px; }
 .bed-size .choices { display: grid; grid-template-columns: 1fr 1fr; }
@@ -80,18 +80,30 @@
 .real > p { display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-radius: 10px; background: #fff; font-size: 0.88rem; }
 .real > p button { padding: 7px 12px; border: 0; border-radius: 7px; background: var(--leaf-pale); font-weight: 650; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-height: 541px), (max-width: 559px) {
   .scan { height: auto; grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .picture { position: sticky; top: 8px; z-index: 1; }
   .picture .stage > img { max-height: 46svh; }
   /* The steps scroll away under the photo, so a corner below it needs ground of its own. */
   .picture:has([data-over='true']) { background: var(--sky); padding-bottom: calc(46svh * var(--below, 0)); }
   .steps { overflow: visible; }
+  /* Until there are plants it has nothing to offer, and it would sit on the button that finds them. */
+  .steps footer[data-ready='false'] { position: static; }
   /* So many markers would hide a small photo, so there each is only its number. */
   .pinned[data-many='true'] { --wide: 24px; margin: -12px 0 0 -12px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--tone); }
   .pinned[data-many='true'] img { display: none; }
   .pinned[data-many='true'] b { position: static; min-width: 0; height: 100%; padding: 0; background: none; }
   .pinned[data-many='true'][aria-pressed='true'] { --wide: 32px; margin: -16px 0 0 -16px; }
+}
+/* A phone held sideways keeps the photo beside the steps, as on a desk. */
+@media (max-height: 540px) and (min-width: 560px) {
+  .scan { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); gap: 14px; padding: 10px; }
+  .picture .stage > img { max-height: calc(100svh - 20px); }
+  .picture .stage[data-over='true'] > img { max-height: calc((100svh - 40px) / 1.2); }
+  .steps { gap: 20px; padding: 16px 18px; }
+  .steps footer { bottom: -16px; padding: 10px 0 12px; }
+  .steps footer[data-ready='false'] { position: static; }
+  .scan-start { gap: 12px; padding-top: 60px; }
 }
 .steps .file { height: 46px; padding: 0 20px; border-radius: 13px; background: var(--leaf); color: #fff; font-weight: 650; }
 .steps .file:hover:enabled { background: #246f31; }

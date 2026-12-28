@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import benchmark from './data/benchmark.json'
 import water from './data/water-check.json'
+import thirst from './data/harvest-check.json'
 import sprinkled from './data/benchmark-sprinklers.json'
 import { Sources } from './Sources.tsx'
 import { AGENTS } from './sim/agents.ts'
@@ -21,7 +22,7 @@ const RESULTS: Record<Way, Record<TroubleKind, { ours: Score; simple: Score }>> 
   sprinklers: Object.fromEntries(KINDS.map((k) => [k, { ours: sprinkled.kinds[k][AGENTS as 'rehearsed'], simple: sprinkled.kinds[k]['best simple'] }])) as never,
 }
 const RULE: Record<Way, string> = { hand: 'Best simple rule', sprinklers: 'A timer, same minutes for all' }
-const NAMES: Record<Metric, string> = { harvest: 'Harvest', kilos: 'Food', litres: 'Water used', alive: 'Plants alive' }
+const NAMES: Record<Metric, string> = { kilos: 'Food', harvest: 'Harvest', litres: 'Water used', alive: 'Plants alive' }
 const say = (metric: Metric, v: number) => (metric === 'kilos' ? kilos(v) : metric === 'litres' ? `${Math.round(v).toLocaleString('en-US')} L` : `${Math.round(v * 100)}%`)
 const average = (way: Way, who: 'ours' | 'simple', metric: Metric) => KINDS.reduce((t, k) => t + RESULTS[way][k][who][metric], 0) / KINDS.length
 /** How far the network is ahead of the simple rule over all troubles, in per cent. */
@@ -34,22 +35,26 @@ function Bar({ metric, value, most }: { metric: Metric; value: number; most: num
 }
 
 /** One trouble in a sentence, with nothing in it that is not in the chart. */
-function verdict(kind: TroubleKind, way: Way): string {
+function verdict(kind: TroubleKind, way: Way, metric: Metric): string {
   const { ours, simple } = RESULTS[way][kind]
-  const [more, less, saved] = [Math.round(ours.harvest * 100) - Math.round(simple.harvest * 100), Math.round(simple.litres - ours.litres), Math.round((ours.alive - simple.alive) * 100)]
-  const harvest = more > 0 ? `${more} more points of harvest` : more < 0 ? `${-more} fewer points of harvest` : 'the same harvest'
-  return `The network got ${harvest} with ${less.toLocaleString('en-US')} L less water${saved > 0 ? `, and kept ${saved} more plants in every 100 alive` : ''}.`
+  const [less, saved] = [Math.round(simple.litres - ours.litres), Math.round((ours.alive - simple.alive) * 100)]
+  const points = Math.round(ours.harvest * 100) - Math.round(simple.harvest * 100)
+  const food = Math.round(ours.kilos * 10) - Math.round(simple.kilos * 10)
+  const [more, unit] = metric === 'harvest' ? [points, (v: number) => `${v} ${v === 1 ? 'point' : 'points'}`] as const : [food, (v: number) => kilos(v / 10)] as const
+  const what = metric === 'harvest' ? 'harvest' : 'food'
+  const harvest = more ? `${unit(Math.abs(more))} ${more > 0 ? 'more' : 'less'} ${what}` : metric === 'harvest' ? 'the same harvest' : 'the same amount of food'
+  return `The network got ${harvest} with ${less.toLocaleString('en-US')} L less water${saved > 0 ? `, and kept ${saved} more plants in every 100 alive` : saved < 0 ? `, but lost ${-saved} more ${saved === -1 ? 'plant' : 'plants'} in every 100` : ''}.`
 }
 
 export function Proof() {
-  const [metric, setMetric] = useState<Metric>('harvest')
+  const [metric, setMetric] = useState<Metric>('kilos')
   const [way, setWay] = useState<Way>('sprinklers')
   const [kind, setKind] = useState<TroubleKind>('drought')
   const chart = useRef<HTMLDivElement>(null)
   const seen = useSeen(chart, '-20%')
   const results = RESULTS[way]
   const most = metric === 'litres' || metric === 'kilos' ? Math.max(...KINDS.flatMap((k) => [results[k].simple[metric], results[k].ours[metric]])) : 1
-  const [grew, used] = [change(way, 'harvest'), change(way, 'litres')]
+  const [grew, used] = [change(way, 'kilos'), change(way, 'litres')]
   return (
     <section className="proof" id="proof">
       <div className="inner">
@@ -61,11 +66,11 @@ export function Proof() {
               ? ' Here somebody waters each plant by hand. The simple rule is the better of two habits: the same for every plant, or more for bigger plants.'
               : ' With sprinklers nobody can water just one plant, so the network sets how long each one runs. The rule to beat is a timer that gives them all the same minutes.'}
           </p>
-          <p className="headline"><strong>{grew}% more harvest</strong> with <strong>{-used}% less water</strong></p>
-          <p>In an average garden that is {kilos(average(way, 'ours', 'kilos'))} of food instead of {kilos(average(way, 'simple', 'kilos'))}, and {cansLess(way)} fewer watering cans over the summer.</p>
+          <p className="headline"><strong>{grew}% more food</strong> with <strong>{-used}% less water</strong></p>
+          <p>In an average garden that is {kilos(average(way, 'ours', 'kilos'))} instead of {kilos(average(way, 'simple', 'kilos'))}, and {cansLess(way)} fewer watering cans over the summer.</p>
         </div>
         <div className="proof-picks">
-          <Pick label="What to compare" value={metric} onPick={setMetric} options={[['harvest', NAMES.harvest], ['kilos', NAMES.kilos], ['litres', NAMES.litres], ['alive', NAMES.alive]]} />
+          <Pick label="What to compare" value={metric} onPick={setMetric} options={[['kilos', NAMES.kilos], ['harvest', NAMES.harvest], ['litres', NAMES.litres], ['alive', NAMES.alive]]} />
           <Pick label="How the garden is watered" value={way} onPick={setWay} options={[['hand', 'Watered by hand'], ['sprinklers', 'With sprinklers']]} />
           <p className="key"><span><i />Plants with the network</span><span><i />{RULE[way]}</span></p>
         </div>
@@ -81,7 +86,7 @@ export function Proof() {
           </div>
           <figure aria-live="polite">
             <img key={kind} src={`/films/${kind}.webp`} alt="" />
-            <figcaption><b>{TROUBLES[kind].name}</b>{verdict(kind, way)}</figcaption>
+            <figcaption><b>{TROUBLES[kind].name}</b>{verdict(kind, way, metric)}</figcaption>
           </figure>
         </div>
         <details>
@@ -100,8 +105,9 @@ export function Proof() {
         </details>
         <Sources />
         <p className="estimate">
-          These are simulated gardens. It has not been tried on a real one yet. What we can check is how much a plant drinks: our tomato takes {water.inches} inches of water
-          a season, and real fields in California <a href="https://ipm.ucanr.edu/PMG/r783900811.html">were measured</a> at {water.measured.low} to {water.measured.high}. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.
+          These are simulated gardens. It has not been tried on a real one yet. Two things we could check. Our tomato drinks {water.inches} inches of water
+          a season, and real fields in California <a href="https://ipm.ucanr.edu/PMG/r783900811.html">were measured</a> at {water.measured.low} to {water.measured.high}. And when water runs short,
+          five crops we didn’t tune on lose about as much harvest as <a href="https://www.fao.org/4/x0490e/x0490e0e.htm">the UN’s food agency says</a>, typically within {Math.round(thirst.checked * 100)} points. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.
         </p>
       </div>
     </section>

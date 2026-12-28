@@ -8,10 +8,11 @@ import { foodIn, kilos } from '../sim/everyday.ts'
 import { SEASON } from '../sim/season.ts'
 import { pouredIn } from '../sim/tryout.ts'
 import type { Season } from '../sim/types.ts'
+import { winner } from '../sim/winner.ts'
 import type { Outcome } from '../sim/worker.ts'
 import { redo, undo, useUndo, type Garden } from '../store.ts'
 import { IconButton } from './kit.tsx'
-import { CAN_SIGN_IN } from '../account.ts'
+import { useCanSignIn } from '../account.ts'
 import { LiveSetup } from './LiveSetup.tsx'
 import { SignIn } from './SignIn.tsx'
 import { useCount } from './moving.ts'
@@ -30,14 +31,6 @@ const picked = (s: Season) => `${pickedIn(s, SEASON)} of ${s.layout.length} pick
 /** A bed of flowers has no kilos to show. */
 const brings = (s: Season) => (foodIn(s) > 0.05 ? `${kilos(foodIn(s))} of food` : picked(s))
 
-/** Which way of watering wins: the bigger harvest, or the same harvest on clearly less water. */
-function winner(outcome: Outcome): Mode | null {
-  const [best, next] = MODES.map(({ id }) => ({ id, harvest: harvest(outcome[id]), water: water(outcome[id]) }))
-    .sort((a, b) => b.harvest - a.harvest || a.water - b.water)
-  if (!best.harvest) return null
-  return best.harvest > next.harvest || best.water < next.water * 0.9 ? best.id : null
-}
-
 /** What letting the plants decide changes, in one line. */
 export function difference({ plants, same }: Outcome): string {
   const [more, a, b] = [harvest(plants) - harvest(same), water(plants), water(same)]
@@ -51,7 +44,8 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
   garden: Garden; climate: Climate; outcome: Outcome; mode: Mode; busy: boolean; why: ReactNode; onMode: (m: Mode) => void; onReset: () => void
 }) {
   const { canUndo, canRedo } = useUndo()
-  const best = winner(outcome)
+  const best = winner(MODES.map(({ id }) => ({ id, harvest: harvest(outcome[id]), food: foodIn(outcome[id]), water: water(outcome[id]) })))
+  const canSignIn = useCanSignIn()
   return (
     <header className="bar">
       <Logo />
@@ -62,7 +56,7 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
             <ToggleGroup.Item key={m.id} value={m.id} title={picked(outcome[m.id])}>
               <span>{m.name}<span>{m.more}</span></span><Score season={outcome[m.id]} />
               {best === m.id && <Crown size={14} aria-label="Best" />}
-              <small><span>{brings(outcome[m.id])}, </span>{water(outcome[m.id])} L a week</small>
+              <small><span>{brings(outcome[m.id])}, </span>{water(outcome[m.id])} L<i> a week</i></small>
             </ToggleGroup.Item>
           ))}
         </ToggleGroup.Root>
@@ -84,7 +78,7 @@ export function TopBar({ garden, climate, outcome, mode, busy, why, onMode, onRe
         <i />
         <a href="#scan" className="button" title="Scan"><ScanLine size={18} /><span>Scan</span></a>
         <LiveSetup garden={garden} climate={climate} />
-        {CAN_SIGN_IN && <SignIn />}
+        {canSignIn && <SignIn />}
         <DropdownMenu.Root>
           <DropdownMenu.Trigger className="icon" aria-label="More"><Ellipsis size={20} /></DropdownMenu.Trigger>
           <DropdownMenu.Portal>

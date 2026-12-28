@@ -5,7 +5,7 @@ import project from './data/supabase.json'
 import { currentGarden, onGarden, revive, updateGarden, type Garden } from './store.ts'
 
 /** Signing in is optional. Without a project the site simply keeps gardens on this device. */
-export const CAN_SIGN_IN = Boolean(project.url && project.publishableKey)
+const HAS_PROJECT = Boolean(project.url && project.publishableKey)
 
 const SESSION = 'garden-account'
 /** The version of the saved garden this device last saw, so a newer one from another device wins. */
@@ -23,6 +23,25 @@ const listeners = new Set<() => void>()
 const listen = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l) } }
 const tell = (change: Partial<Account>) => { account = { ...account, ...change }; listeners.forEach((l) => l()) }
 export const useAccount = () => useSyncExternalStore(listen, () => account)
+
+/** Whether new accounts can be made right now. Asked once, and offline the answer is no. Needing a confirmation email counts as no: the server only mails the project's own team. */
+let open = false
+let asked: Promise<void> | null = null
+async function ask() {
+  try {
+    const answer = await fetch(`${project.url}/auth/v1/settings`, { headers: { apikey: project.publishableKey } })
+    const settings = (await answer.json()) as { disable_signup?: boolean; mailer_autoconfirm?: boolean; external?: { email?: boolean } }
+    open = answer.ok && !settings.disable_signup && settings.external?.email === true && settings.mailer_autoconfirm === true
+  } catch { open = false }
+  if (!open) asked = null
+  listeners.forEach((l) => l())
+}
+const watch = (l: () => void) => {
+  if (HAS_PROJECT) asked ??= ask()
+  return listen(l)
+}
+/** A button that leads nowhere is worse than none, so this one only shows while the server takes sign-ups, or to somebody already in. */
+export const useCanSignIn = () => useSyncExternalStore(watch, () => open || account.email !== null)
 
 /** The library only loads for people who sign in. */
 let ready: Promise<SupabaseClient> | null = null
@@ -119,7 +138,7 @@ export async function forgetGarden(): Promise<boolean> {
 
 /** Picks up where you left off if this browser is still signed in. */
 export async function resume() {
-  if (!CAN_SIGN_IN || !localStorage.getItem(SESSION)) return
+  if (!HAS_PROJECT || !localStorage.getItem(SESSION)) return
   const { data } = await (await client()).auth.getSession()
   if (data.session?.user.email) await follow(data.session.user.email)
 }

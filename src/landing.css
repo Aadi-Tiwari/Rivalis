@@ -291,7 +291,10 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
   .landing .inner { padding: 72px 20px; }
   .pitch { width: auto; right: 20px; left: 20px; top: 68px; gap: 14px; }
   .pitch p { font-size: 1.05rem; }
-  .hero header { inset-inline: 20px; font-size: 0.92rem; }
+  /* In front of the weather's shade, with mist right across, because here the words reach the plants. */
+  .pitch { z-index: 1; }
+  .pitch::before { inset: -110px -20px -60px; background: rgb(214 235 246 / 0.86); mask-image: linear-gradient(#000 62%, transparent); }
+  .hero header { z-index: 2; inset-inline: 20px; font-size: 0.92rem; }
   .hero .logo { font-size: 1.1rem; }
   .hero nav button { display: none; }
   .hero .weather { padding: 90px 20px 10px; }
@@ -335,4 +338,9 @@ button.portrait[aria-pressed='true'] video { transform: scale(1.18); }
   .chosen { grid-area: 1 / 1 / span 3 / span 4; aspect-ratio: 4 / 3; }
   .chosen figcaption { left: 20px; }
   .cast { padding: 64px 20px; }
+}
+
+/* The smallest phones: the page grows so the weather stays clear of the buttons. */
+@media (max-width: 340px) {
+  .hero { min-height: 720px; }
 }

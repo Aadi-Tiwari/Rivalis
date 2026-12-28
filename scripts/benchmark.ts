@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'
-import { foodOn } from '../src/sim/everyday.ts'
+import { foodOn } from '../src/sim/food.ts'
 import { runSeason } from '../src/sim/season.ts'
 import { SPECIES } from '../src/sim/species.ts'
 import { coverBeds } from '../src/sim/sprinklers.ts'

@@ -8,6 +8,7 @@ import type { PlantState } from '../sim/types.ts'
 import type { Seat } from './Flyer.tsx'
 import { fenceOf, lowest, yardOf } from './ground.ts'
 import { hot } from './labels.tsx'
+import { useShape } from '../screen.ts'
 import { framed, trip } from './shots.ts'
 
 /** Fingers on the glass. A plant lets go of its drag as soon as a second one lands. */
@@ -48,7 +49,8 @@ export function CameraRig({ seat, beds, plants, still, onAway, onMoved, onHome }
   const canvas = useThree((s) => s.gl.domElement)
   const scene = useThree((s) => s.scene)
   const fence = useMemo(() => fenceOf(beds), [beds])
-  const home = useMemo(() => framed('garden', beds), [beds])
+  const turned = useShape()
+  const home = useMemo(() => framed('garden', beds), [beds, turned]) // eslint-disable-line react-hooks/exhaustive-deps
   const at = useRef(seat.at.clone())
   const rig = useRef({ glide: 0, first: true, lift: 0, zoom: 0, asked: trip.asked, away: false, anchor: new Vector3(), held: new Set<string>() }).current
   const target = () => controls?.target ?? at.current

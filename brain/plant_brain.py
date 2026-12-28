@@ -96,3 +96,28 @@ def settle(want, worth, left):
     at = (tide <= l).float().argmax(1, keepdim=True)
     share = tide.gather(1, at)
     return torch.where(enough[:, None], want, torch.minimum(want, worth * share))
+
+
+ROUNDS_OF_TAPS, STEPS = 2, 8
+
+
+def open_taps(want, worth, covers, total):
+    """Run times for sprinklers that bring every plant as close as they can to what it would get from its own tap.
+
+    Each step turns a sprinkler up when the plants under it are short and down when they have too much. If that takes more
+    water than there is, everyone settles for less at a higher price and the sprinklers are set again.
+    """
+    reach = covers.sum(2)
+    wets = (reach > 1e-6).to(want.dtype)
+    good = reach.sum(1) / wets.sum(1).clamp(min=1)  # litres that arrive for each litre let out
+    budget = total * good
+    runs = (total / wets.sum(1).clamp(min=1))[:, None] * wets
+    for turn in range(ROUNDS_OF_TAPS):
+        goal = settle(want, worth, budget)
+        for _ in range(STEPS):
+            got = (runs[:, :, None] * covers).sum(1)
+            runs = runs * (covers * (goal / got.clamp(min=1e-6))[:, None]).sum(2) / reach.clamp(min=1e-6)
+        if turn < ROUNDS_OF_TAPS - 1:
+            budget = budget * (total / runs.sum(1).clamp(min=1e-6)).clamp(0.25, 4)
+    runs = runs * (total / runs.sum(1).clamp(min=1e-6)).clamp(max=1)[:, None]
+    return runs, (runs[:, :, None] * covers).sum(1)

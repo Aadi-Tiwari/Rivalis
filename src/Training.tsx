@@ -11,11 +11,19 @@ const [W, H] = [640, 260]
 const DRAWS = 3200
 const { curve, simple, seasons, studied } = training
 const END = curve.at(-1)![0]
-const [LOW, HIGH] = [0.56, 0.635]
+const [LOW, HIGH] = [0.64, 0.79]
 const x = (at: number) => (at / END) * W
 const y = (v: number) => H - ((v - LOW) / (HIGH - LOW)) * H
 const count = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} million` : n.toLocaleString('en-US'))
 const points = (v: number) => (v * 100).toFixed(1)
+const place = ([a, v]: number[], i: number) => `${i ? 'L' : 'M'}${x(a).toFixed(1)} ${y(v).toFixed(1)}`
+/** The last scored network at or before this many seasons. */
+const scoredBy = (seasons: number) => curve.findLastIndex(([a]) => a <= seasons + 0.5)
+function scoreAt(seasons: number) {
+  const i = scoredBy(seasons)
+  const [[a, v], [b, w]] = [curve[i], curve[Math.min(i + 1, curve.length - 1)]]
+  return b > a ? v + ((w - v) * (seasons - a)) / (b - a) : v
+}
 
 const kinds = Object.values(benchmark.kinds)
 const harvest = (arm: 'best simple' | 'rehearsed') => kinds.reduce((t, k) => t + k[arm].harvest, 0) / kinds.length
@@ -23,7 +31,7 @@ const TESTED = [['Plants with the network', harvest(AGENTS as 'rehearsed')], ['B
 
 const STEPS = [
   ['It watched.', <>{count(studied)} recorded seasons of plants bidding by the book, until it could copy them.</>],
-  ['It practised.', <>{count(seasons)} simulated seasons on its own, in the weather of eight cities from 2000 to 2019. Its score was the harvest and how many plants stayed alive.</>],
+  ['It practised.', <>{count(seasons)} simulated seasons on its own, in the weather of eight cities from 2000 to 2019. With watering cans and with sprinklers. It scored for the harvest and for plants kept alive, and paid a little for water.</>],
   ['It was tested.', <>New gardens, and the weather of 2020 to 2025, which it had never seen.</>],
 ] as const
 
@@ -32,9 +40,10 @@ export function Training() {
   const chart = useRef<HTMLDivElement>(null)
   const seen = useSeen(chart, '-20%')
   const [step, setStep] = useState(1)
-  const [at, setAt] = useState(MOTION ? 0 : curve.length - 1)
+  const [head, setHead] = useState(MOTION ? 0 : END)
   const [run, setRun] = useState(1)
   const held = useRef(false)
+  const at = scoredBy(head)
 
   // The line draws itself once, with a leaf riding on the end of it.
   useEffect(() => {
@@ -42,17 +51,18 @@ export function Training() {
     const start = performance.now()
     let frame = requestAnimationFrame(function draw(now) {
       const t = Math.min(1, Math.max(0, now - start) / DRAWS)
-      setAt(Math.round((1 - (1 - t) ** 2) * (curve.length - 1)))
+      setHead((1 - (1 - t) ** 2) * END)
       if (t < 1) frame = requestAnimationFrame(draw)
       else setRun(0)
     })
     return () => cancelAnimationFrame(frame)
   }, [seen, run])
 
-  const read = (to: number) => { setRun(0); setStep(1); setAt(Math.max(0, Math.min(curve.length - 1, to))) }
+  const read = (to: number) => { setRun(0); setStep(1); setHead(curve[Math.max(0, Math.min(curve.length - 1, to))][0]) }
   const point = (e: PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
-    read(Math.round((((e.clientX - box.left) / box.width) * (W + 34) - 28) / W * (curve.length - 1)))
+    const at = (((e.clientX - box.left) / box.width) * (W + 34) - 28) / W * END
+    read(curve.reduce((near, [a], i) => (Math.abs(a - at) < Math.abs(curve[near][0] - at) ? i : near), 0))
   }
   const key = (e: KeyboardEvent) => {
     const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
@@ -60,11 +70,13 @@ export function Training() {
   }
   const go = (to: number) => {
     setStep(to)
-    if (to === 0) { setRun(0); setAt(0) }
-    if (to === 1) { setAt(MOTION ? 0 : curve.length - 1); setRun((r) => r + 1) }
+    if (to === 0) { setRun(0); setHead(0) }
+    if (to === 1) { setHead(MOTION ? 0 : END); setRun((r) => r + 1) }
   }
+  // The leaf runs along the line. The words wait for the next network that was really scored.
   const [done, score] = curve[at]
-  const line = (to: number) => curve.slice(0, to + 1).map(([a, v], i) => `${i ? 'L' : 'M'}${x(a).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+  const tip = scoreAt(head)
+  const line = [...curve.slice(0, at + 1), [head, tip]].map(place).join('')
 
   return (
     <div className="training">
@@ -86,27 +98,27 @@ export function Training() {
           <>
             <p className="readout" aria-live="polite">
               Score <strong>{points(score)}</strong> after {done ? <>{count(done)} seasons of practice</> : 'only copying'}
-              <span>{Math.round((score / simple - 1) * 100)}% better than giving bigger plants more</span>
+              <span>{Math.round((score / simple - 1) * 100)}% better than the simple rules</span>
             </p>
             <svg
               viewBox={`-28 0 ${W + 34} ${H + 26}`} role="slider" tabIndex={0} aria-label="Learning curve" aria-valuemin={0} aria-valuemax={END} aria-valuenow={done} aria-valuetext={`Score ${points(score)} after ${count(done)} seasons`}
               onPointerDown={(e) => { held.current = true; e.currentTarget.setPointerCapture(e.pointerId); point(e) }} onPointerUp={() => { held.current = false }}
               onPointerMove={(e) => { if (held.current || e.pointerType === 'mouse') point(e) }} onKeyDown={key}
             >
-              {[56, 58, 60, 62].map((v) => <g key={v} className="grid"><line x1={0} x2={W} y1={y(v / 100)} y2={y(v / 100)} /><text x={-8} y={y(v / 100) + 4}>{v}</text></g>)}
-              {[0.5, 1, 1.5, 2].map((m) => <text key={m} className="tick" x={x(m * 1e6)} y={H + 20}>{m} million</text>)}
-              <path className="ghost" d={line(curve.length - 1)} />
-              <path className="under" d={`${line(at)}V${y(simple)}H0Z`} />
+              {[66, 70, 74, 78].map((v) => <g key={v} className="grid"><line x1={0} x2={W} y1={y(v / 100)} y2={y(v / 100)} /><text x={-8} y={y(v / 100) + 4}>{v}</text></g>)}
+              {[1, 2, 3, 4, 5].map((m) => <text key={m} className="tick" x={x(m * 1e6)} y={H + 20}>{m} million</text>)}
+              <path className="ghost" d={curve.map(place).join('')} />
+              <path className="under" d={`${line}V${y(simple)}H0Z`} />
               <line x1={0} x2={W} y1={y(simple)} y2={y(simple)} className="simple" />
-              <text x={W} y={y(simple) + 18} className="simple-name">More water for bigger plants, {points(simple)}</text>
-              <path className="curve" d={line(at)} />
-              <line className="hair" x1={x(done)} x2={x(done)} y1={y(score)} y2={H} />
-              <g className="rider" style={{ transform: `translate(${x(done)}px, ${y(score)}px)` }}>
+              <text x={W} y={y(simple) + 18} className="simple-name">Simple rules, {points(simple)}</text>
+              <path className="curve" d={line} />
+              <line className="hair" x1={x(head)} x2={x(head)} y1={y(tip)} y2={H} />
+              <g className="rider" style={{ transform: `translate(${x(head)}px, ${y(tip)}px)` }}>
                 <path d="M0 0C-3 -11 -14 -12 -17 -20C-6 -21 1 -14 0 0Z" /><path d="M0 0C2 -13 13 -15 17 -24C5 -25 -2 -15 0 0Z" /><circle r={6} />
               </g>
             </svg>
             <div className="under-chart">
-              <p>The score is mostly the harvest, plus a little for every plant that lives. This is one stretch of its practice, {count(END)} seasons, scored on gardens kept aside.</p>
+              <p>Every saved network sat the same exam, on gardens kept aside, half of them with sprinklers. It climbs at the end because that is when it started practising with sprinklers too.</p>
               <button type="button" className="button" onClick={() => go(1)}><RotateCcw size={16} />Replay</button>
             </div>
           </>

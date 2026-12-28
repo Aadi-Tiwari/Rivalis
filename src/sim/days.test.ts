@@ -32,11 +32,15 @@ describe('danger', () => {
       }
     })
   })
-  it('puts the worst off first, and only a danger past the mark costs health', () => {
+  it('puts the worst off first, and a plant only loses health when something is worse than its health', () => {
     season.weeks.forEach((_, week) => {
       const risks = risksIn(season, week, setting)
       expect(risks.map((r) => r.loses)).toEqual(risks.map((r) => r.loses).toSorted((a, b) => b - a))
-      for (const r of risks) if (r.loses > 1e-9) expect(r.dangers[0].harm).toBeGreaterThan(HARMFUL)
+      for (const { id, loses, dangers } of risks) {
+        const health = week ? season.weeks[week - 1].plants.find((p) => p.id === id)!.health : 0.8
+        if (loses > 1e-9) expect(dangers[0].harm).toBeGreaterThan(Math.min(HARMFUL, 1 - health))
+        if (dangers[0].harm > HARMFUL) expect(loses).toBeGreaterThan(0)
+      }
     })
   })
 })
@@ -70,7 +74,7 @@ describe('days', () => {
   it('let the cold strike before dawn and everything else by day', () => {
     const icy = { ...config, weeklyWater: 160, troubles: [{ kind: 'cold' as const, fromWeek: 3, weeks: 6, strength: 1 }] }
     const frozen = runSeason(SAMPLE_GARDEN, icy, { hose: 'equal', swaps: false })
-    const lost = deathsIn(frozen, { ...setting, weather: troubledWeather(icy) }).filter((d) => d.week < 9)
+    const lost = deathsIn(frozen, { ...setting, weather: troubledWeather(icy) }).filter((d) => d.week < 10)
     const kinds = (cause: string) => [...new Set(lost.filter((d) => d.cause === cause).map((d) => d.id.split('-')[0]))].sort()
     expect(kinds('cold')).toEqual(['basil', 'pepper', 'tomato'])
     // An equal share is far too much for the small ones, and cold soil dries slowly.

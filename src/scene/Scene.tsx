@@ -13,6 +13,7 @@ import { heightOf } from '../sim/sun.ts'
 import type { Flow, PlantState, Position, Sprinkler, Thing, WeatherWeek } from '../sim/types.ts'
 import { litres as inLitres, moodOf, waterNeed } from '../story.ts'
 import type { Tool } from '../ui/tools.ts'
+import { useShape } from '../screen.ts'
 import { Bursts, CanRounds, Fireflies, Sparks, Storm, Visitors, WateringCan } from './Effects.tsx'
 import { stages } from './drought.ts'
 import { Flyer } from './Flyer.tsx'
@@ -38,9 +39,10 @@ import './scene.css'
 
 export type View = 'garden' | 'water' | 'plant' | 'above' | 'fly' | 'eye'
 const LOST = { sun: '#ffb300', soil: '#b5703a' }
+/** Where the bars end, so no name slides under them. */
+const TAGS_FROM = { wide: 82, sideways: 58, upright: 176 }
 const rivalKey = (r: Rivalry) => `${r.taker}!${r.loser}!${r.over}`
 
-const wide = () => innerWidth > 900
 const DRAGS = { LEFT: MOUSE.ROTATE, MIDDLE: MOUSE.PAN, RIGHT: MOUSE.PAN }
 
 const KNOWN = 'rivalis-moved'
@@ -149,6 +151,7 @@ export interface SceneProps {
 export function Scene(props: SceneProps) {
   const { shot, beds = BEDS, plants, names, litres, flows, weather, dry, hour, latitude, selected, speech, tool = LOOK, sprinklers = [], things = [], covered } = props
   const [board] = useState(newBoard)
+  const turned = useShape()
   const [aim, setAim] = useState<Position | null>(null)
   const parched = dry && weather.rain < 20
   const thirst = props.dryness ?? (parched ? 1 : 0)
@@ -174,7 +177,7 @@ export function Scene(props: SceneProps) {
     if (!orbit) return eyesOf(picked, plants)
     if (orbit === 'water') return overhead(beds, covered)
     return close && picked ? closeUp(picked, plants, shot === 'above') : framed(orbit, beds)
-  }, [shot, picked?.id, beds]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [shot, picked?.id, beds, turned]) // eslint-disable-line react-hooks/exhaustive-deps
   const [away, setAway] = useState(false)
   const goHome = () => { goBack(); props.onView?.('garden') }
   const visit = (id: string) => { props.onSelect(id); props.onView?.('plant') }
@@ -250,13 +253,13 @@ export function Scene(props: SceneProps) {
         <Bursts />
         <WateringCan plants={plants} shelters={shelters} />
         <Storm weather={weather} />
-        <LabelMover board={board} top={shot === 'hero' ? 0 : wide() ? 82 : 176} />
+        <LabelMover board={board} top={shot === 'hero' ? 0 : TAGS_FROM[turned]} />
       </Canvas>
 
       <div className="labels">
         {plants.map((p) => (
           <div key={p.id} className="tag-spot" data-rank={p.id === selected || speech?.id === p.id ? 4 : p.health < 0.75 || !p.alive ? 2 : 1} ref={pin(board.tags, p.id)}>
-            {speech?.id === p.id && <p className="speech" role="status">{speech.text}</p>}
+            {speech?.id === p.id && p.alive && <p className="speech" role="status">{speech.text}</p>}
             {shot !== 'hero' && (
               <button
                 type="button" className="tag" data-wet={wet} data-mood={moodOf(p)} aria-pressed={p.id === selected}

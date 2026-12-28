@@ -1,17 +1,25 @@
 import { expect, test } from 'vitest'
+import { BEDS } from './beds.ts'
 import checks from './brain.check.json'
 import { settle } from './brain.ts'
 import { runSeason, thoughtsAt } from './season.ts'
+import { coverBeds } from './sprinklers.ts'
 import type { PlantSpec, Trouble } from './types.ts'
 import { LATITUDE, summer } from './weather.ts'
+
+/** Litres a week in the sprinkled check seasons. brain/export.py plays the same. */
+const SPRINKLED = 300
 
 test('the app runs the trained network exactly as it was trained', () => {
   let worst = 0
   for (const c of checks) {
     const plants = c.plants as PlantSpec[]
     const config = { latitude: LATITUDE, ...summer(c.year), weeklyWater: c.weeklyWater, troubles: [c.trouble as Trouble] }
-    const { weeks } = runSeason(plants, config, { hose: 'brain', swaps: false })
-    weeks.forEach((w, i) => plants.forEach((p, j) => { worst = Math.max(worst, Math.abs(w.litres[p.id] - c.litres[i][j])) }))
+    const watering = { control: 'auto' as const, byHand: false, sprinklers: coverBeds(BEDS, SPRINKLED), cans: {} }
+    for (const [setup, litres] of [[config, c.litres], [{ ...config, weeklyWater: SPRINKLED, watering }, c.sprinkled]] as const) {
+      const { weeks } = runSeason(plants, setup, { hose: 'brain', swaps: false })
+      weeks.forEach((w, i) => plants.forEach((p, j) => { worst = Math.max(worst, Math.abs(w.litres[p.id] - litres[i][j])) }))
+    }
   }
   expect(worst).toBeLessThan(0.01)
 })

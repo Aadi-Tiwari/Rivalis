@@ -6,7 +6,7 @@ import { Logo } from '../Logo.tsx'
 import { BEDS, MAX_PLANTS, insideBeds } from '../sim/beds.ts'
 import { LAWN_START, lawnArea } from '../sim/lawn.ts'
 import { SPECIES } from '../sim/species.ts'
-import type { SpeciesId } from '../sim/types.ts'
+import type { SpeciesId, Trouble } from '../sim/types.ts'
 import { DEMO, updateGarden, useGarden } from '../store.ts'
 import { PlaceSearch } from '../ui/PlaceSearch.tsx'
 import { BedSize } from './BedSize.tsx'
@@ -27,6 +27,9 @@ function holdPictures() {
   if (held.length) return
   for (const shown of [...(Object.keys(SPECIES) as SpeciesId[]), ...TYPES]) held.push(Object.assign(new Image(), { src: thumbUrl(shown) }))
 }
+
+/** The sample beds get a hard drought: about half the usual water for ten weeks. */
+const HARD_DROUGHT: Trouble[] = [{ kind: 'drought', fromWeek: 8, weeks: 10, strength: 0.65 }]
 
 /** For anyone without a garden at hand. Both were photographed in June, so they play a summer instead of today’s weather. */
 const SAMPLES = [
@@ -195,7 +198,7 @@ export default function ScanPage() {
     })
     updateGarden({
       place: place.name, latitude: place.latitude, longitude: place.longitude,
-      startedOn: summer ? null : today(), beds: [bed], photo, troubles: summer ? DEMO.troubles : [], pours: [], things: [], watering: { control: 'auto', byHand: true, sprinklers: [], cans: {} }, canMove: false,
+      startedOn: summer ? null : today(), beds: [bed], photo, troubles: summer ? HARD_DROUGHT : [], pours: [], things: [], watering: { control: 'auto', byHand: true, sprinklers: [], cans: {} }, canMove: false,
       lawn: Math.round((LAWN_START * lawnArea([bed])) / lawnArea(BEDS) / 10) * 10,
       weeklyWater: weekly(bed.width, bed.depth),
       plants: named.map((p) => ({ id: p.id, species: p.species, type: p.type, startSize: p.startSize, ...('wide' in p && { wide: p.wide, tall: p.tall }), called: p.called, unsure: p.unsure, ...insideBeds(toBed(p), [bed]) })),
@@ -300,12 +303,12 @@ export default function ScanPage() {
         </section>
         <section>
           <h2>Where is it?</h2>
-          <p>{summer ? 'This photo is from June, so its garden gets a real Sacramento summer with a drought in it. Pick your own town to use today’s weather there.' : `Weather for ${place.name}.`}</p>
+          <p>{summer ? 'This photo is from June, so its garden gets a real Sacramento summer with a hard drought in it. Pick your own town to use today’s weather there.' : `Weather for ${place.name}.`}</p>
           <PlaceSearch onPick={setPlace} />
         </section>
         {sample && <p className="credit">Photo: <a href={sample.page}>{sample.by}</a>, {sample.licence}, resized</p>}
         {note && <p role="alert" className="note">{note}</p>}
-        <footer>
+        <footer data-ready={plants.length > 1}>
           <button type="button" className="main" disabled={plants.length < 2} onClick={grow}>
             {plants.length < 2 ? 'Tag at least two plants' : `Wake up ${plants.length} plants`}
           </button>

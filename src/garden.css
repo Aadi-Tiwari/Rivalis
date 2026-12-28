@@ -48,6 +48,7 @@
 .modes button:hover { background: rgb(255 255 255 / 0.6); }
 .modes b { font-variant-numeric: tabular-nums; color: var(--leaf); }
 .modes small { grid-column: 1 / -1; color: var(--soft); font-size: 0.76rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.modes small i { font-style: normal; }
 .modes [data-state='on'] small { color: rgb(255 255 255 / 0.86); }
 .modes div svg { color: #d79a00; }
 .modes [data-state='on'], .modes [data-state='on']:hover { background: var(--leaf); color: #fff; }
@@ -227,7 +228,7 @@
 .budget > i { display: block; height: 8px; border-radius: 4px; background: rgb(18 48 28 / 0.14); overflow: hidden; }
 .budget > i i { display: block; height: 100%; background: #1677d2; transition: width 0.3s; }
 .budget[data-over='true'] > i i { background: var(--bad); }
-.explain { width: min(400px, calc(100vw - 32px)); font-size: 0.9rem; line-height: 1.45; }
+.explain { width: min(400px, calc(100vw - 32px)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; font-size: 0.9rem; line-height: 1.45; }
 .explain dl { display: grid; gap: 12px; margin: 0; }
 .explain dt { font-weight: 650; }
 .explain dd { margin: 0; color: var(--soft); }
@@ -343,13 +344,13 @@
 .speeds b { width: 62px; }
 .speeds [role='menuitemradio'] { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; }
 .speeds [data-state='checked'] { color: var(--leaf); }
-.thrust { display: none; }
+.thrust, .grip { display: none; }
 
 @media (max-width: 1460px) and (min-width: 901px) {
   .modes .why:has(.replay) { padding: 6px 6px 6px 12px; }
   .replay { flex-wrap: wrap; gap: 6px 10px; }
   .replay > span { flex: 1 0 100%; }
-  .replay .pick { flex: 1; }
+  .replay .pick { flex: 1; min-width: 0; }
 }
 @media (max-width: 1320px) {
   .modes > span { display: none; }
@@ -358,7 +359,7 @@
   .bar { gap: 12px; }
 }
 @media (max-width: 1260px) {
-  .modes small > span, .actions .button span { display: none; }
+  .modes small > span, .actions > .button span { display: none; }
 }
 @media (max-width: 1080px) and (min-width: 901px) {
   .bar .logo { display: none; }
@@ -366,32 +367,35 @@
   .garden { grid-template: 'bar bar' auto 'view side' minmax(0, 1fr) 'tray side' auto 'time time' auto 'dock dock' auto / minmax(0, 1fr) 320px; }
   .dock { justify-self: center; }
 }
-@media (max-width: 900px) {
+/* Phones and small tablets. A phone held sideways gets these too, then its own layout after them. */
+@media (max-width: 900px), (max-height: 540px) and (min-width: 560px) {
   .garden { padding: 12px; gap: 8px; grid-template: 'bar' auto 'view' minmax(0, 1fr) 'side' auto 'tray' auto 'time' auto 'dock' auto / minmax(0, 1fr); }
   .garden .panel { border-radius: 16px; }
   .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-  .bar .logo { font-size: 1.05rem; }
+  .bar .logo { display: inline-flex; justify-content: center; width: 40px; height: 40px; }
   .bar .logo span { display: none; }
   .modes { grid-column: 1 / -1; grid-row: 2; padding: 4px; }
-  .modes > div { width: 100%; }
+  .modes > div { flex: 1; min-width: 0; }
   .modes button { flex: 1; justify-content: center; gap: 0 6px; padding: 0 8px; font-size: 0.86rem; white-space: nowrap; }
-  .modes button > span > span, .modes small > span, .actions .button span { display: none; }
+  .modes button > span > span, .modes small > span, .actions > .button span { display: none; }
   .modes .why { width: max-content; max-width: 100%; white-space: normal; line-height: 1.3; }
   .modes .why button { flex: none; white-space: nowrap; }
   .modes .why:has(.replay) { padding: 6px 6px 6px 12px; }
   .replay { flex-wrap: wrap; gap: 6px 10px; }
   .replay > span { flex: 1 0 100%; }
-  .replay .pick { flex: 1; }
-  .modes svg { display: none; }
+  .replay .pick { flex: 1; min-width: 0; }
+  .modes button svg { display: none; }
+  .modes > .icon { flex: none; width: 34px; height: 40px; padding: 0; }
+  .modes > .icon svg { display: block; }
   .actions { padding: 2px; }
-  .actions .button { width: 38px; padding: 0; }
+  .actions > .button { width: 38px; padding: 0; }
   .actions > i { margin: 0 2px; }
   .actions .icon { width: 34px; }
   .dock { justify-content: space-between; gap: 0; padding: 4px; }
-  .dock button { flex: 1; width: auto; height: 50px; font-size: 0.6rem; }
+  .dock button { flex: 1 1 auto; width: auto; height: 50px; padding: 0 2px; font-size: 0.69rem; }
   .garden > .timeline { gap: 10px; padding: 6px 10px 6px 6px; }
   .play { width: 44px; height: 44px; }
-  .when { width: 62px; font-size: 0.68rem; }
+  .when { width: 66px; font-size: 0.7rem; }
   .when strong { font-size: 0.92rem; }
   .step { display: none; }
   .zoom { flex-direction: column; margin-right: -6px; }
@@ -399,15 +403,72 @@
   .speed { display: none; }
   .garden[data-tray='true'] .side { display: none; }
   .garden .side { max-height: 25svh; gap: 10px; padding: 14px 16px; }
+  .garden[data-raised='true'] .side { max-height: calc(100svh - 352px); }
   .garden .side .who .face, .side .who img { width: 52px; height: 52px; }
   .tray { width: 100%; min-width: 0; padding: 10px 12px; }
   .tray-top { flex-wrap: wrap; gap: 8px; padding-right: 40px; }
+  .tray-side { flex-wrap: wrap; }
+  .tray .flip { white-space: normal; line-height: 1.25; }
   .tabs { overflow-x: auto; scrollbar-width: none; max-width: calc(100vw - 90px); }
   .tray-hint { font-size: 0.78rem; }
   .fields { grid-template-columns: 1fr; gap: 12px; }
-  .garden .tag { padding: 1px 5px; font-size: 0.62rem; }
+  .garden .tag { padding: 1px 5px; font-size: 0.69rem; }
   .garden .arrival { width: 160px; }
   .thrust { grid-area: view; position: relative; display: grid; place-content: center; align-self: end; justify-self: end; width: 60px; height: 60px; border: 0; border-radius: 50%; background: var(--leaf); color: #fff; touch-action: none; }
+}
+@media (max-width: 900px) and (min-height: 541px), (max-width: 559px) {
+  .garden[data-raised='true']:not([data-tray='true']) .why { visibility: hidden; }
+  .garden:not([data-tray='true']) .news { margin-bottom: 26px; }
+  .garden:not([data-tray='true']) > .grip { grid-area: side; z-index: 1; align-self: start; justify-self: center; display: grid; place-content: center; width: 80px; height: 26px; margin-top: -25px; padding: 0; border: 0; border-radius: 14px 14px 0 0; background: rgb(243 249 244 / 0.94); color: var(--soft); }
+}
+/* The smallest phones: the panel starts as one line, and the garden gets the rest. */
+@media (max-width: 559px) and (max-height: 640px) {
+  .garden:not([data-raised='true']) .side { max-height: 74px; overflow: hidden; }
+  .garden .tray { max-height: calc(100svh - 340px); overflow-y: auto; scrollbar-width: none; }
+  .tray-hint { display: none; }
+}
+/* A finger is wider than these look. */
+@media (pointer: coarse) {
+  .death::after, .trouble::after { content: ''; position: absolute; inset: -7px; }
+  .trouble::after { inset: -3px 0; }
+}
+@media (max-width: 359px) {
+  .modes small i { display: none; }
+  .modes button { padding: 0 2px; }
+  .modes > div { gap: 0; }
+  .modes > .icon { width: 28px; }
+}
+/* A phone held sideways: the panel stands beside the garden, tools and time share the bottom row, and a tray takes the panel's place. */
+@media (max-height: 540px) and (min-width: 560px) {
+  .garden { padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); gap: 8px; grid-template: 'bar bar bar' auto 'view view side' minmax(0, 1fr) 'dock time time' auto / auto minmax(0, 1fr) 256px; }
+  .bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .modes { grid-column: 2; grid-row: 1; justify-self: start; padding: 3px; }
+  .modes button { height: 36px; }
+  .modes small { display: none; }
+  /* From the left edge to the side panel. */
+  .modes .why { top: calc(100% + 6px); left: -44px; transform: none; max-width: calc(100vw - 292px); font-size: 0.8rem; }
+  .modes .why:has(button) { font-size: 0.82rem; }
+  .actions { padding: 1px; }
+  .garden .side, .garden[data-raised='true'] .side { max-height: 100%; }
+  .losses span { grid-template-columns: minmax(0, 1fr); }
+  .dock { align-self: end; }
+  .dock button { flex: none; width: 44px; height: 52px; padding: 0; font-size: 0.6875rem; letter-spacing: -0.02em; }
+  .dock button:nth-child(4) { width: 58px; }
+  .garden > .timeline { min-width: 0; }
+  .garden .tray { grid-area: side; align-self: stretch; width: auto; overflow-y: auto; scrollbar-width: none; }
+  .tray .tabs { max-width: 200px; }
+  .tray h2 { white-space: normal; line-height: 1.2; }
+}
+
+/* The smallest phones, sideways. Undo is still in the message after every change. */
+@media (max-height: 540px) and (min-width: 560px) and (max-width: 640px) {
+  .garden { grid-template-columns: auto minmax(0, 1fr) 206px; }
+  .actions > button:nth-child(-n + 2), .actions > i { display: none; }
+  .dock button { width: 42px; }
+  .dock button:nth-child(4) { width: 56px; }
+  .zoom, .when > :last-child { display: none; }
+  .modes .why { max-width: calc(100vw - 236px); }
+  .garden .news { font-size: 0.8rem; }
 }
 
 /* Talking to a plant */
@@ -419,6 +480,7 @@
 .talk .icon:enabled { background: var(--leaf); color: #fff; }
 .talk .icon:hover:enabled { background: #246f31; }
 .ideas { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+@media (pointer: coarse) { .ideas { gap: 0 14px; } .ideas button { min-height: 34px; } }
 .ideas button { padding: 2px 0; border: 0; background: none; color: var(--leaf); font-size: 0.85rem; font-weight: 600; }
 .ideas button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .thread { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; scrollbar-width: thin; }

@@ -4,18 +4,18 @@ import { heightOf, radiusOf } from '../sim/sun.ts'
 import { buildFrom } from './build.ts'
 import type { PlantState } from '../sim/types.ts'
 import type { Seat } from './Flyer.tsx'
+import { roomy, sideways } from '../screen.ts'
 
 export type Shot = 'garden' | 'water' | 'hero'
 
-const wide = () => innerWidth > 900
 const SHOTS: Record<Shot, () => Seat> = {
-  garden: () => wide()
+  garden: () => roomy()
     ? { from: new Vector3(0.05, 2.9, 6.9), at: new Vector3(0, 0.42, 0) }
     : { from: new Vector3(0.2, 5.2, 13), at: new Vector3(0, -0.75, 0) },
-  water: () => wide()
+  water: () => roomy()
     ? { from: new Vector3(0, 8.6, 0.6), at: new Vector3(0, 0, 0.04) }
     : { from: new Vector3(0, 12, 0.8), at: new Vector3(0, 0, 0.04) },
-  hero: () => wide()
+  hero: () => roomy()
     ? { from: new Vector3(-0.55, 1.18, 5.39), at: new Vector3(-0.55, 0.8, 0) }
     : { from: new Vector3(0, 1.87, 8.78), at: new Vector3(0, 1.25, 0) },
 }
@@ -36,7 +36,7 @@ const HALF = Math.tan((17 * Math.PI) / 180)
 export function closeUp(p: PlantState, plants: PlantState[], above: boolean): Seat {
   const tall = heightOf(p) * 1.08 * buildFrom(p).tall, broad = Math.max(0.1, radiusOf(p))
   // The bars and the side panel cover the edges, so leave room round the plant.
-  const across = Math.min(1, (innerWidth / innerHeight) * (wide() ? 0.62 : 0.9))
+  const across = Math.min(1, (innerWidth / innerHeight) * (roomy() ? 0.62 : 0.9))
   const at = new Vector3(p.x, tall * (above ? 0.4 : 0.52), p.z)
   if (above) {
     const away = Math.max(0.75, (broad * 1.7) / HALF / across)
@@ -89,8 +89,8 @@ export function eyesOf(p: PlantState | undefined, plants: PlantState[]): Seat {
 }
 
 export interface Covered { left: number; right: number; bottom: number }
-/** Pixels that the bars take off the top and the bottom. On a wide screen an open tray stands on the lower one. On a phone there is always a sheet. */
-const bars = (c: Covered) => (wide() ? { top: 84, low: c.bottom ? c.bottom + 154 : 128 } : { top: 152, low: 409 })
+/** Pixels that the bars take off the top and the bottom. On a wide screen an open tray stands on the lower one. On an upright phone there is always a sheet. */
+const bars = (c: Covered) => (sideways() ? { top: 60, low: 112 } : roomy() ? { top: 84, low: c.bottom ? c.bottom + 154 : 128 } : { top: 152, low: 409 })
 
 /** How far to slide the picture so its middle lands in the middle of what the panels leave free. */
 export function slideFor(shot: string, beds: Bed[], c: Covered) {
@@ -104,7 +104,7 @@ export function overhead(beds: Bed[], c: Covered | undefined): Seat {
   const seat = framed('water', beds)
   if (!c) return seat
   const { top, low } = bars(c)
-  const margin = wide() ? 0.8 : 0.3
+  const margin = roomy() ? 0.8 : 0.3
   const across = Math.max(...beds.map((b) => b.x + b.width / 2)) - Math.min(...beds.map((b) => b.x - b.width / 2)) + margin
   const deep = Math.max(...beds.map((b) => b.z + b.depth / 2)) - Math.min(...beds.map((b) => b.z - b.depth / 2)) + margin
   const metre = Math.min((innerWidth - c.left - c.right) / across, (innerHeight - top - low) / deep)

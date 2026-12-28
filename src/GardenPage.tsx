@@ -7,7 +7,7 @@ import { inGoes } from './sim/pour.ts'
 import { reaches } from './sim/sprinklers.ts'
 import { useAdvice, useRescue } from './useAdvice.ts'
 import { Tooltip } from 'radix-ui'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, ChevronDown, ChevronUp } from 'lucide-react'
 import { WEEKS } from './climate.ts'
 import { addSprinkler, addThing, changeSprinkler, movePlant, moveThing, plantHere, removeAny, water } from './edit.ts'
 import { CameraView } from './scan/CameraView.tsx'
@@ -24,6 +24,7 @@ import { troubledWeather, waterAt, weatherOn } from './sim/trouble.ts'
 import type { GardenConfig, Hose, Position, TroubleKind } from './sim/types.ts'
 import { MOTION } from './motion.ts'
 import { replaySpeed, revivedAt, savedFrom, startReplay, type Replay, type Was } from './replay.ts'
+import { useShape, type Shape } from './screen.ts'
 import { DEMO, currentGarden, redo, undo, updateGarden, useGarden } from './store.ts'
 import { dayName, hourName, namesOf, whyLost } from './story.ts'
 import { AgentPanel } from './ui/AgentPanel.tsx'
@@ -59,9 +60,8 @@ const TICK = 250
 const WIND = 40
 const LOOK: Tool = { do: 'look' }
 const HOSES: Record<Mode, Hose> = { plants: AGENTS, you: 'manual', same: 'equal' }
-/** What the panels take up, in pixels. */
-const [SIDE_WIDE, TRAY_HIGH] = [364, 214]
-const wide = () => innerWidth > 900
+/** What the panels take up, in pixels. On a phone held sideways the tray takes the side panel's place, and on an upright one both lie under the garden. */
+const COVERED: Record<Shape, { side: number; tray: number }> = { wide: { side: 364, tray: 214 }, sideways: { side: 272, tray: 0 }, upright: { side: 0, tray: 214 } }
 
 export default function GardenPage() {
   const garden = useGarden()
@@ -86,6 +86,9 @@ export default function GardenPage() {
   /** Plants that were dead a moment ago and are not any more, and the season they died in. */
   const [revived, setRevived] = useState<{ n: number; was: Was; garden: typeof garden } | null>(null)
   const { asleep, party, toast, discover } = useSecrets()
+  const shape = useShape()
+  /** On an upright phone the panel starts low, so the garden shows. This pulls it up to read. */
+  const [raised, setRaised] = useState(false)
 
   const config = useMemo<GardenConfig | null>(() => climate && {
     latitude: garden.latitude, weather: climate.weather, typical: climate.typical,
@@ -271,7 +274,7 @@ export default function GardenPage() {
 
   return (
     <Tooltip.Provider delayDuration={250}>
-      <main className="garden" data-busy={busy} data-night={dark} data-tray={drawer !== null}>
+      <main className="garden" data-busy={busy} data-night={dark} data-tray={drawer !== null} data-raised={raised}>
         {view === 'photo' && garden.photo ? (
           <CameraView photo={garden.photo} spots={garden.spots} result={result} names={names} selected={plant?.id ?? null} onSelect={pick} />
         ) : <Scene
@@ -282,7 +285,7 @@ export default function GardenPage() {
           onMove={(id, to) => { movePlant(layout, id, to); warnIfDry(to) }}
           tool={tool} showWater={drawer === 'sprinklers' || drawer === 'water'} aiming={drawer === 'sprinklers'} onUse={use} sprinklers={watering.sprinklers} runs={result.runs} cans={watering.byHand ? result.cans : undefined} rivals={rival ? [rival] : plant ? rivals.filter((r) => r.hurts && (r.loser === plant.id || r.taker === plant.id)).slice(0, 3) : []} things={things}
           onMoveProp={(id, to) => (garden.things.some((t) => t.id === id) ? moveThing(garden, layout, id, to) : changeSprinkler(garden, id, to))}
-          covered={{ left: 0, right: wide() ? SIDE_WIDE : 0, bottom: drawer ? TRAY_HIGH : 0 }}
+          covered={{ left: 0, right: COVERED[shape].side, bottom: drawer ? COVERED[shape].tray : 0 }}
         />}
 
         <TopBar
@@ -348,6 +351,8 @@ export default function GardenPage() {
             everyone={<Everyone result={result} names={names} lawn={lawn.weeks[week]} onSelect={pick} />}
           />
         )}
+
+        <button type="button" className="grip" aria-expanded={raised} aria-label={raised ? 'Show less' : 'Show more'} onClick={() => setRaised(!raised)}>{raised ? <ChevronDown size={18} /> : <ChevronUp size={18} />}</button>
 
         {set > result.supply + 0.5 && (
           <p className="notice" role="status">You asked for {set.toFixed(0)} L but there’s only {result.supply.toFixed(0)} L, so everyone gets {Math.round((result.supply / set) * 100)}% of it.</p>

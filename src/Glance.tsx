@@ -3,7 +3,7 @@ import { CalendarDays, CloudSun, Droplets, HeartPulse, Sprout, Sun } from 'lucid
 import { Mind, SENSES, type Inside } from './Mind.tsx'
 import { lookOf } from './scene/models.ts'
 import { loudness } from './sim/brain.ts'
-import { HARMFUL } from './sim/days.ts'
+import { HARMFUL, type Risk } from './sim/days.ts'
 import { dangerFact, dangerName, litres } from './story.ts'
 import { Pick } from './ui/kit.tsx'
 import { useCount } from './ui/moving.ts'
@@ -20,10 +20,12 @@ function Glance({ index, plants, names, thoughts, total, got, weather, weeksLeft
   const loud = loudness(t.marks, SENSES)
   const most = Math.max(...loud)
   const risk = risks.find((r) => r.id === plant.id)
-  const losing = (risk?.loses ?? 0) > 0
+  const inDanger = (r?: Risk) => r !== undefined && r.loses > 0 && r.dangers[0].harm > HARMFUL
+  const bad = inDanger(risk)
+  const slips = risk && risk.loses > 0.01 ? `loses ${percent(risk.loses)} of its health this week` : ''
   const alive = (id: string) => after.find((p) => p.id === id)?.alive
   const dangers = risk?.dangers.filter((d) => d.harm > 0.08).slice(0, 3) ?? []
-  const others = risks.filter((r) => r.id !== plant.id && r.loses > 0)
+  const others = risks.filter((r) => r.id !== plant.id && inDanger(r))
   const [want, gets] = [useCount(t.want), useCount(got)]
   return (
     <div className="glance">
@@ -48,16 +50,16 @@ function Glance({ index, plants, names, thoughts, total, got, weather, weeksLeft
         })}
       </svg>
       <figure>
-        <img src={`/portraits/${lookOf(plant)}${losing ? '-dry' : ''}.webp`} alt="" />
+        <img src={`/portraits/${lookOf(plant)}${bad ? '-dry' : ''}.webp`} alt="" />
         <figcaption>
           <b>{names[plant.id]}</b>
-          <span data-danger={losing}>{!alive(plant.id) ? 'Dies this week' : losing ? `In danger: loses ${percent(risk!.loses)} of its health this week` : 'Safe this week'}</span>
+          <span data-danger={bad}>{!alive(plant.id) ? 'Dies this week' : bad ? `In danger: ${slips || 'going downhill'}` : slips ? `Not at its best: ${slips}` : 'Safe this week'}</span>
           {dangers.length > 0 && (
             <ul className="dangers">
               {dangers.map((d) => (
                 <li key={d.cause} data-bad={d.harm > HARMFUL}>
                   <b>{dangerName(d.cause, weather)}</b><span>{dangerFact(d.cause, after[index], weather)}</span>
-                  <i title="Past the mark it loses health"><i style={{ width: percent(d.harm) }} /><s style={{ left: percent(HARMFUL) }} /></i>
+                  <i title="Past the mark it goes downhill until it dies"><i style={{ width: percent(d.harm) }} /><s style={{ left: percent(HARMFUL) }} /></i>
                 </li>
               ))}
             </ul>
@@ -73,7 +75,7 @@ function Glance({ index, plants, names, thoughts, total, got, weather, weeksLeft
         <p>{t.want < 0.05 ? 'It has enough stored in the soil.' : got >= t.want * 0.95 ? 'It gets everything it asked for.' : got < 0.05 ? 'Someone else needed it more this week.' : 'The others needed the rest more.'}</p>
       </dl>
       <p className="also">
-        {others.length ? <b>Also in danger</b> : losing ? 'Nobody else is in danger this week.' : 'Nobody in this garden is in danger this week. Try some weather.'}
+        {others.length ? <b>Also in danger</b> : bad ? 'Nobody else is in danger this week.' : 'Nobody in this garden is in danger this week. Try some weather.'}
         {others.slice(0, 6).map((r) => {
           const p = plants.find((x) => x.id === r.id)!
           return <span key={r.id}><img src={`/faces/${lookOf(p)}-dry.webp`} alt="" />{names[r.id]}, {dangerName(r.dangers[0].cause, weather).toLowerCase()}{!alive(r.id) && ', dies'}</span>

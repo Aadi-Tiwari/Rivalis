@@ -13,9 +13,18 @@ const AIR_NEEDED = 0.1
 const DRAINS_PER_DAY = 0.5
 const DRAINS_WHEN_SOAKED = 0.1
 
-// These set how fast plants suffer. They are judgement calls, not published numbers.
-export const HEALTH_SPEED = 0.45
-export const BREAK_EVEN = 0.6
+// How a week changes a plant's health. Fitted so that harvests shrink with less water the way FAO-56 Table 24 says they do,
+// on beans, cabbage, onion, pepper and watermelon. scripts/check-harvest.ts compares all ten crops.
+/** Health closes this much of the gap to how well the plant is doing. */
+const FOLLOWS = 0.3
+/** Doing worse than this it goes downhill until it dies, however little health it has left. */
+export const DOWNHILL = 0.45
+/** How steep that hill is. */
+const SLIDE = 0.6
+/** What a week of doing this well, 0 to 1, adds to a plant's health or takes from it. */
+export const healthStep = (health: number, doing: number) => Math.min((doing - DOWNHILL) * SLIDE, (doing - health) * FOLLOWS)
+/** How badly a plant would have to be doing to lose this much in a week. */
+export const asBadAs = (loss: number) => DOWNHILL - loss / SLIDE
 /** Below this there is nothing left to save. */
 export const DEAD = 0.02
 /** Degrees C past its limit at which a plant in full sun stops coping entirely. */
@@ -138,9 +147,9 @@ export function growPlant(
     diary.others = Math.min(...limits.slice(1).map(([, v]) => v))
     diary.battered = battered
     diary.limits = limits
-    diary.cause = battered > (BREAK_EVEN - score) * HEALTH_SPEED ? 'storm' : limits.reduce((a, b) => (b[1] < a[1] ? b : a))[0]
+    diary.cause = battered > -healthStep(p.health, score) ? 'storm' : limits.reduce((a, b) => (b[1] < a[1] ? b : a))[0]
   }
-  const health = clamp(p.health + (score - BREAK_EVEN) * HEALTH_SPEED - battered)
+  const health = clamp(p.health + healthStep(p.health, score) - battered)
   const size = clamp(p.size * (1 - hail * 0.3) + (score * health * 7) / s.canopyDays)
   return {
     next: {

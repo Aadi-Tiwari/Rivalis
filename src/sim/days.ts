@@ -1,6 +1,6 @@
 // The simulation decides once a week and works out the soil once a day. This reads the days back out of a finished season,
 // so the clock can stop anywhere. The hours are an estimate: when in the day that kind of trouble does its harm.
-import { BREAK_EVEN, DEAD, HEALTH_SPEED, growPlant, seedling, type Cause, type Diary } from './grow.ts'
+import { DEAD, DOWNHILL, asBadAs, growPlant, healthStep, seedling, type Cause, type Diary } from './grow.ts'
 import { daySun } from './sun.ts'
 import type { PlantState, Season, Thing, WeatherWeek } from './types.ts'
 
@@ -33,7 +33,7 @@ function followWeek(before: PlantState, after: PlantState, season: Season, week:
   const diary = keepDiary(before, after, season, week, setting)
   const { others, battered, cause } = diary
   const supply = diary.days.reduce((t, d) => t + d.share, 0) / 7
-  const change = (share: number) => (Math.min(others, share) - BREAK_EVEN) * HEALTH_SPEED - battered
+  const change = (share: number) => healthStep(before.health, Math.min(others, share)) - battered
   // The week was judged on its average, so the days have to add up to that.
   const off = change(supply) - diary.days.reduce((t, d) => t + change(d.share), 0) / 7
   const days: Day[] = [{ health: before.health, soil: before.soil }]
@@ -41,8 +41,8 @@ function followWeek(before: PlantState, after: PlantState, season: Season, week:
   return { days, cause, daylight }
 }
 
-/** The point on the harm scale, 0 to 1, past which a plant loses health. */
-export const HARMFUL = 1 - BREAK_EVEN
+/** The point on the harm scale, 0 to 1, past which a plant goes downhill until it dies. Short of it, it only grows weaker. */
+export const HARMFUL = 1 - DOWNHILL
 
 export interface Danger { cause: Cause; /** 0 is harmless, 1 is as bad as it gets. */ harm: number }
 export interface Risk {
@@ -60,9 +60,9 @@ export function risksIn(season: Season, week: number, setting: Setting): Risk[] 
     const { limits, battered } = keepDiary(before, season.weeks[week].plants[i], season, week, setting)
     const held = limits.map(([cause, room]): Danger => ({ cause, harm: 1 - room }))
     // A storm takes health directly. This puts it on the same scale as the slow harms.
-    if (battered > 0.005) held.push({ cause: 'storm', harm: Math.min(1, HARMFUL + battered / HEALTH_SPEED) })
+    if (battered > 0.005) held.push({ cause: 'storm', harm: Math.min(1, 1 - asBadAs(battered)) })
     const pace = Math.min(...limits.map(([, room]) => room))
-    return [{ id: before.id, dangers: held.sort((a, b) => b.harm - a.harm), loses: battered - (pace - BREAK_EVEN) * HEALTH_SPEED }]
+    return [{ id: before.id, dangers: held.sort((a, b) => b.harm - a.harm), loses: battered - healthStep(before.health, pace) }]
   }).sort((a, b) => b.loses - a.loses)
 }
 

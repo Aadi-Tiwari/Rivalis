@@ -2,6 +2,7 @@ import type {
   Bid, Flow, GardenConfig, Hose, Plan, PlantSpec, PlantState, Season, Swap, WaterSplit, WeekResult,
 } from './types.ts'
 import { settle, wishes, type Thought, type Wish } from './brain.ts'
+import { KILOS } from './food.ts'
 import { growPlant, growWeek, lightFor, seedling, soilCapacity, weatherAt } from './grow.ts'
 import { pourAt } from './pour.ts'
 import { SPECIES } from './species.ts'
@@ -142,6 +143,8 @@ function takeBids(plants: PlantState[], total: number, outlook: Outlook): Record
 }
 
 type Split = Pick<WaterSplit, 'litres' | 'cans' | 'runs'> & { missed: number; lost: number }
+/** Everything that leaves the tap, whether or not it reaches a plant. */
+const letOut = ({ cans, runs }: Pick<Split, 'cans' | 'runs'>) => sum(Object.values(cans)) + sum(Object.values(runs))
 
 /** What reaches each plant when it gets this much from the can and every sprinkler lets out this much. */
 function openTaps(plants: PlantState[], cans: Record<string, number>, runs: Record<string, number>, covers: Map<string, Coverage>): Split {
@@ -186,6 +189,40 @@ function shareTaps(plants: PlantState[], total: number, at: Outlook, worthPourin
     left -= best.lump
   }
   return openTaps(plants, cans, runs, covers)
+}
+
+const TAP_ROUNDS = 2
+const TAP_STEPS = 8
+const reachOf = (c: Coverage) => sum(Object.values(c.to))
+/** Litres that reach a plant for each litre let out, over the sprinklers that reach anyone. */
+const arriving = (covers: Map<string, Coverage>) => {
+  const reach = [...covers.values()].map(reachOf).filter((r) => r > 1e-6)
+  return sum(reach) / Math.max(1, reach.length)
+}
+
+/**
+ * Run times that bring every plant as close as they can to what it would get from its own tap. Each step turns a sprinkler up
+ * when the plants under it are short and down when they have too much. If that takes more water than there is, everyone settles
+ * for less and the sprinklers are set again. The same as open_taps() in brain/plant_brain.py, which the network was trained with.
+ */
+function setTaps(plants: PlantState[], all: Wish[], covers: Map<string, Coverage>, total: number): Split {
+  const index = new Map(plants.map((p, i) => [p.id, i]))
+  const taps = [...covers].map(([id, c]) => ({ id, reach: reachOf(c), to: Object.entries(c.to).map(([plant, share]) => [index.get(plant)!, share]) }))
+  const useful = taps.filter((t) => t.reach > 1e-6)
+  const runs = new Map(taps.map((t) => [t.id, t.reach > 1e-6 ? total / useful.length : 0]))
+  const out = () => Math.max(1e-6, sum([...runs.values()]))
+  let budget = total * arriving(covers)
+  for (let round = 0; round < TAP_ROUNDS; round++) {
+    const goal = settle(all, budget)
+    for (let step = 0; step < TAP_STEPS; step++) {
+      const got = plants.map(() => 0)
+      for (const t of useful) for (const [i, share] of t.to) got[i] += runs.get(t.id)! * share
+      for (const t of useful) runs.set(t.id, (runs.get(t.id)! * t.to.reduce((sum, [i, share]) => sum + (share * goal[i]) / Math.max(1e-6, got[i]), 0)) / t.reach)
+    }
+    if (round < TAP_ROUNDS - 1) budget *= Math.min(4, Math.max(0.25, total / out()))
+  }
+  const least = Math.min(1, total / out())
+  return openTaps(plants, {}, Object.fromEntries([...runs].map(([id, litres]) => [id, litres * least])), covers)
 }
 
 /** Weighs each amount once, then reads between the points. */
@@ -267,10 +304,14 @@ export function swapSpots(specs: PlantSpec[], config: GardenConfig): { layout: P
 
 function think(plants: PlantState[], week: number, total: number, hand: HandPoured, config: GardenConfig): Thought[] {
   const now = config.weather[week]
+  // They plan with what will reach them. Some of what a sprinkler lets out lands where nothing grows.
+  const good = onlySprinklers(config) ? arriving(coversOf(plants, config, week)) : 1
   // Hand watering has already soaked in by the time they are asked.
   const wet = plants.map((p) => (hand.poured[p.id] ? { ...p, soil: Math.min(soilCapacity(p) * 2, p.soil + hand.poured[p.id]) } : p))
-  return wishes(wet, lightFor(plants, now, config.latitude), daySun(config.latitude, now.dayOfYear).length, week, total, now, config)
+  return wishes(wet, lightFor(plants, now, config.latitude), daySun(config.latitude, now.dayOfYear).length, week, total * good, now, { ...config, weeklyWater: config.weeklyWater * good })
 }
+
+const onlySprinklers = ({ watering }: GardenConfig) => watering !== undefined && !watering.byHand
 
 const coversOf = (plants: PlantState[], config: GardenConfig, week: number) =>
   new Map((config.watering?.sprinklers ?? []).map((s) => [s.id, coverage(s, plants, config.weather[week])]))
@@ -279,24 +320,43 @@ const coversOf = (plants: PlantState[], config: GardenConfig, week: number) =>
 function askNetwork(plants: PlantState[], week: number, total: number, hand: HandPoured, config: GardenConfig): Split {
   const all = think(plants, week, total, hand, config)
   const { byHand = true, sprinklers = [] } = config.watering ?? {}
-  if (sprinklers.length || !byHand) return shareTaps(plants, total, wished(all), 0, byHand, coversOf(plants, config, week))
+  if (!byHand) return setTaps(plants, all, coversOf(plants, config, week), total)
+  if (sprinklers.length) return shareTaps(plants, total, wished(all), 0, byHand, coversOf(plants, config, week))
   const litres = settle(all, total)
   return openTaps(plants, Object.fromEntries(plants.map((p, i) => [p.id, litres[i]])), {}, new Map())
+}
+
+/** How much of the ending is counted in kilos. The rest counts every plant the same, so a lettuce still matters next to a pumpkin. */
+const IN_KILOS = 0.5
+/** What a whole season's water is worth, next to a full harvest. */
+const WATER_PRICE = 0.1
+
+/** How good an ending is: the harvest and everyone alive, less a little for the water it took. The network was trained on nearly the same sum. */
+function ending(plants: PlantState[], used: number, supply: number): number {
+  const count = plants.length || 1
+  const ripe = plants.map((p) => p.size * p.health)
+  const gives = plants.map((p) => KILOS[p.species] ?? 0)
+  const harvest = sum(ripe) / count
+  const food = sum(gives) > 0.05 ? sum(ripe.map((r, i) => r * gives[i])) / sum(gives) : harvest
+  return (1 - IN_KILOS) * harvest + IN_KILOS * food + (0.1 * sum(plants.map((p) => Math.min(1, p.health / SAFE)))) / count - (WATER_PRICE * used) / Math.max(1, supply)
 }
 
 /**
  * Rehearses the rest of the season with this week's water split one way, the network running every week after it.
  * It only uses what the plants know: today's weather and supply, then a typical summer. Higher is a better ending.
  */
-function rehearse(start: PlantState[], litres: Record<string, number>, hand: HandPoured, week: number, known: GardenConfig): number {
-  let plants = growWeek(start, { litres, ...hand }, known.typical[week], known.latitude).plants
+function rehearse(start: PlantState[], first: Split, hand: HandPoured, week: number, known: GardenConfig): number {
+  let plants = growWeek(start, { litres: first.litres, ...hand }, known.typical[week], known.latitude).plants
+  let used = letOut(first)
   const later = { ...known, weather: known.typical }
   const nothing = { poured: {}, missed: 0 }
   for (let w = week + 1; w < later.weather.length; w++) {
     const total = later.weather[w].rain >= WET_WEEK ? 0 : later.weeklyWater
-    plants = growWeek(plants, { litres: askNetwork(plants, w, total, nothing, later).litres, poured: {} }, later.weather[w], later.latitude).plants
+    const next = askNetwork(plants, w, total, nothing, later)
+    used += letOut(next)
+    plants = growWeek(plants, { litres: next.litres, poured: {} }, later.weather[w], later.latitude).plants
   }
-  return sum(plants.map((p) => p.size * p.health + 0.1 * Math.min(1, p.health / SAFE)))
+  return ending(plants, used, SEASON * known.weeklyWater)
 }
 
 /** Runs one week's thinking again from a finished season, to look inside the network. */
@@ -342,7 +402,7 @@ function runTaps(
       Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, ((a[id] ?? 0) + (b[id] ?? 0)) / 2]))
     const mixed = openTaps(plants, half(asked.cans, careful.cans), half(asked.runs, careful.runs), covers)
     const known = asKnown(week, config, total + sum(Object.values(hand.poured)) + hand.missed)
-    const ends = [asked, mixed, careful].map((plan) => ({ plan, end: rehearse(plants, plan.litres, hand, week, known) }))
+    const ends = [asked, mixed, careful].map((plan) => ({ plan, end: rehearse(plants, plan, hand, week, known) }))
     return ends.reduce((a, b) => (b.end > a.end ? b : a)).plan
   }
   if (!byHand) return openTaps(plants, {}, Object.fromEntries(sprinklers.map((s) => [s.id, total / sprinklers.length])), covers)
@@ -386,7 +446,7 @@ export function runSeason(specs: PlantSpec[], setup: GardenConfig, plan: Plan): 
     // A sprinkler waters whole patches, so there is no fair share to compare with.
     const flows = agents && !config.watering?.sprinklers.length ? flowsFrom(plants, litres, share) : []
     const grown = growWeek(plants, { litres, ...hand }, config.weather[week], config.latitude)
-    const out = sum(Object.values(split.cans)) + sum(Object.values(split.runs))
+    const out = letOut(split)
     const spent = tap + topUp - left + out
     const kept = Math.max(0, barrel - Math.max(0, spent - tap))
     barrel = Math.min(room, kept + barrelCatch(config.weather[week].rain, room))
