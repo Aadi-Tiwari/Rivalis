@@ -39,11 +39,11 @@ One small network of 40,082 numbers, trained from nothing for this project. Ever
 1. **Look.** A plant gets 46 numbers: its size, health, soil and sun, what its kind can stand, this week's weather, how much water the garden has, and the typical weather one, two and four weeks ahead. It is never told the name of its kind, or the real weather of later weeks.
 2. **Talk.** The plants swap messages twice. This is attention with four heads, the same idea language models use, with plants in place of words.
 3. **Bid.** Each plant answers two questions: how many litres do I want, and what is a litre worth to me? One price settles it, so nobody gets more than they asked for and the tap is never overdrawn. A sprinkler waters everyone under it, so with sprinklers the bids are turned into minutes for each one.
-4. **Rehearse.** The app takes three plans: the network's, one from bidding rules we wrote by hand, and one halfway between. It plays each through the rest of the season in typical weather and uses the one that ends best.
+4. **Rehearse.** The app takes three plans: the network's, one from a fixed bidding formula, and one halfway between. It plays each through the rest of the season in typical weather and uses the one that ends best.
 
 **How it was trained.** The garden simulation exists twice: once in TypeScript for the app, and once in PyTorch, where hundreds of gardens grow at the same time and every step can be differentiated. So after 18 simulated weeks the result is passed back through every week to every litre poured, and the network learns which way each decision should have gone. It does not have to guess by trial and error.
 
-1. It copied. 6,000 recorded seasons of plants bidding by our written rules, to learn to split the water the same way.
+1. It copied. 6,000 recorded seasons of plants bidding by a fixed formula, to learn to split the water the same way.
 2. It practised. 5.4 million simulated seasons with random beds, plants and troubles, in the weather of eight American cities from 2000 to 2019. First with watering cans, then with sprinklers too. In the last stage it scored half for harvest and half for kilos of food, with a little extra for plants kept alive and healthy, and paid for the water it used.
 3. It was tested on new gardens in the weather of 2020 to 2025. Those are the results below.
 
@@ -54,7 +54,7 @@ One small network of 40,082 numbers, trained from nothing for this project. Ever
 | The same for every plant | 53% | 4.1 kg | 1074 L |
 | More for bigger plants | 61% | 5.8 kg | 1074 L |
 | The better of those two, chosen again each week | 64% | 5.5 kg | 1074 L |
-| Plants bidding by our written rules | 66% | 5.4 kg | 958 L |
+| Plants bidding by a fixed formula | 66% | 5.4 kg | 958 L |
 | The network alone | 64% | 6.1 kg | 734 L |
 | The network with rehearsal, as in the app | 67% | 6.1 kg | 751 L |
 
@@ -127,7 +127,7 @@ Whole beds are harder. In 10 photos of real beds with 32 groups of plants it got
 
 ## The voices
 
-Qwen3 1.7B, fine-tuned on conversations written by a larger open model on the same PC. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. That test ran before the model was packed to 4 bits for the browser. The packed model is on [Hugging Face](https://huggingface.co/NotAT7600/rivalis-plant-voice), and a hosted copy downloads it from there. The app checks every answer before you see it: made-up numbers and gloomy talk are asked again, and if that fails the plant says one plain sentence instead. The scripts are in `voices/`.
+Qwen3 1.7B, fine-tuned on conversations written by a larger open model. Answers with a made-up number about the garden were thrown out before training. In a check of 80 answers about gardens it had not seen, all 46 that could be marked right or wrong were right, and none had a made-up number. On 20 general questions it got 17 right, and the untrained model 18. That test ran before the model was packed to 4 bits for the browser. The packed model is on [Hugging Face](https://huggingface.co/NotAT7600/rivalis-plant-voice), and a hosted copy downloads it from there. The app checks every answer before you see it: made-up numbers and gloomy talk are asked again, and if that fails the plant says one plain sentence instead. The scripts are in `voices/`.
 
 ## Where the numbers come from
 
@@ -143,4 +143,4 @@ Our own estimates, not published figures: what shade, heat and cold cost a plant
 
 React, Three.js, React Three Fiber, GSAP, Vite, the Figtree font (SIL Open Font License). The plants are modelled in Blender with the scripts in `blender/`.
 
-Every film and moving portrait is rendered in Blender from the same plant models, on a home PC. They are animation, not real footage. `blender/film.py` shoots the season and the weather, `blender/weather.py` describes each weather, and `blender/portraits.py` makes the 86 portraits. The two sample photos are by Acabashi (CC BY-SA 4.0) and Brooke Edmunds, Oregon State University (CC BY-SA 2.0), from Wikimedia Commons.
+Every film and moving portrait is rendered in Blender from the same plant models. They are animation, not real footage. `blender/film.py` shoots the season and the weather, `blender/weather.py` describes each weather, and `blender/portraits.py` makes the 86 portraits. The two sample photos are by Acabashi (CC BY-SA 4.0) and Brooke Edmunds, Oregon State University (CC BY-SA 2.0), from Wikimedia Commons.
